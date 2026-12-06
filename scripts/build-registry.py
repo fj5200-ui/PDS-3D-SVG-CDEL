@@ -19,6 +19,7 @@ def build():
         result.append(entry(x,'svg',x['category'],'PDSIntegrate.mountSVG',paths,
             "PDSIntegrate.mountSVG(host, svgText, { theme, animated: false })",
             x.get('note','')+'；svgText 由應用層提供，沿用原素材核定狀態。'))
+        result[-1]['visualStyle']='flat-2d' if x['isIcon'] else 'cultural-or-ui-depth'
     # Verified from existing tabs() callers; shared template does not imply identical business semantics.
     tab_family={
         'tabs-underline':'underline','tabs-pill':'pill','tabs-card':'cardtabs',

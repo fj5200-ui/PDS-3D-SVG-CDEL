@@ -456,291 +456,291 @@
     "fpsTolerance": 5
   },
   "py-06-01-book": {
-    "name": "book opening / layered stitch bloom",
-    "term": "book opening / layered stitch bloom",
-    "description": "兩側書頁從近乎合攏展至超出原位，回彈後穩定。 書頁由書脊向左右展開，雙側菱紋分層織入，頂部花環旋展，書脊金色描線後淡出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1083,
     "trigger": "選取文化探索",
     "file": "animated/py-06-01-book.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-02-map": {
-    "name": "route trace / traveling waypoint / pin impact",
-    "term": "route trace / traveling waypoint / pin impact",
-    "description": "折疊地圖大幅展開，圖釘高落差雙次回彈。 地圖輪廓展開，藍色路徑沿行進方向描線，彩色節點接續亮起，圖釘從上方落下，落點擴散兩圈。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1329,
     "trigger": "開啟地圖",
     "file": "animated/py-06-02-map.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-03-film": {
-    "name": "clapperboard snap / tassel follow-through",
-    "term": "clapperboard snap / tassel follow-through",
-    "description": "場記板以兩次大角度開合，播放符號強彈。 場記板連續開合，播放符號回彈，紋帶分段亮起，三束流蘇依延遲和慣性各自擺盪。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1301,
     "trigger": "進入影音",
     "file": "animated/py-06-03-film.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-04-speech": {
-    "name": "speech reveal / stitch bloom",
-    "term": "speech reveal / stitch bloom",
-    "description": "對話框斜向躍入，超越終點再回正。 雙層對話框斜向躍入，內部線條順序描寫，菱紋由外至內組合，兩朵花各自旋展。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1201,
     "trigger": "開啟族語內容",
     "file": "animated/py-06-04-speech.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-05-event": {
-    "name": "calendar selection / flower bloom",
-    "term": "calendar selection / flower bloom",
-    "description": "日期格分波錯開翻起，短暫放大至約1.65倍。 日曆格子以連續波次依序亮起，指定日期沿格線聚焦回彈，頂角花飾錯開綻放，聚焦描邊淡出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1183,
     "trigger": "選取活動",
     "file": "animated/py-06-05-event.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-06-news": {
-    "name": "editorial reveal / staggered print",
-    "term": "editorial reveal / staggered print",
-    "description": "新聞紙從遠處斜向飛入，帶角度與尺度回彈。 新聞卡先由斜角滑入回正，版頭菱紋展開，五條內文線依閱讀次序寫出，末端花飾旋展。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1329,
     "trigger": "開啟最新消息",
     "file": "animated/py-06-06-news.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-07-heart": {
-    "name": "heart impact / diamond burst / tassel inertia",
-    "term": "heart impact / diamond burst / tassel inertia",
-    "description": "愛心蓄力壓縮後雙次強烈跳動，彩紋粒子延展。 愛心與流蘇作為連接的整體先蓄力再雙次回彈，中央菱紋分層脈動，八枚彩色菱紋沿弧線散開淡出，流蘇延遲擺盪。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1320,
     "trigger": "收藏成功",
     "file": "animated/py-06-07-heart.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-08-notification": {
-    "name": "damped bell swing / twin resonance waves",
-    "term": "damped bell swing / twin resonance waves",
-    "description": "鈴鐺最大約47度擺盪，多次衰減。 鈴鐺以掛環為軸做多次衰減擺盪，鈴舌保有獨立慣性，兩側三重弧線交錯擴散後消失。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1219,
     "trigger": "新通知",
     "file": "animated/py-06-08-notification.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-09-mail": {
-    "name": "envelope flap / letter rise / seal stamp",
-    "term": "envelope flap / letter rise / seal stamp",
-    "description": "信封斜飛入場，信紙向上大幅展開再收回。 信封斜向滑入回正，紙張從信封背後向上滑出再收回，封口沿線描繪，中央菱紋封印帶重量感地落位。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1201,
     "trigger": "新訊息或開啟私訊",
     "file": "animated/py-06-09-mail.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-10-search": {
-    "name": "magnifier sweep / focus reticle",
-    "term": "magnifier sweep / focus reticle",
-    "description": "放大鏡四方向連續掃視，回到中心。 放大鏡由左上向右下掃視再回到原位，鏡柄與鏡面保持連接，鏡心花紋旋展，四角聚焦線向內收束。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1215,
     "trigger": "啟動搜尋",
     "file": "animated/py-06-10-search.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-11-people": {
-    "name": "member assembly / wreath stagger",
-    "term": "member assembly / wreath stagger",
-    "description": "人物從兩側大幅旋入聚合。 兩個人物由左右靠近、錯開回彈，底部彩色弧線描繪，三枚菱紋粒子沿弧線飄起。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1147,
     "trigger": "開啟會員",
     "file": "animated/py-06-11-people.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-12-gear": {
-    "name": "gear spin / nested medallion lock",
-    "term": "gear spin / nested medallion lock",
-    "description": "齒輪預備反轉，再旋轉三圈與回正。 外齒輪先預備反轉，再加速轉動三圈並帶少量反向回彈，中心菱紋分層縮放鎖定，環形波紋最後淡出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1128,
     "trigger": "開啟設定",
     "file": "animated/py-06-12-gear.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-13-play": {
-    "name": "pause-to-play morph / concentric ripple",
-    "term": "pause-to-play morph / concentric ripple",
-    "description": "播放符號形變搭配橫向擠壓伸展。 兩條暫停直線沿相同路徑拓撲收合成三角形，中心帶彈性回饋，雙圈描線向外擴散。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 728,
     "trigger": "切換至播放圖示",
     "file": "animated/py-06-13-play.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-14-pause": {
-    "name": "play-to-pause morph / braking ripple",
-    "term": "play-to-pause morph / braking ripple",
-    "description": "暫停符號形變搭配縱向擠壓伸展。 播放三角連續分裂成兩條暫停直線，形變中帶方向性制動，雙圈描線向外擴散後消失。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 728,
     "trigger": "切換至暫停圖示",
     "file": "animated/py-06-14-pause.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-15-upload": {
-    "name": "upload thrust / directional trails",
-    "term": "upload thrust / directional trails",
-    "description": "上箭頭蓄力後高速躍升，方向性拖尾。 上傳箭頭由下向上連續推進再回位，三段向上拖尾依序消散，底部紋帶沿方向亮起；僅以傳入實際數值呈現傳輸進度。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 937,
     "trigger": "開始上傳",
     "file": "animated/py-06-15-upload.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-16-download": {
-    "name": "download descent / directional trails",
-    "term": "download descent / directional trails",
-    "description": "下箭頭蓄力後高速下落，方向性拖尾。 下載箭頭自上方加速下行、回彈後回位，向下拖尾與紋帶形成連續方向感；僅以傳入實際數值呈現傳輸進度。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 937,
     "trigger": "開始下載",
     "file": "animated/py-06-16-download.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-17-share": {
-    "name": "branch propagation / orbit node reveal",
-    "term": "branch propagation / orbit node reveal",
-    "description": "分支節點從中心向兩端飛出並旋轉鎖定。 中央菱紋聚合，連線向兩端描出，兩個節點由內側展開並回彈，彩色訊號沿線傳遞後淡出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1092,
     "trigger": "開啟分享",
     "file": "animated/py-06-17-share.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-18-bookmark": {
-    "name": "bookmark snap / nested stitch",
-    "term": "bookmark snap / nested stitch",
-    "description": "書籤從高處斜落，多次重力回彈。 書籤由上方斜入後垂直落位，菱形紋樣自中心分層組合，短暫縫線沿書籤外輪廓描出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1110,
     "trigger": "加入書籤",
     "file": "animated/py-06-18-bookmark.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-19-top": {
-    "name": "sequential chevrons / upward trails",
-    "term": "sequential chevrons / upward trails",
-    "description": "雙箭頭交錯躍升並回彈。 雙箭頭以不同相位向上推進並回位，底部菱紋同步回彈，兩道向上拖尾淡出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 842,
     "trigger": "回到頂部",
     "file": "animated/py-06-19-top.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-20-link": {
-    "name": "chain coupling / connector draw",
-    "term": "chain coupling / connector draw",
-    "description": "兩環大角度旋入與扣合。 兩個環由兩側旋入、彼此扣合後回正，中央連線描出，金色短線沿接合方向亮起。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1092,
     "trigger": "開啟連結",
     "file": "animated/py-06-20-link.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-21-photos": {
-    "name": "photo fan-out / layered bloom",
-    "term": "photo fan-out / layered bloom",
-    "description": "相片左右扇形大幅翻展，再回正。 兩張相片由疊合狀態反向旋開，越過原角度後平滑收回，角落雙花錯開旋展。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1247,
     "trigger": "開啟相簿",
     "file": "animated/py-06-21-photos.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-22-itinerary": {
-    "name": "checklist writing / sequential feedback",
-    "term": "checklist writing / sequential feedback",
-    "description": "行程卡從底部斜躍入，勾記逐筆揭露。 清單面板回彈展開，兩列文字及勾記先後連續描出，紋帶分段亮起，側邊流蘇隨慣性擺動。勾記僅為示範，不取代真實狀態。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1347,
     "trigger": "開啟行程",
     "file": "animated/py-06-22-itinerary.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-23-calendar": {
-    "name": "calendar wave / target lock",
-    "term": "calendar wave / target lock",
-    "description": "日曆格分波翻湧，選取格鎖定。 日期格以斜向波次逐一活化，指定格先縮小再放大落位，方框由外向內聚焦後淡出。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1147,
     "trigger": "選取日期",
     "file": "animated/py-06-23-calendar.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "py-06-24-pin": {
-    "name": "pin drop / triple ripple",
-    "term": "pin drop / triple ripple",
-    "description": "定位圖釘高落差下墜、兩次強回彈、落點波紋。 圖釘從上方下墜，接地時以尖端為軸產生短暫彈性回饋，三圈同心波向外擴散，中心菱紋保留完整形狀。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1356,
     "trigger": "完成定位",
     "file": "animated/py-06-24-pin.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-home": {
@@ -752,7 +752,7 @@
     "file": "animated/pds-home.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-back": {
@@ -764,7 +764,7 @@
     "file": "animated/pds-back.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-forward": {
@@ -776,7 +776,7 @@
     "file": "animated/pds-forward.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-close": {
@@ -788,7 +788,7 @@
     "file": "animated/pds-close.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-plus": {
@@ -800,7 +800,7 @@
     "file": "animated/pds-plus.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-minus": {
@@ -812,7 +812,7 @@
     "file": "animated/pds-minus.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-check": {
@@ -824,7 +824,7 @@
     "file": "animated/pds-check.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-more": {
@@ -836,7 +836,7 @@
     "file": "animated/pds-more.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-menu": {
@@ -848,7 +848,7 @@
     "file": "animated/pds-menu.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-expand": {
@@ -860,7 +860,7 @@
     "file": "animated/pds-expand.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-collapse": {
@@ -872,7 +872,7 @@
     "file": "animated/pds-collapse.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-external": {
@@ -884,7 +884,7 @@
     "file": "animated/pds-external.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-refresh": {
@@ -896,7 +896,7 @@
     "file": "animated/pds-refresh.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-drag": {
@@ -908,7 +908,7 @@
     "file": "animated/pds-drag.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-edit": {
@@ -920,7 +920,7 @@
     "file": "animated/pds-edit.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-trash": {
@@ -932,7 +932,7 @@
     "file": "animated/pds-trash.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-copy": {
@@ -944,7 +944,7 @@
     "file": "animated/pds-copy.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-save": {
@@ -956,7 +956,7 @@
     "file": "animated/pds-save.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-print": {
@@ -968,7 +968,7 @@
     "file": "animated/pds-print.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-quote": {
@@ -980,7 +980,7 @@
     "file": "animated/pds-quote.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-archive-box": {
@@ -992,7 +992,7 @@
     "file": "animated/pds-archive-box.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-restore": {
@@ -1004,7 +1004,7 @@
     "file": "animated/pds-restore.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-flag": {
@@ -1016,7 +1016,7 @@
     "file": "animated/pds-flag.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-history": {
@@ -1028,7 +1028,7 @@
     "file": "animated/pds-history.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-file": {
@@ -1040,7 +1040,7 @@
     "file": "animated/pds-file.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-folder": {
@@ -1052,7 +1052,7 @@
     "file": "animated/pds-folder.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-filter": {
@@ -1064,7 +1064,7 @@
     "file": "animated/pds-filter.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-sort": {
@@ -1076,7 +1076,7 @@
     "file": "animated/pds-sort.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-advanced-search": {
@@ -1088,7 +1088,7 @@
     "file": "animated/pds-advanced-search.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-clear-filter": {
@@ -1100,7 +1100,7 @@
     "file": "animated/pds-clear-filter.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-list": {
@@ -1112,7 +1112,7 @@
     "file": "animated/pds-list.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-grid": {
@@ -1124,7 +1124,7 @@
     "file": "animated/pds-grid.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-sliders": {
@@ -1136,7 +1136,7 @@
     "file": "animated/pds-sliders.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-culture-history": {
@@ -1148,7 +1148,7 @@
     "file": "animated/pds-culture-history.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-ritual-calendar": {
@@ -1160,7 +1160,7 @@
     "file": "animated/pds-ritual-calendar.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-song": {
@@ -1172,7 +1172,7 @@
     "file": "animated/pds-song.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-craft": {
@@ -1184,7 +1184,7 @@
     "file": "animated/pds-craft.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-architecture": {
@@ -1196,7 +1196,7 @@
     "file": "animated/pds-architecture.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-source": {
@@ -1208,7 +1208,7 @@
     "file": "animated/pds-source.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-oral-history": {
@@ -1220,7 +1220,7 @@
     "file": "animated/pds-oral-history.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-heritage": {
@@ -1232,7 +1232,7 @@
     "file": "animated/pds-heritage.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-locate": {
@@ -1244,7 +1244,7 @@
     "file": "animated/pds-locate.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-compass": {
@@ -1256,7 +1256,7 @@
     "file": "animated/pds-compass.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-layers": {
@@ -1268,7 +1268,7 @@
     "file": "animated/pds-layers.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-satellite": {
@@ -1280,7 +1280,7 @@
     "file": "animated/pds-satellite.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-route": {
@@ -1292,7 +1292,7 @@
     "file": "animated/pds-route.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-cluster": {
@@ -1304,7 +1304,7 @@
     "file": "animated/pds-cluster.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-zoom-in": {
@@ -1316,7 +1316,7 @@
     "file": "animated/pds-zoom-in.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-zoom-out": {
@@ -1328,7 +1328,7 @@
     "file": "animated/pds-zoom-out.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-navigation": {
@@ -1340,7 +1340,7 @@
     "file": "animated/pds-navigation.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-map-area": {
@@ -1352,7 +1352,7 @@
     "file": "animated/pds-map-area.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-trail": {
@@ -1364,7 +1364,7 @@
     "file": "animated/pds-trail.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-volume": {
@@ -1376,7 +1376,7 @@
     "file": "animated/pds-volume.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-mute": {
@@ -1388,7 +1388,7 @@
     "file": "animated/pds-mute.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-previous": {
@@ -1400,7 +1400,7 @@
     "file": "animated/pds-previous.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-next": {
@@ -1412,7 +1412,7 @@
     "file": "animated/pds-next.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-rewind": {
@@ -1424,7 +1424,7 @@
     "file": "animated/pds-rewind.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-fast-forward": {
@@ -1436,7 +1436,7 @@
     "file": "animated/pds-fast-forward.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-repeat": {
@@ -1448,7 +1448,7 @@
     "file": "animated/pds-repeat.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-shuffle": {
@@ -1460,7 +1460,7 @@
     "file": "animated/pds-shuffle.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-queue": {
@@ -1472,7 +1472,7 @@
     "file": "animated/pds-queue.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-fullscreen": {
@@ -1484,7 +1484,7 @@
     "file": "animated/pds-fullscreen.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-fullscreen-exit": {
@@ -1496,7 +1496,7 @@
     "file": "animated/pds-fullscreen-exit.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-pip": {
@@ -1508,7 +1508,7 @@
     "file": "animated/pds-pip.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-captions": {
@@ -1520,7 +1520,7 @@
     "file": "animated/pds-captions.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-quality": {
@@ -1532,7 +1532,7 @@
     "file": "animated/pds-quality.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-speed": {
@@ -1544,7 +1544,7 @@
     "file": "animated/pds-speed.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-chapters": {
@@ -1556,7 +1556,7 @@
     "file": "animated/pds-chapters.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-ab-loop": {
@@ -1568,7 +1568,7 @@
     "file": "animated/pds-ab-loop.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-mic": {
@@ -1580,7 +1580,7 @@
     "file": "animated/pds-mic.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-record": {
@@ -1592,7 +1592,7 @@
     "file": "animated/pds-record.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-stop": {
@@ -1604,7 +1604,7 @@
     "file": "animated/pds-stop.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-shadowing": {
@@ -1616,7 +1616,7 @@
     "file": "animated/pds-shadowing.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-dictionary": {
@@ -1628,7 +1628,7 @@
     "file": "animated/pds-dictionary.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-lesson": {
@@ -1640,7 +1640,7 @@
     "file": "animated/pds-lesson.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-quiz": {
@@ -1652,7 +1652,7 @@
     "file": "animated/pds-quiz.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-review": {
@@ -1664,7 +1664,7 @@
     "file": "animated/pds-review.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-learning-log": {
@@ -1676,7 +1676,7 @@
     "file": "animated/pds-learning-log.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-dialect": {
@@ -1688,7 +1688,7 @@
     "file": "animated/pds-dialect.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-flashcard": {
@@ -1700,7 +1700,7 @@
     "file": "animated/pds-flashcard.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-headphones": {
@@ -1712,7 +1712,7 @@
     "file": "animated/pds-headphones.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-like": {
@@ -1724,7 +1724,7 @@
     "file": "animated/pds-like.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-comment": {
@@ -1736,7 +1736,7 @@
     "file": "animated/pds-comment.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-reply": {
@@ -1748,7 +1748,7 @@
     "file": "animated/pds-reply.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-repost": {
@@ -1760,7 +1760,7 @@
     "file": "animated/pds-repost.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-follow": {
@@ -1772,7 +1772,7 @@
     "file": "animated/pds-follow.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-unfollow": {
@@ -1784,7 +1784,7 @@
     "file": "animated/pds-unfollow.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-block": {
@@ -1796,7 +1796,7 @@
     "file": "animated/pds-block.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-story": {
@@ -1808,7 +1808,7 @@
     "file": "animated/pds-story.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-send": {
@@ -1820,7 +1820,7 @@
     "file": "animated/pds-send.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-attachment": {
@@ -1832,7 +1832,7 @@
     "file": "animated/pds-attachment.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-emoji": {
@@ -1844,7 +1844,7 @@
     "file": "animated/pds-emoji.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-read": {
@@ -1856,7 +1856,7 @@
     "file": "animated/pds-read.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-login": {
@@ -1868,7 +1868,7 @@
     "file": "animated/pds-login.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-logout": {
@@ -1880,7 +1880,7 @@
     "file": "animated/pds-logout.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-signup": {
@@ -1892,7 +1892,7 @@
     "file": "animated/pds-signup.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-email": {
@@ -1904,7 +1904,7 @@
     "file": "animated/pds-email.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-password": {
@@ -1916,7 +1916,7 @@
     "file": "animated/pds-password.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-passkey": {
@@ -1928,7 +1928,7 @@
     "file": "animated/pds-passkey.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-device-verify": {
@@ -1940,7 +1940,7 @@
     "file": "animated/pds-device-verify.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-lock": {
@@ -1952,7 +1952,7 @@
     "file": "animated/pds-lock.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-unlock": {
@@ -1964,7 +1964,7 @@
     "file": "animated/pds-unlock.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-shield": {
@@ -1976,7 +1976,7 @@
     "file": "animated/pds-shield.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-permission": {
@@ -1988,7 +1988,7 @@
     "file": "animated/pds-permission.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-trusted": {
@@ -2000,7 +2000,7 @@
     "file": "animated/pds-trusted.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-privacy": {
@@ -2012,7 +2012,7 @@
     "file": "animated/pds-privacy.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-key": {
@@ -2024,7 +2024,7 @@
     "file": "animated/pds-key.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-eye-off": {
@@ -2036,7 +2036,7 @@
     "file": "animated/pds-eye-off.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-otp": {
@@ -2048,7 +2048,7 @@
     "file": "animated/pds-otp.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-server": {
@@ -2060,7 +2060,7 @@
     "file": "animated/pds-server.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-database": {
@@ -2072,7 +2072,7 @@
     "file": "animated/pds-database.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-api": {
@@ -2084,7 +2084,7 @@
     "file": "animated/pds-api.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-network": {
@@ -2096,7 +2096,7 @@
     "file": "animated/pds-network.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-storage": {
@@ -2108,7 +2108,7 @@
     "file": "animated/pds-storage.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-backup": {
@@ -2120,7 +2120,7 @@
     "file": "animated/pds-backup.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-sync": {
@@ -2132,7 +2132,7 @@
     "file": "animated/pds-sync.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-deploy": {
@@ -2144,7 +2144,7 @@
     "file": "animated/pds-deploy.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-cpu": {
@@ -2156,7 +2156,7 @@
     "file": "animated/pds-cpu.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-memory": {
@@ -2168,7 +2168,7 @@
     "file": "animated/pds-memory.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-disk": {
@@ -2180,7 +2180,7 @@
     "file": "animated/pds-disk.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-monitor": {
@@ -2192,7 +2192,7 @@
     "file": "animated/pds-monitor.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-logs": {
@@ -2204,7 +2204,7 @@
     "file": "animated/pds-logs.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-terminal": {
@@ -2216,7 +2216,7 @@
     "file": "animated/pds-terminal.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-schedule": {
@@ -2228,7 +2228,7 @@
     "file": "animated/pds-schedule.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-audit": {
@@ -2240,7 +2240,7 @@
     "file": "animated/pds-audit.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-batch": {
@@ -2252,7 +2252,7 @@
     "file": "animated/pds-batch.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-workflow": {
@@ -2264,7 +2264,7 @@
     "file": "animated/pds-workflow.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-code": {
@@ -2276,7 +2276,7 @@
     "file": "animated/pds-code.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-success": {
@@ -2288,7 +2288,7 @@
     "file": "animated/pds-success.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-warning": {
@@ -2300,7 +2300,7 @@
     "file": "animated/pds-warning.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-error": {
@@ -2312,7 +2312,7 @@
     "file": "animated/pds-error.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-info": {
@@ -2324,7 +2324,7 @@
     "file": "animated/pds-info.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-offline": {
@@ -2336,7 +2336,7 @@
     "file": "animated/pds-offline.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-maintenance": {
@@ -2348,7 +2348,7 @@
     "file": "animated/pds-maintenance.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-timeout": {
@@ -2360,7 +2360,7 @@
     "file": "animated/pds-timeout.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-retry": {
@@ -2372,7 +2372,7 @@
     "file": "animated/pds-retry.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-empty": {
@@ -2384,7 +2384,7 @@
     "file": "animated/pds-empty.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-loading": {
@@ -2396,7 +2396,7 @@
     "file": "animated/pds-loading.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-font-size": {
@@ -2408,7 +2408,7 @@
     "file": "animated/pds-font-size.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-contrast": {
@@ -2420,7 +2420,7 @@
     "file": "animated/pds-contrast.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-moon": {
@@ -2432,7 +2432,7 @@
     "file": "animated/pds-moon.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-sun": {
@@ -2444,7 +2444,7 @@
     "file": "animated/pds-sun.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-language": {
@@ -2456,7 +2456,7 @@
     "file": "animated/pds-language.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-reduced-motion": {
@@ -2468,7 +2468,7 @@
     "file": "animated/pds-reduced-motion.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-reader": {
@@ -2480,7 +2480,7 @@
     "file": "animated/pds-reader.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-keyboard": {
@@ -2492,7 +2492,7 @@
     "file": "animated/pds-keyboard.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-accessibility": {
@@ -2504,7 +2504,7 @@
     "file": "animated/pds-accessibility.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-ticket": {
@@ -2516,7 +2516,7 @@
     "file": "animated/pds-ticket.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-qr": {
@@ -2528,7 +2528,7 @@
     "file": "animated/pds-qr.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-clock": {
@@ -2540,7 +2540,7 @@
     "file": "animated/pds-clock.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-help": {
@@ -2552,7 +2552,7 @@
     "file": "animated/pds-help.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-feedback": {
@@ -2564,7 +2564,7 @@
     "file": "animated/pds-feedback.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-contact": {
@@ -2576,7 +2576,7 @@
     "file": "animated/pds-contact.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-image": {
@@ -2588,7 +2588,7 @@
     "file": "animated/pds-image.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-upload-file": {
@@ -2600,7 +2600,7 @@
     "file": "animated/pds-upload-file.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds-download-file": {
@@ -2612,7 +2612,7 @@
     "file": "animated/pds-download-file.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-diamond-relief": {
@@ -2784,123 +2784,123 @@
     "fpsTolerance": 5
   },
   "pds3d-culture-book": {
-    "name": "3D cultural book",
-    "term": "3D cultural book",
-    "description": "書脊固定，左右書頁由內收至展開，頁面菱紋及花飾隨頁面運動。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1250,
     "trigger": "文化探索入口",
     "file": "animated/pds3d-culture-book.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-community-map": {
-    "name": "Folded map and route",
-    "term": "Folded map and route",
-    "description": "三片地圖依折線展開，路線沿固定路徑描繪，圖釘最後落在指定位置。畫面是抽象地圖，不是實際部落座標。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1600,
     "trigger": "部落地圖入口",
     "file": "animated/pds3d-community-map.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-map-pin": {
-    "name": "Diamond location pin",
-    "term": "Diamond location pin",
-    "description": "圖釘從上方下落、落地回彈；地面兩圈定位波紋向外擴散，不改變圖釘輪廓。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1400,
     "trigger": "定位成功",
     "file": "animated/pds3d-map-pin.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-film-board": {
-    "name": "Clapperboard open and close",
-    "term": "Clapperboard open and close",
-    "description": "場記板頂部繞固定鉸鏈翻起並合上，播放三角同步回彈，底部刺繡飾帶不變形。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1180,
     "trigger": "影音典藏入口",
     "file": "animated/pds3d-film-board.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-language-bubble": {
-    "name": "Speech bubble with line reveal",
-    "term": "Speech bubble with line reveal",
-    "description": "前後對話框保持分層，前景線條依序描繪，花飾短暫綻放；不使用未核實族語文字。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1250,
     "trigger": "族語學習入口",
     "file": "animated/pds3d-language-bubble.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-calendar": {
-    "name": "Calendar page and date selection",
-    "term": "Calendar page and date selection",
-    "description": "日曆裝訂環固定，日期格波次抬升，選取格沿欄位滑動後回到目前日期。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1450,
     "trigger": "活動日期選取",
     "file": "animated/pds3d-calendar.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-favorite-heart": {
-    "name": "Embroidered heart pulse",
-    "term": "Embroidered heart pulse",
-    "description": "愛心短促雙次回彈，中心菱紋維持附著，流蘇延遲擺盪。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1000,
     "trigger": "收藏切換",
     "file": "animated/pds3d-favorite-heart.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-notification-bell": {
-    "name": "Bell swing and signal rings",
-    "term": "Bell swing and signal rings",
-    "description": "鈴身繞頂部吊點左右擺盪，金色鈴舌反向跟隨，兩側聲波沿弧線擴散。此為功能圖示，非服飾臀鈴。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1450,
     "trigger": "新通知抵達",
     "file": "animated/pds3d-notification-bell.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-search-lens": {
-    "name": "Lens scan and focus",
-    "term": "Lens scan and focus",
-    "description": "手柄及透鏡一起沿斜向掃視，中心花紋跟隨透鏡；四角對焦標記短暫靠攏。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1350,
     "trigger": "搜尋／定位結果",
     "file": "animated/pds3d-search-lens.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-settings-gear": {
-    "name": "Gear rotation with fixed center",
-    "term": "Gear rotation with fixed center",
-    "description": "外部齒輪先蓄力反轉後加速旋轉一圈；中心菱紋及底座固定，不讓整個圖示旋轉。",
+    "name": "2D outline reveal",
+    "term": "2D outline reveal",
+    "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
     "durationMs": 1380,
     "trigger": "開啟設定",
     "file": "animated/pds3d-settings-gear.svg",
     "targetFps": 60,
     "loop": false,
-    "status": "2.5D-upgrade",
+    "status": "2D-functional",
     "fpsTolerance": 5
   },
   "pds3d-button-press": {

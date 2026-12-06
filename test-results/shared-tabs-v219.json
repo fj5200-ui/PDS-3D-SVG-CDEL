@@ -1,0 +1,546 @@
+{
+  "version": "2.19.0-rc.1",
+  "suite": "controlled-shared-tabs",
+  "source": "5ab8ae07d5c89a85034d2b383831d4e09bbbaaf6",
+  "checks": [
+    {
+      "name": "light underline initial selected",
+      "passed": true
+    },
+    {
+      "name": "light underline literal labels",
+      "passed": true
+    },
+    {
+      "name": "light underline request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "light underline external commit",
+      "passed": true
+    },
+    {
+      "name": "light underline single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light underline disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "light underline instance isolation",
+      "passed": true
+    },
+    {
+      "name": "light underline keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "light underline proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "light underline caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "light underline disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "light pill initial selected",
+      "passed": true
+    },
+    {
+      "name": "light pill literal labels",
+      "passed": true
+    },
+    {
+      "name": "light pill request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "light pill external commit",
+      "passed": true
+    },
+    {
+      "name": "light pill single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light pill disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "light pill instance isolation",
+      "passed": true
+    },
+    {
+      "name": "light pill keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "light pill proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "light pill caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "light pill disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs initial selected",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs literal labels",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs external commit",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs instance isolation",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "light cardtabs disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs initial selected",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs literal labels",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs external commit",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs instance isolation",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "light scrolltabs disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "light vertical initial selected",
+      "passed": true
+    },
+    {
+      "name": "light vertical literal labels",
+      "passed": true
+    },
+    {
+      "name": "light vertical request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "light vertical external commit",
+      "passed": true
+    },
+    {
+      "name": "light vertical single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light vertical disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "light vertical instance isolation",
+      "passed": true
+    },
+    {
+      "name": "light vertical keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "light vertical proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "light vertical caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "light vertical disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "light segmented initial selected",
+      "passed": true
+    },
+    {
+      "name": "light segmented literal labels",
+      "passed": true
+    },
+    {
+      "name": "light segmented request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "light segmented external commit",
+      "passed": true
+    },
+    {
+      "name": "light segmented single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light segmented disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "light segmented instance isolation",
+      "passed": true
+    },
+    {
+      "name": "light segmented keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "light segmented proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "light segmented caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "light segmented disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "dark underline initial selected",
+      "passed": true
+    },
+    {
+      "name": "dark underline literal labels",
+      "passed": true
+    },
+    {
+      "name": "dark underline request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "dark underline external commit",
+      "passed": true
+    },
+    {
+      "name": "dark underline single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark underline disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "dark underline instance isolation",
+      "passed": true
+    },
+    {
+      "name": "dark underline keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "dark underline proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "dark underline caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "dark underline disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "dark pill initial selected",
+      "passed": true
+    },
+    {
+      "name": "dark pill literal labels",
+      "passed": true
+    },
+    {
+      "name": "dark pill request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "dark pill external commit",
+      "passed": true
+    },
+    {
+      "name": "dark pill single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark pill disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "dark pill instance isolation",
+      "passed": true
+    },
+    {
+      "name": "dark pill keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "dark pill proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "dark pill caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "dark pill disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs initial selected",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs literal labels",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs external commit",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs instance isolation",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "dark cardtabs disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs initial selected",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs literal labels",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs external commit",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs instance isolation",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "dark scrolltabs disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "dark vertical initial selected",
+      "passed": true
+    },
+    {
+      "name": "dark vertical literal labels",
+      "passed": true
+    },
+    {
+      "name": "dark vertical request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "dark vertical external commit",
+      "passed": true
+    },
+    {
+      "name": "dark vertical single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark vertical disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "dark vertical instance isolation",
+      "passed": true
+    },
+    {
+      "name": "dark vertical keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "dark vertical proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "dark vertical caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "dark vertical disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "dark segmented initial selected",
+      "passed": true
+    },
+    {
+      "name": "dark segmented literal labels",
+      "passed": true
+    },
+    {
+      "name": "dark segmented request without optimistic selection",
+      "passed": true
+    },
+    {
+      "name": "dark segmented external commit",
+      "passed": true
+    },
+    {
+      "name": "dark segmented single selected and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark segmented disabled and invalid rejected",
+      "passed": true
+    },
+    {
+      "name": "dark segmented instance isolation",
+      "passed": true
+    },
+    {
+      "name": "dark segmented keyboard skips disabled",
+      "passed": true
+    },
+    {
+      "name": "dark segmented proper accessible panel relation",
+      "passed": true
+    },
+    {
+      "name": "dark segmented caller-owned panel cannot trigger demo actions",
+      "passed": true
+    },
+    {
+      "name": "dark segmented disposal clears owners",
+      "passed": true
+    },
+    {
+      "name": "duplicate IDs rejected before mounting",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

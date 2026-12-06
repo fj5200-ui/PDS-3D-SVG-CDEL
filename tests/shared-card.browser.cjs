@@ -74,5 +74,5 @@ test('six controlled 3D card variants, both themes and offline preview',async()=
  check('offline zero HTTP and errors',network.length===0&&report.errors.length===0);
  report.status='passed';
  }catch(e){report.status='failed';report.failure=String(e);throw e}
- finally{await browser?.close();writeFileSync(join(root,'test-results/shared-card-v218.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,checks:report.checks.length,passed:report.checks.filter(x=>x.passed).length,errors:report.errors,failure:report.failure}))}
+ finally{await browser?.close();writeFileSync(join(root,'test-results/shared-card-v219.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,checks:report.checks.length,passed:report.checks.filter(x=>x.passed).length,errors:report.errors,failure:report.failure}))}
 });

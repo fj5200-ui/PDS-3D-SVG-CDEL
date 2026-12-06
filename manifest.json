@@ -1351,25 +1351,26 @@
       128
     ],
     "file": "svg/py-06-01-book.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "book opening / layered stitch bloom",
-      "term": "book opening / layered stitch bloom",
-      "description": "兩側書頁從近乎合攏展至超出原位，回彈後穩定。 書頁由書脊向左右展開，雙側菱紋分層織入，頂部花環旋展，書脊金色描線後淡出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1083,
       "trigger": "選取文化探索",
       "file": "animated/py-06-01-book.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-01-book.svg",
     "dark": "themes/dark/svg/py-06-01-book.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-02-map",
@@ -1386,25 +1387,26 @@
       128
     ],
     "file": "svg/py-06-02-map.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "route trace / traveling waypoint / pin impact",
-      "term": "route trace / traveling waypoint / pin impact",
-      "description": "折疊地圖大幅展開，圖釘高落差雙次回彈。 地圖輪廓展開，藍色路徑沿行進方向描線，彩色節點接續亮起，圖釘從上方落下，落點擴散兩圈。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1329,
       "trigger": "開啟地圖",
       "file": "animated/py-06-02-map.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-02-map.svg",
     "dark": "themes/dark/svg/py-06-02-map.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-03-film",
@@ -1421,25 +1423,26 @@
       128
     ],
     "file": "svg/py-06-03-film.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "clapperboard snap / tassel follow-through",
-      "term": "clapperboard snap / tassel follow-through",
-      "description": "場記板以兩次大角度開合，播放符號強彈。 場記板連續開合，播放符號回彈，紋帶分段亮起，三束流蘇依延遲和慣性各自擺盪。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1301,
       "trigger": "進入影音",
       "file": "animated/py-06-03-film.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-03-film.svg",
     "dark": "themes/dark/svg/py-06-03-film.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-04-speech",
@@ -1456,25 +1459,26 @@
       128
     ],
     "file": "svg/py-06-04-speech.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "speech reveal / stitch bloom",
-      "term": "speech reveal / stitch bloom",
-      "description": "對話框斜向躍入，超越終點再回正。 雙層對話框斜向躍入，內部線條順序描寫，菱紋由外至內組合，兩朵花各自旋展。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1201,
       "trigger": "開啟族語內容",
       "file": "animated/py-06-04-speech.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-04-speech.svg",
     "dark": "themes/dark/svg/py-06-04-speech.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-05-event",
@@ -1491,25 +1495,26 @@
       128
     ],
     "file": "svg/py-06-05-event.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "原圖為會所造型，因建築形制待查，本版改為花飾日曆的活動圖示。",
     "motion": {
-      "name": "calendar selection / flower bloom",
-      "term": "calendar selection / flower bloom",
-      "description": "日期格分波錯開翻起，短暫放大至約1.65倍。 日曆格子以連續波次依序亮起，指定日期沿格線聚焦回彈，頂角花飾錯開綻放，聚焦描邊淡出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1183,
       "trigger": "選取活動",
       "file": "animated/py-06-05-event.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-05-event.svg",
     "dark": "themes/dark/svg/py-06-05-event.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-06-news",
@@ -1526,25 +1531,26 @@
       128
     ],
     "file": "svg/py-06-06-news.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "editorial reveal / staggered print",
-      "term": "editorial reveal / staggered print",
-      "description": "新聞紙從遠處斜向飛入，帶角度與尺度回彈。 新聞卡先由斜角滑入回正，版頭菱紋展開，五條內文線依閱讀次序寫出，末端花飾旋展。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1329,
       "trigger": "開啟最新消息",
       "file": "animated/py-06-06-news.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-06-news.svg",
     "dark": "themes/dark/svg/py-06-06-news.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-07-heart",
@@ -1561,25 +1567,26 @@
       128
     ],
     "file": "svg/py-06-07-heart.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "heart impact / diamond burst / tassel inertia",
-      "term": "heart impact / diamond burst / tassel inertia",
-      "description": "愛心蓄力壓縮後雙次強烈跳動，彩紋粒子延展。 愛心與流蘇作為連接的整體先蓄力再雙次回彈，中央菱紋分層脈動，八枚彩色菱紋沿弧線散開淡出，流蘇延遲擺盪。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1320,
       "trigger": "收藏成功",
       "file": "animated/py-06-07-heart.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-07-heart.svg",
     "dark": "themes/dark/svg/py-06-07-heart.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-08-notification",
@@ -1596,25 +1603,26 @@
       128
     ],
     "file": "svg/py-06-08-notification.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "damped bell swing / twin resonance waves",
-      "term": "damped bell swing / twin resonance waves",
-      "description": "鈴鐺最大約47度擺盪，多次衰減。 鈴鐺以掛環為軸做多次衰減擺盪，鈴舌保有獨立慣性，兩側三重弧線交錯擴散後消失。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1219,
       "trigger": "新通知",
       "file": "animated/py-06-08-notification.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-08-notification.svg",
     "dark": "themes/dark/svg/py-06-08-notification.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-09-mail",
@@ -1631,25 +1639,26 @@
       128
     ],
     "file": "svg/py-06-09-mail.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "envelope flap / letter rise / seal stamp",
-      "term": "envelope flap / letter rise / seal stamp",
-      "description": "信封斜飛入場，信紙向上大幅展開再收回。 信封斜向滑入回正，紙張從信封背後向上滑出再收回，封口沿線描繪，中央菱紋封印帶重量感地落位。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1201,
       "trigger": "新訊息或開啟私訊",
       "file": "animated/py-06-09-mail.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-09-mail.svg",
     "dark": "themes/dark/svg/py-06-09-mail.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-10-search",
@@ -1666,25 +1675,26 @@
       128
     ],
     "file": "svg/py-06-10-search.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "magnifier sweep / focus reticle",
-      "term": "magnifier sweep / focus reticle",
-      "description": "放大鏡四方向連續掃視，回到中心。 放大鏡由左上向右下掃視再回到原位，鏡柄與鏡面保持連接，鏡心花紋旋展，四角聚焦線向內收束。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1215,
       "trigger": "啟動搜尋",
       "file": "animated/py-06-10-search.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-10-search.svg",
     "dark": "themes/dark/svg/py-06-10-search.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-11-people",
@@ -1701,25 +1711,26 @@
       128
     ],
     "file": "svg/py-06-11-people.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "member assembly / wreath stagger",
-      "term": "member assembly / wreath stagger",
-      "description": "人物從兩側大幅旋入聚合。 兩個人物由左右靠近、錯開回彈，底部彩色弧線描繪，三枚菱紋粒子沿弧線飄起。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1147,
       "trigger": "開啟會員",
       "file": "animated/py-06-11-people.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-11-people.svg",
     "dark": "themes/dark/svg/py-06-11-people.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-12-gear",
@@ -1736,25 +1747,26 @@
       128
     ],
     "file": "svg/py-06-12-gear.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "gear spin / nested medallion lock",
-      "term": "gear spin / nested medallion lock",
-      "description": "齒輪預備反轉，再旋轉三圈與回正。 外齒輪先預備反轉，再加速轉動三圈並帶少量反向回彈，中心菱紋分層縮放鎖定，環形波紋最後淡出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1128,
       "trigger": "開啟設定",
       "file": "animated/py-06-12-gear.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-12-gear.svg",
     "dark": "themes/dark/svg/py-06-12-gear.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-13-play",
@@ -1771,25 +1783,26 @@
       128
     ],
     "file": "svg/py-06-13-play.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "pause-to-play morph / concentric ripple",
-      "term": "pause-to-play morph / concentric ripple",
-      "description": "播放符號形變搭配橫向擠壓伸展。 兩條暫停直線沿相同路徑拓撲收合成三角形，中心帶彈性回饋，雙圈描線向外擴散。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 728,
       "trigger": "切換至播放圖示",
       "file": "animated/py-06-13-play.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-13-play.svg",
     "dark": "themes/dark/svg/py-06-13-play.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-14-pause",
@@ -1806,25 +1819,26 @@
       128
     ],
     "file": "svg/py-06-14-pause.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "play-to-pause morph / braking ripple",
-      "term": "play-to-pause morph / braking ripple",
-      "description": "暫停符號形變搭配縱向擠壓伸展。 播放三角連續分裂成兩條暫停直線，形變中帶方向性制動，雙圈描線向外擴散後消失。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 728,
       "trigger": "切換至暫停圖示",
       "file": "animated/py-06-14-pause.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-14-pause.svg",
     "dark": "themes/dark/svg/py-06-14-pause.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-15-upload",
@@ -1841,25 +1855,26 @@
       128
     ],
     "file": "svg/py-06-15-upload.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "upload thrust / directional trails",
-      "term": "upload thrust / directional trails",
-      "description": "上箭頭蓄力後高速躍升，方向性拖尾。 上傳箭頭由下向上連續推進再回位，三段向上拖尾依序消散，底部紋帶沿方向亮起；僅以傳入實際數值呈現傳輸進度。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 937,
       "trigger": "開始上傳",
       "file": "animated/py-06-15-upload.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-15-upload.svg",
     "dark": "themes/dark/svg/py-06-15-upload.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-16-download",
@@ -1876,25 +1891,26 @@
       128
     ],
     "file": "svg/py-06-16-download.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "download descent / directional trails",
-      "term": "download descent / directional trails",
-      "description": "下箭頭蓄力後高速下落，方向性拖尾。 下載箭頭自上方加速下行、回彈後回位，向下拖尾與紋帶形成連續方向感；僅以傳入實際數值呈現傳輸進度。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 937,
       "trigger": "開始下載",
       "file": "animated/py-06-16-download.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-16-download.svg",
     "dark": "themes/dark/svg/py-06-16-download.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-17-share",
@@ -1911,25 +1927,26 @@
       128
     ],
     "file": "svg/py-06-17-share.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "branch propagation / orbit node reveal",
-      "term": "branch propagation / orbit node reveal",
-      "description": "分支節點從中心向兩端飛出並旋轉鎖定。 中央菱紋聚合，連線向兩端描出，兩個節點由內側展開並回彈，彩色訊號沿線傳遞後淡出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1092,
       "trigger": "開啟分享",
       "file": "animated/py-06-17-share.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-17-share.svg",
     "dark": "themes/dark/svg/py-06-17-share.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-18-bookmark",
@@ -1946,25 +1963,26 @@
       128
     ],
     "file": "svg/py-06-18-bookmark.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "bookmark snap / nested stitch",
-      "term": "bookmark snap / nested stitch",
-      "description": "書籤從高處斜落，多次重力回彈。 書籤由上方斜入後垂直落位，菱形紋樣自中心分層組合，短暫縫線沿書籤外輪廓描出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1110,
       "trigger": "加入書籤",
       "file": "animated/py-06-18-bookmark.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-18-bookmark.svg",
     "dark": "themes/dark/svg/py-06-18-bookmark.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-19-top",
@@ -1981,25 +1999,26 @@
       128
     ],
     "file": "svg/py-06-19-top.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "sequential chevrons / upward trails",
-      "term": "sequential chevrons / upward trails",
-      "description": "雙箭頭交錯躍升並回彈。 雙箭頭以不同相位向上推進並回位，底部菱紋同步回彈，兩道向上拖尾淡出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 842,
       "trigger": "回到頂部",
       "file": "animated/py-06-19-top.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-19-top.svg",
     "dark": "themes/dark/svg/py-06-19-top.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-20-link",
@@ -2016,25 +2035,26 @@
       128
     ],
     "file": "svg/py-06-20-link.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "chain coupling / connector draw",
-      "term": "chain coupling / connector draw",
-      "description": "兩環大角度旋入與扣合。 兩個環由兩側旋入、彼此扣合後回正，中央連線描出，金色短線沿接合方向亮起。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1092,
       "trigger": "開啟連結",
       "file": "animated/py-06-20-link.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-20-link.svg",
     "dark": "themes/dark/svg/py-06-20-link.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-21-photos",
@@ -2051,25 +2071,26 @@
       128
     ],
     "file": "svg/py-06-21-photos.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "photo fan-out / layered bloom",
-      "term": "photo fan-out / layered bloom",
-      "description": "相片左右扇形大幅翻展，再回正。 兩張相片由疊合狀態反向旋開，越過原角度後平滑收回，角落雙花錯開旋展。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1247,
       "trigger": "開啟相簿",
       "file": "animated/py-06-21-photos.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-21-photos.svg",
     "dark": "themes/dark/svg/py-06-21-photos.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-22-itinerary",
@@ -2086,25 +2107,26 @@
       128
     ],
     "file": "svg/py-06-22-itinerary.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "checklist writing / sequential feedback",
-      "term": "checklist writing / sequential feedback",
-      "description": "行程卡從底部斜躍入，勾記逐筆揭露。 清單面板回彈展開，兩列文字及勾記先後連續描出，紋帶分段亮起，側邊流蘇隨慣性擺動。勾記僅為示範，不取代真實狀態。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1347,
       "trigger": "開啟行程",
       "file": "animated/py-06-22-itinerary.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-22-itinerary.svg",
     "dark": "themes/dark/svg/py-06-22-itinerary.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-23-calendar",
@@ -2121,25 +2143,26 @@
       128
     ],
     "file": "svg/py-06-23-calendar.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "calendar wave / target lock",
-      "term": "calendar wave / target lock",
-      "description": "日曆格分波翻湧，選取格鎖定。 日期格以斜向波次逐一活化，指定格先縮小再放大落位，方框由外向內聚焦後淡出。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1147,
       "trigger": "選取日期",
       "file": "animated/py-06-23-calendar.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-23-calendar.svg",
     "dark": "themes/dark/svg/py-06-23-calendar.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "py-06-24-pin",
@@ -2156,25 +2179,26 @@
       128
     ],
     "file": "svg/py-06-24-pin.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "網站用現代設計元件，非傳統器物或固定文化象徵。",
     "motion": {
-      "name": "pin drop / triple ripple",
-      "term": "pin drop / triple ripple",
-      "description": "定位圖釘高落差下墜、兩次強回彈、落點波紋。 圖釘從上方下墜，接地時以尖端為軸產生短暫彈性回饋，三圈同心波向外擴散，中心菱紋保留完整形狀。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1356,
       "trigger": "完成定位",
       "file": "animated/py-06-24-pin.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/py-06-24-pin.svg",
     "dark": "themes/dark/svg/py-06-24-pin.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-home",
@@ -2190,7 +2214,7 @@
     ],
     "file": "svg/pds-home.svg",
     "lineFile": "line/pds-home.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2202,13 +2226,14 @@
       "file": "animated/pds-home.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-home.svg",
     "dark": "themes/dark/svg/pds-home.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-back",
@@ -2224,7 +2249,7 @@
     ],
     "file": "svg/pds-back.svg",
     "lineFile": "line/pds-back.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2236,13 +2261,14 @@
       "file": "animated/pds-back.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-back.svg",
     "dark": "themes/dark/svg/pds-back.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-forward",
@@ -2258,7 +2284,7 @@
     ],
     "file": "svg/pds-forward.svg",
     "lineFile": "line/pds-forward.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2270,13 +2296,14 @@
       "file": "animated/pds-forward.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-forward.svg",
     "dark": "themes/dark/svg/pds-forward.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-close",
@@ -2292,7 +2319,7 @@
     ],
     "file": "svg/pds-close.svg",
     "lineFile": "line/pds-close.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2304,13 +2331,14 @@
       "file": "animated/pds-close.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-close.svg",
     "dark": "themes/dark/svg/pds-close.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-plus",
@@ -2326,7 +2354,7 @@
     ],
     "file": "svg/pds-plus.svg",
     "lineFile": "line/pds-plus.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2338,13 +2366,14 @@
       "file": "animated/pds-plus.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-plus.svg",
     "dark": "themes/dark/svg/pds-plus.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-minus",
@@ -2360,7 +2389,7 @@
     ],
     "file": "svg/pds-minus.svg",
     "lineFile": "line/pds-minus.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2372,13 +2401,14 @@
       "file": "animated/pds-minus.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-minus.svg",
     "dark": "themes/dark/svg/pds-minus.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-check",
@@ -2394,7 +2424,7 @@
     ],
     "file": "svg/pds-check.svg",
     "lineFile": "line/pds-check.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2406,13 +2436,14 @@
       "file": "animated/pds-check.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-check.svg",
     "dark": "themes/dark/svg/pds-check.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-more",
@@ -2428,7 +2459,7 @@
     ],
     "file": "svg/pds-more.svg",
     "lineFile": "line/pds-more.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2440,13 +2471,14 @@
       "file": "animated/pds-more.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-more.svg",
     "dark": "themes/dark/svg/pds-more.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-menu",
@@ -2462,7 +2494,7 @@
     ],
     "file": "svg/pds-menu.svg",
     "lineFile": "line/pds-menu.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2474,13 +2506,14 @@
       "file": "animated/pds-menu.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-menu.svg",
     "dark": "themes/dark/svg/pds-menu.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-expand",
@@ -2496,7 +2529,7 @@
     ],
     "file": "svg/pds-expand.svg",
     "lineFile": "line/pds-expand.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2508,13 +2541,14 @@
       "file": "animated/pds-expand.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-expand.svg",
     "dark": "themes/dark/svg/pds-expand.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-collapse",
@@ -2530,7 +2564,7 @@
     ],
     "file": "svg/pds-collapse.svg",
     "lineFile": "line/pds-collapse.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2542,13 +2576,14 @@
       "file": "animated/pds-collapse.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-collapse.svg",
     "dark": "themes/dark/svg/pds-collapse.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-external",
@@ -2564,7 +2599,7 @@
     ],
     "file": "svg/pds-external.svg",
     "lineFile": "line/pds-external.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2576,13 +2611,14 @@
       "file": "animated/pds-external.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-external.svg",
     "dark": "themes/dark/svg/pds-external.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-refresh",
@@ -2598,7 +2634,7 @@
     ],
     "file": "svg/pds-refresh.svg",
     "lineFile": "line/pds-refresh.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2610,13 +2646,14 @@
       "file": "animated/pds-refresh.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-refresh.svg",
     "dark": "themes/dark/svg/pds-refresh.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-drag",
@@ -2632,7 +2669,7 @@
     ],
     "file": "svg/pds-drag.svg",
     "lineFile": "line/pds-drag.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2644,13 +2681,14 @@
       "file": "animated/pds-drag.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-drag.svg",
     "dark": "themes/dark/svg/pds-drag.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-edit",
@@ -2666,7 +2704,7 @@
     ],
     "file": "svg/pds-edit.svg",
     "lineFile": "line/pds-edit.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2678,13 +2716,14 @@
       "file": "animated/pds-edit.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-edit.svg",
     "dark": "themes/dark/svg/pds-edit.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-trash",
@@ -2700,7 +2739,7 @@
     ],
     "file": "svg/pds-trash.svg",
     "lineFile": "line/pds-trash.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2712,13 +2751,14 @@
       "file": "animated/pds-trash.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-trash.svg",
     "dark": "themes/dark/svg/pds-trash.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-copy",
@@ -2734,7 +2774,7 @@
     ],
     "file": "svg/pds-copy.svg",
     "lineFile": "line/pds-copy.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2746,13 +2786,14 @@
       "file": "animated/pds-copy.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-copy.svg",
     "dark": "themes/dark/svg/pds-copy.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-save",
@@ -2768,7 +2809,7 @@
     ],
     "file": "svg/pds-save.svg",
     "lineFile": "line/pds-save.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2780,13 +2821,14 @@
       "file": "animated/pds-save.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-save.svg",
     "dark": "themes/dark/svg/pds-save.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-print",
@@ -2802,7 +2844,7 @@
     ],
     "file": "svg/pds-print.svg",
     "lineFile": "line/pds-print.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2814,13 +2856,14 @@
       "file": "animated/pds-print.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-print.svg",
     "dark": "themes/dark/svg/pds-print.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-quote",
@@ -2836,7 +2879,7 @@
     ],
     "file": "svg/pds-quote.svg",
     "lineFile": "line/pds-quote.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2848,13 +2891,14 @@
       "file": "animated/pds-quote.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-quote.svg",
     "dark": "themes/dark/svg/pds-quote.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-archive-box",
@@ -2870,7 +2914,7 @@
     ],
     "file": "svg/pds-archive-box.svg",
     "lineFile": "line/pds-archive-box.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2882,13 +2926,14 @@
       "file": "animated/pds-archive-box.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-archive-box.svg",
     "dark": "themes/dark/svg/pds-archive-box.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-restore",
@@ -2904,7 +2949,7 @@
     ],
     "file": "svg/pds-restore.svg",
     "lineFile": "line/pds-restore.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2916,13 +2961,14 @@
       "file": "animated/pds-restore.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-restore.svg",
     "dark": "themes/dark/svg/pds-restore.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-flag",
@@ -2938,7 +2984,7 @@
     ],
     "file": "svg/pds-flag.svg",
     "lineFile": "line/pds-flag.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2950,13 +2996,14 @@
       "file": "animated/pds-flag.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-flag.svg",
     "dark": "themes/dark/svg/pds-flag.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-history",
@@ -2972,7 +3019,7 @@
     ],
     "file": "svg/pds-history.svg",
     "lineFile": "line/pds-history.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -2984,13 +3031,14 @@
       "file": "animated/pds-history.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-history.svg",
     "dark": "themes/dark/svg/pds-history.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-file",
@@ -3006,7 +3054,7 @@
     ],
     "file": "svg/pds-file.svg",
     "lineFile": "line/pds-file.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3018,13 +3066,14 @@
       "file": "animated/pds-file.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-file.svg",
     "dark": "themes/dark/svg/pds-file.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-folder",
@@ -3040,7 +3089,7 @@
     ],
     "file": "svg/pds-folder.svg",
     "lineFile": "line/pds-folder.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3052,13 +3101,14 @@
       "file": "animated/pds-folder.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-folder.svg",
     "dark": "themes/dark/svg/pds-folder.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-filter",
@@ -3074,7 +3124,7 @@
     ],
     "file": "svg/pds-filter.svg",
     "lineFile": "line/pds-filter.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3086,13 +3136,14 @@
       "file": "animated/pds-filter.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-filter.svg",
     "dark": "themes/dark/svg/pds-filter.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-sort",
@@ -3108,7 +3159,7 @@
     ],
     "file": "svg/pds-sort.svg",
     "lineFile": "line/pds-sort.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3120,13 +3171,14 @@
       "file": "animated/pds-sort.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-sort.svg",
     "dark": "themes/dark/svg/pds-sort.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-advanced-search",
@@ -3142,7 +3194,7 @@
     ],
     "file": "svg/pds-advanced-search.svg",
     "lineFile": "line/pds-advanced-search.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3154,13 +3206,14 @@
       "file": "animated/pds-advanced-search.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-advanced-search.svg",
     "dark": "themes/dark/svg/pds-advanced-search.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-clear-filter",
@@ -3176,7 +3229,7 @@
     ],
     "file": "svg/pds-clear-filter.svg",
     "lineFile": "line/pds-clear-filter.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3188,13 +3241,14 @@
       "file": "animated/pds-clear-filter.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-clear-filter.svg",
     "dark": "themes/dark/svg/pds-clear-filter.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-list",
@@ -3210,7 +3264,7 @@
     ],
     "file": "svg/pds-list.svg",
     "lineFile": "line/pds-list.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3222,13 +3276,14 @@
       "file": "animated/pds-list.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-list.svg",
     "dark": "themes/dark/svg/pds-list.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-grid",
@@ -3244,7 +3299,7 @@
     ],
     "file": "svg/pds-grid.svg",
     "lineFile": "line/pds-grid.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3256,13 +3311,14 @@
       "file": "animated/pds-grid.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-grid.svg",
     "dark": "themes/dark/svg/pds-grid.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-sliders",
@@ -3278,7 +3334,7 @@
     ],
     "file": "svg/pds-sliders.svg",
     "lineFile": "line/pds-sliders.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3290,13 +3346,14 @@
       "file": "animated/pds-sliders.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-sliders.svg",
     "dark": "themes/dark/svg/pds-sliders.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-culture-history",
@@ -3312,7 +3369,7 @@
     ],
     "file": "svg/pds-culture-history.svg",
     "lineFile": "line/pds-culture-history.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3324,13 +3381,14 @@
       "file": "animated/pds-culture-history.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-culture-history.svg",
     "dark": "themes/dark/svg/pds-culture-history.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-ritual-calendar",
@@ -3346,7 +3404,7 @@
     ],
     "file": "svg/pds-ritual-calendar.svg",
     "lineFile": "line/pds-ritual-calendar.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3358,13 +3416,14 @@
       "file": "animated/pds-ritual-calendar.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-ritual-calendar.svg",
     "dark": "themes/dark/svg/pds-ritual-calendar.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-song",
@@ -3380,7 +3439,7 @@
     ],
     "file": "svg/pds-song.svg",
     "lineFile": "line/pds-song.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3392,13 +3451,14 @@
       "file": "animated/pds-song.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-song.svg",
     "dark": "themes/dark/svg/pds-song.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-craft",
@@ -3414,7 +3474,7 @@
     ],
     "file": "svg/pds-craft.svg",
     "lineFile": "line/pds-craft.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3426,13 +3486,14 @@
       "file": "animated/pds-craft.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-craft.svg",
     "dark": "themes/dark/svg/pds-craft.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-architecture",
@@ -3448,7 +3509,7 @@
     ],
     "file": "svg/pds-architecture.svg",
     "lineFile": "line/pds-architecture.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3460,13 +3521,14 @@
       "file": "animated/pds-architecture.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-architecture.svg",
     "dark": "themes/dark/svg/pds-architecture.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-source",
@@ -3482,7 +3544,7 @@
     ],
     "file": "svg/pds-source.svg",
     "lineFile": "line/pds-source.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3494,13 +3556,14 @@
       "file": "animated/pds-source.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-source.svg",
     "dark": "themes/dark/svg/pds-source.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-oral-history",
@@ -3516,7 +3579,7 @@
     ],
     "file": "svg/pds-oral-history.svg",
     "lineFile": "line/pds-oral-history.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3528,13 +3591,14 @@
       "file": "animated/pds-oral-history.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-oral-history.svg",
     "dark": "themes/dark/svg/pds-oral-history.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-heritage",
@@ -3550,7 +3614,7 @@
     ],
     "file": "svg/pds-heritage.svg",
     "lineFile": "line/pds-heritage.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3562,13 +3626,14 @@
       "file": "animated/pds-heritage.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-heritage.svg",
     "dark": "themes/dark/svg/pds-heritage.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-locate",
@@ -3584,7 +3649,7 @@
     ],
     "file": "svg/pds-locate.svg",
     "lineFile": "line/pds-locate.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3596,13 +3661,14 @@
       "file": "animated/pds-locate.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-locate.svg",
     "dark": "themes/dark/svg/pds-locate.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-compass",
@@ -3618,7 +3684,7 @@
     ],
     "file": "svg/pds-compass.svg",
     "lineFile": "line/pds-compass.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3630,13 +3696,14 @@
       "file": "animated/pds-compass.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-compass.svg",
     "dark": "themes/dark/svg/pds-compass.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-layers",
@@ -3652,7 +3719,7 @@
     ],
     "file": "svg/pds-layers.svg",
     "lineFile": "line/pds-layers.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3664,13 +3731,14 @@
       "file": "animated/pds-layers.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-layers.svg",
     "dark": "themes/dark/svg/pds-layers.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-satellite",
@@ -3686,7 +3754,7 @@
     ],
     "file": "svg/pds-satellite.svg",
     "lineFile": "line/pds-satellite.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3698,13 +3766,14 @@
       "file": "animated/pds-satellite.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-satellite.svg",
     "dark": "themes/dark/svg/pds-satellite.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-route",
@@ -3720,7 +3789,7 @@
     ],
     "file": "svg/pds-route.svg",
     "lineFile": "line/pds-route.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3732,13 +3801,14 @@
       "file": "animated/pds-route.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-route.svg",
     "dark": "themes/dark/svg/pds-route.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-cluster",
@@ -3754,7 +3824,7 @@
     ],
     "file": "svg/pds-cluster.svg",
     "lineFile": "line/pds-cluster.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3766,13 +3836,14 @@
       "file": "animated/pds-cluster.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-cluster.svg",
     "dark": "themes/dark/svg/pds-cluster.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-zoom-in",
@@ -3788,7 +3859,7 @@
     ],
     "file": "svg/pds-zoom-in.svg",
     "lineFile": "line/pds-zoom-in.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3800,13 +3871,14 @@
       "file": "animated/pds-zoom-in.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-zoom-in.svg",
     "dark": "themes/dark/svg/pds-zoom-in.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-zoom-out",
@@ -3822,7 +3894,7 @@
     ],
     "file": "svg/pds-zoom-out.svg",
     "lineFile": "line/pds-zoom-out.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3834,13 +3906,14 @@
       "file": "animated/pds-zoom-out.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-zoom-out.svg",
     "dark": "themes/dark/svg/pds-zoom-out.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-navigation",
@@ -3856,7 +3929,7 @@
     ],
     "file": "svg/pds-navigation.svg",
     "lineFile": "line/pds-navigation.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3868,13 +3941,14 @@
       "file": "animated/pds-navigation.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-navigation.svg",
     "dark": "themes/dark/svg/pds-navigation.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-map-area",
@@ -3890,7 +3964,7 @@
     ],
     "file": "svg/pds-map-area.svg",
     "lineFile": "line/pds-map-area.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3902,13 +3976,14 @@
       "file": "animated/pds-map-area.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-map-area.svg",
     "dark": "themes/dark/svg/pds-map-area.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-trail",
@@ -3924,7 +3999,7 @@
     ],
     "file": "svg/pds-trail.svg",
     "lineFile": "line/pds-trail.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3936,13 +4011,14 @@
       "file": "animated/pds-trail.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-trail.svg",
     "dark": "themes/dark/svg/pds-trail.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-volume",
@@ -3958,7 +4034,7 @@
     ],
     "file": "svg/pds-volume.svg",
     "lineFile": "line/pds-volume.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -3970,13 +4046,14 @@
       "file": "animated/pds-volume.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-volume.svg",
     "dark": "themes/dark/svg/pds-volume.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-mute",
@@ -3992,7 +4069,7 @@
     ],
     "file": "svg/pds-mute.svg",
     "lineFile": "line/pds-mute.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4004,13 +4081,14 @@
       "file": "animated/pds-mute.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-mute.svg",
     "dark": "themes/dark/svg/pds-mute.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-previous",
@@ -4026,7 +4104,7 @@
     ],
     "file": "svg/pds-previous.svg",
     "lineFile": "line/pds-previous.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4038,13 +4116,14 @@
       "file": "animated/pds-previous.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-previous.svg",
     "dark": "themes/dark/svg/pds-previous.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-next",
@@ -4060,7 +4139,7 @@
     ],
     "file": "svg/pds-next.svg",
     "lineFile": "line/pds-next.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4072,13 +4151,14 @@
       "file": "animated/pds-next.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-next.svg",
     "dark": "themes/dark/svg/pds-next.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-rewind",
@@ -4094,7 +4174,7 @@
     ],
     "file": "svg/pds-rewind.svg",
     "lineFile": "line/pds-rewind.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4106,13 +4186,14 @@
       "file": "animated/pds-rewind.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-rewind.svg",
     "dark": "themes/dark/svg/pds-rewind.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-fast-forward",
@@ -4128,7 +4209,7 @@
     ],
     "file": "svg/pds-fast-forward.svg",
     "lineFile": "line/pds-fast-forward.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4140,13 +4221,14 @@
       "file": "animated/pds-fast-forward.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-fast-forward.svg",
     "dark": "themes/dark/svg/pds-fast-forward.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-repeat",
@@ -4162,7 +4244,7 @@
     ],
     "file": "svg/pds-repeat.svg",
     "lineFile": "line/pds-repeat.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4174,13 +4256,14 @@
       "file": "animated/pds-repeat.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-repeat.svg",
     "dark": "themes/dark/svg/pds-repeat.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-shuffle",
@@ -4196,7 +4279,7 @@
     ],
     "file": "svg/pds-shuffle.svg",
     "lineFile": "line/pds-shuffle.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4208,13 +4291,14 @@
       "file": "animated/pds-shuffle.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-shuffle.svg",
     "dark": "themes/dark/svg/pds-shuffle.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-queue",
@@ -4230,7 +4314,7 @@
     ],
     "file": "svg/pds-queue.svg",
     "lineFile": "line/pds-queue.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4242,13 +4326,14 @@
       "file": "animated/pds-queue.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-queue.svg",
     "dark": "themes/dark/svg/pds-queue.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-fullscreen",
@@ -4264,7 +4349,7 @@
     ],
     "file": "svg/pds-fullscreen.svg",
     "lineFile": "line/pds-fullscreen.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4276,13 +4361,14 @@
       "file": "animated/pds-fullscreen.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-fullscreen.svg",
     "dark": "themes/dark/svg/pds-fullscreen.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-fullscreen-exit",
@@ -4298,7 +4384,7 @@
     ],
     "file": "svg/pds-fullscreen-exit.svg",
     "lineFile": "line/pds-fullscreen-exit.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4310,13 +4396,14 @@
       "file": "animated/pds-fullscreen-exit.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-fullscreen-exit.svg",
     "dark": "themes/dark/svg/pds-fullscreen-exit.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-pip",
@@ -4332,7 +4419,7 @@
     ],
     "file": "svg/pds-pip.svg",
     "lineFile": "line/pds-pip.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4344,13 +4431,14 @@
       "file": "animated/pds-pip.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-pip.svg",
     "dark": "themes/dark/svg/pds-pip.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-captions",
@@ -4366,7 +4454,7 @@
     ],
     "file": "svg/pds-captions.svg",
     "lineFile": "line/pds-captions.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4378,13 +4466,14 @@
       "file": "animated/pds-captions.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-captions.svg",
     "dark": "themes/dark/svg/pds-captions.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-quality",
@@ -4400,7 +4489,7 @@
     ],
     "file": "svg/pds-quality.svg",
     "lineFile": "line/pds-quality.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4412,13 +4501,14 @@
       "file": "animated/pds-quality.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-quality.svg",
     "dark": "themes/dark/svg/pds-quality.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-speed",
@@ -4434,7 +4524,7 @@
     ],
     "file": "svg/pds-speed.svg",
     "lineFile": "line/pds-speed.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4446,13 +4536,14 @@
       "file": "animated/pds-speed.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-speed.svg",
     "dark": "themes/dark/svg/pds-speed.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-chapters",
@@ -4468,7 +4559,7 @@
     ],
     "file": "svg/pds-chapters.svg",
     "lineFile": "line/pds-chapters.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4480,13 +4571,14 @@
       "file": "animated/pds-chapters.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-chapters.svg",
     "dark": "themes/dark/svg/pds-chapters.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-ab-loop",
@@ -4502,7 +4594,7 @@
     ],
     "file": "svg/pds-ab-loop.svg",
     "lineFile": "line/pds-ab-loop.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4514,13 +4606,14 @@
       "file": "animated/pds-ab-loop.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-ab-loop.svg",
     "dark": "themes/dark/svg/pds-ab-loop.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-mic",
@@ -4536,7 +4629,7 @@
     ],
     "file": "svg/pds-mic.svg",
     "lineFile": "line/pds-mic.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4548,13 +4641,14 @@
       "file": "animated/pds-mic.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-mic.svg",
     "dark": "themes/dark/svg/pds-mic.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-record",
@@ -4570,7 +4664,7 @@
     ],
     "file": "svg/pds-record.svg",
     "lineFile": "line/pds-record.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4582,13 +4676,14 @@
       "file": "animated/pds-record.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-record.svg",
     "dark": "themes/dark/svg/pds-record.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-stop",
@@ -4604,7 +4699,7 @@
     ],
     "file": "svg/pds-stop.svg",
     "lineFile": "line/pds-stop.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4616,13 +4711,14 @@
       "file": "animated/pds-stop.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-stop.svg",
     "dark": "themes/dark/svg/pds-stop.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-shadowing",
@@ -4638,7 +4734,7 @@
     ],
     "file": "svg/pds-shadowing.svg",
     "lineFile": "line/pds-shadowing.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4650,13 +4746,14 @@
       "file": "animated/pds-shadowing.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-shadowing.svg",
     "dark": "themes/dark/svg/pds-shadowing.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-dictionary",
@@ -4672,7 +4769,7 @@
     ],
     "file": "svg/pds-dictionary.svg",
     "lineFile": "line/pds-dictionary.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4684,13 +4781,14 @@
       "file": "animated/pds-dictionary.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-dictionary.svg",
     "dark": "themes/dark/svg/pds-dictionary.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-lesson",
@@ -4706,7 +4804,7 @@
     ],
     "file": "svg/pds-lesson.svg",
     "lineFile": "line/pds-lesson.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4718,13 +4816,14 @@
       "file": "animated/pds-lesson.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-lesson.svg",
     "dark": "themes/dark/svg/pds-lesson.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-quiz",
@@ -4740,7 +4839,7 @@
     ],
     "file": "svg/pds-quiz.svg",
     "lineFile": "line/pds-quiz.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4752,13 +4851,14 @@
       "file": "animated/pds-quiz.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-quiz.svg",
     "dark": "themes/dark/svg/pds-quiz.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-review",
@@ -4774,7 +4874,7 @@
     ],
     "file": "svg/pds-review.svg",
     "lineFile": "line/pds-review.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4786,13 +4886,14 @@
       "file": "animated/pds-review.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-review.svg",
     "dark": "themes/dark/svg/pds-review.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-learning-log",
@@ -4808,7 +4909,7 @@
     ],
     "file": "svg/pds-learning-log.svg",
     "lineFile": "line/pds-learning-log.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4820,13 +4921,14 @@
       "file": "animated/pds-learning-log.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-learning-log.svg",
     "dark": "themes/dark/svg/pds-learning-log.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-dialect",
@@ -4842,7 +4944,7 @@
     ],
     "file": "svg/pds-dialect.svg",
     "lineFile": "line/pds-dialect.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4854,13 +4956,14 @@
       "file": "animated/pds-dialect.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-dialect.svg",
     "dark": "themes/dark/svg/pds-dialect.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-flashcard",
@@ -4876,7 +4979,7 @@
     ],
     "file": "svg/pds-flashcard.svg",
     "lineFile": "line/pds-flashcard.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4888,13 +4991,14 @@
       "file": "animated/pds-flashcard.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-flashcard.svg",
     "dark": "themes/dark/svg/pds-flashcard.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-headphones",
@@ -4910,7 +5014,7 @@
     ],
     "file": "svg/pds-headphones.svg",
     "lineFile": "line/pds-headphones.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4922,13 +5026,14 @@
       "file": "animated/pds-headphones.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-headphones.svg",
     "dark": "themes/dark/svg/pds-headphones.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-like",
@@ -4944,7 +5049,7 @@
     ],
     "file": "svg/pds-like.svg",
     "lineFile": "line/pds-like.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4956,13 +5061,14 @@
       "file": "animated/pds-like.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-like.svg",
     "dark": "themes/dark/svg/pds-like.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-comment",
@@ -4978,7 +5084,7 @@
     ],
     "file": "svg/pds-comment.svg",
     "lineFile": "line/pds-comment.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -4990,13 +5096,14 @@
       "file": "animated/pds-comment.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-comment.svg",
     "dark": "themes/dark/svg/pds-comment.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-reply",
@@ -5012,7 +5119,7 @@
     ],
     "file": "svg/pds-reply.svg",
     "lineFile": "line/pds-reply.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5024,13 +5131,14 @@
       "file": "animated/pds-reply.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-reply.svg",
     "dark": "themes/dark/svg/pds-reply.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-repost",
@@ -5046,7 +5154,7 @@
     ],
     "file": "svg/pds-repost.svg",
     "lineFile": "line/pds-repost.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5058,13 +5166,14 @@
       "file": "animated/pds-repost.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-repost.svg",
     "dark": "themes/dark/svg/pds-repost.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-follow",
@@ -5080,7 +5189,7 @@
     ],
     "file": "svg/pds-follow.svg",
     "lineFile": "line/pds-follow.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5092,13 +5201,14 @@
       "file": "animated/pds-follow.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-follow.svg",
     "dark": "themes/dark/svg/pds-follow.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-unfollow",
@@ -5114,7 +5224,7 @@
     ],
     "file": "svg/pds-unfollow.svg",
     "lineFile": "line/pds-unfollow.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5126,13 +5236,14 @@
       "file": "animated/pds-unfollow.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-unfollow.svg",
     "dark": "themes/dark/svg/pds-unfollow.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-block",
@@ -5148,7 +5259,7 @@
     ],
     "file": "svg/pds-block.svg",
     "lineFile": "line/pds-block.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5160,13 +5271,14 @@
       "file": "animated/pds-block.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-block.svg",
     "dark": "themes/dark/svg/pds-block.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-story",
@@ -5182,7 +5294,7 @@
     ],
     "file": "svg/pds-story.svg",
     "lineFile": "line/pds-story.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5194,13 +5306,14 @@
       "file": "animated/pds-story.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-story.svg",
     "dark": "themes/dark/svg/pds-story.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-send",
@@ -5216,7 +5329,7 @@
     ],
     "file": "svg/pds-send.svg",
     "lineFile": "line/pds-send.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5228,13 +5341,14 @@
       "file": "animated/pds-send.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-send.svg",
     "dark": "themes/dark/svg/pds-send.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-attachment",
@@ -5250,7 +5364,7 @@
     ],
     "file": "svg/pds-attachment.svg",
     "lineFile": "line/pds-attachment.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5262,13 +5376,14 @@
       "file": "animated/pds-attachment.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-attachment.svg",
     "dark": "themes/dark/svg/pds-attachment.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-emoji",
@@ -5284,7 +5399,7 @@
     ],
     "file": "svg/pds-emoji.svg",
     "lineFile": "line/pds-emoji.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5296,13 +5411,14 @@
       "file": "animated/pds-emoji.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-emoji.svg",
     "dark": "themes/dark/svg/pds-emoji.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-read",
@@ -5318,7 +5434,7 @@
     ],
     "file": "svg/pds-read.svg",
     "lineFile": "line/pds-read.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5330,13 +5446,14 @@
       "file": "animated/pds-read.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-read.svg",
     "dark": "themes/dark/svg/pds-read.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-login",
@@ -5352,7 +5469,7 @@
     ],
     "file": "svg/pds-login.svg",
     "lineFile": "line/pds-login.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5364,13 +5481,14 @@
       "file": "animated/pds-login.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-login.svg",
     "dark": "themes/dark/svg/pds-login.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-logout",
@@ -5386,7 +5504,7 @@
     ],
     "file": "svg/pds-logout.svg",
     "lineFile": "line/pds-logout.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5398,13 +5516,14 @@
       "file": "animated/pds-logout.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-logout.svg",
     "dark": "themes/dark/svg/pds-logout.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-signup",
@@ -5420,7 +5539,7 @@
     ],
     "file": "svg/pds-signup.svg",
     "lineFile": "line/pds-signup.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5432,13 +5551,14 @@
       "file": "animated/pds-signup.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-signup.svg",
     "dark": "themes/dark/svg/pds-signup.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-email",
@@ -5454,7 +5574,7 @@
     ],
     "file": "svg/pds-email.svg",
     "lineFile": "line/pds-email.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5466,13 +5586,14 @@
       "file": "animated/pds-email.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-email.svg",
     "dark": "themes/dark/svg/pds-email.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-password",
@@ -5488,7 +5609,7 @@
     ],
     "file": "svg/pds-password.svg",
     "lineFile": "line/pds-password.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5500,13 +5621,14 @@
       "file": "animated/pds-password.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-password.svg",
     "dark": "themes/dark/svg/pds-password.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-passkey",
@@ -5522,7 +5644,7 @@
     ],
     "file": "svg/pds-passkey.svg",
     "lineFile": "line/pds-passkey.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5534,13 +5656,14 @@
       "file": "animated/pds-passkey.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-passkey.svg",
     "dark": "themes/dark/svg/pds-passkey.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-device-verify",
@@ -5556,7 +5679,7 @@
     ],
     "file": "svg/pds-device-verify.svg",
     "lineFile": "line/pds-device-verify.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5568,13 +5691,14 @@
       "file": "animated/pds-device-verify.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-device-verify.svg",
     "dark": "themes/dark/svg/pds-device-verify.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-lock",
@@ -5590,7 +5714,7 @@
     ],
     "file": "svg/pds-lock.svg",
     "lineFile": "line/pds-lock.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5602,13 +5726,14 @@
       "file": "animated/pds-lock.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-lock.svg",
     "dark": "themes/dark/svg/pds-lock.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-unlock",
@@ -5624,7 +5749,7 @@
     ],
     "file": "svg/pds-unlock.svg",
     "lineFile": "line/pds-unlock.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5636,13 +5761,14 @@
       "file": "animated/pds-unlock.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-unlock.svg",
     "dark": "themes/dark/svg/pds-unlock.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-shield",
@@ -5658,7 +5784,7 @@
     ],
     "file": "svg/pds-shield.svg",
     "lineFile": "line/pds-shield.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5670,13 +5796,14 @@
       "file": "animated/pds-shield.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-shield.svg",
     "dark": "themes/dark/svg/pds-shield.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-permission",
@@ -5692,7 +5819,7 @@
     ],
     "file": "svg/pds-permission.svg",
     "lineFile": "line/pds-permission.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5704,13 +5831,14 @@
       "file": "animated/pds-permission.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-permission.svg",
     "dark": "themes/dark/svg/pds-permission.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-trusted",
@@ -5726,7 +5854,7 @@
     ],
     "file": "svg/pds-trusted.svg",
     "lineFile": "line/pds-trusted.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5738,13 +5866,14 @@
       "file": "animated/pds-trusted.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-trusted.svg",
     "dark": "themes/dark/svg/pds-trusted.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-privacy",
@@ -5760,7 +5889,7 @@
     ],
     "file": "svg/pds-privacy.svg",
     "lineFile": "line/pds-privacy.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5772,13 +5901,14 @@
       "file": "animated/pds-privacy.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-privacy.svg",
     "dark": "themes/dark/svg/pds-privacy.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-key",
@@ -5794,7 +5924,7 @@
     ],
     "file": "svg/pds-key.svg",
     "lineFile": "line/pds-key.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5806,13 +5936,14 @@
       "file": "animated/pds-key.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-key.svg",
     "dark": "themes/dark/svg/pds-key.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-eye-off",
@@ -5828,7 +5959,7 @@
     ],
     "file": "svg/pds-eye-off.svg",
     "lineFile": "line/pds-eye-off.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5840,13 +5971,14 @@
       "file": "animated/pds-eye-off.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-eye-off.svg",
     "dark": "themes/dark/svg/pds-eye-off.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-otp",
@@ -5862,7 +5994,7 @@
     ],
     "file": "svg/pds-otp.svg",
     "lineFile": "line/pds-otp.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5874,13 +6006,14 @@
       "file": "animated/pds-otp.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-otp.svg",
     "dark": "themes/dark/svg/pds-otp.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-server",
@@ -5896,7 +6029,7 @@
     ],
     "file": "svg/pds-server.svg",
     "lineFile": "line/pds-server.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5908,13 +6041,14 @@
       "file": "animated/pds-server.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-server.svg",
     "dark": "themes/dark/svg/pds-server.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-database",
@@ -5930,7 +6064,7 @@
     ],
     "file": "svg/pds-database.svg",
     "lineFile": "line/pds-database.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5942,13 +6076,14 @@
       "file": "animated/pds-database.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-database.svg",
     "dark": "themes/dark/svg/pds-database.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-api",
@@ -5964,7 +6099,7 @@
     ],
     "file": "svg/pds-api.svg",
     "lineFile": "line/pds-api.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -5976,13 +6111,14 @@
       "file": "animated/pds-api.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-api.svg",
     "dark": "themes/dark/svg/pds-api.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-network",
@@ -5998,7 +6134,7 @@
     ],
     "file": "svg/pds-network.svg",
     "lineFile": "line/pds-network.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6010,13 +6146,14 @@
       "file": "animated/pds-network.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-network.svg",
     "dark": "themes/dark/svg/pds-network.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-storage",
@@ -6032,7 +6169,7 @@
     ],
     "file": "svg/pds-storage.svg",
     "lineFile": "line/pds-storage.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6044,13 +6181,14 @@
       "file": "animated/pds-storage.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-storage.svg",
     "dark": "themes/dark/svg/pds-storage.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-backup",
@@ -6066,7 +6204,7 @@
     ],
     "file": "svg/pds-backup.svg",
     "lineFile": "line/pds-backup.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6078,13 +6216,14 @@
       "file": "animated/pds-backup.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-backup.svg",
     "dark": "themes/dark/svg/pds-backup.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-sync",
@@ -6100,7 +6239,7 @@
     ],
     "file": "svg/pds-sync.svg",
     "lineFile": "line/pds-sync.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6112,13 +6251,14 @@
       "file": "animated/pds-sync.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-sync.svg",
     "dark": "themes/dark/svg/pds-sync.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-deploy",
@@ -6134,7 +6274,7 @@
     ],
     "file": "svg/pds-deploy.svg",
     "lineFile": "line/pds-deploy.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6146,13 +6286,14 @@
       "file": "animated/pds-deploy.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-deploy.svg",
     "dark": "themes/dark/svg/pds-deploy.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-cpu",
@@ -6168,7 +6309,7 @@
     ],
     "file": "svg/pds-cpu.svg",
     "lineFile": "line/pds-cpu.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6180,13 +6321,14 @@
       "file": "animated/pds-cpu.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-cpu.svg",
     "dark": "themes/dark/svg/pds-cpu.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-memory",
@@ -6202,7 +6344,7 @@
     ],
     "file": "svg/pds-memory.svg",
     "lineFile": "line/pds-memory.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6214,13 +6356,14 @@
       "file": "animated/pds-memory.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-memory.svg",
     "dark": "themes/dark/svg/pds-memory.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-disk",
@@ -6236,7 +6379,7 @@
     ],
     "file": "svg/pds-disk.svg",
     "lineFile": "line/pds-disk.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6248,13 +6391,14 @@
       "file": "animated/pds-disk.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-disk.svg",
     "dark": "themes/dark/svg/pds-disk.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-monitor",
@@ -6270,7 +6414,7 @@
     ],
     "file": "svg/pds-monitor.svg",
     "lineFile": "line/pds-monitor.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6282,13 +6426,14 @@
       "file": "animated/pds-monitor.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-monitor.svg",
     "dark": "themes/dark/svg/pds-monitor.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-logs",
@@ -6304,7 +6449,7 @@
     ],
     "file": "svg/pds-logs.svg",
     "lineFile": "line/pds-logs.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6316,13 +6461,14 @@
       "file": "animated/pds-logs.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-logs.svg",
     "dark": "themes/dark/svg/pds-logs.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-terminal",
@@ -6338,7 +6484,7 @@
     ],
     "file": "svg/pds-terminal.svg",
     "lineFile": "line/pds-terminal.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6350,13 +6496,14 @@
       "file": "animated/pds-terminal.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-terminal.svg",
     "dark": "themes/dark/svg/pds-terminal.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-schedule",
@@ -6372,7 +6519,7 @@
     ],
     "file": "svg/pds-schedule.svg",
     "lineFile": "line/pds-schedule.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6384,13 +6531,14 @@
       "file": "animated/pds-schedule.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-schedule.svg",
     "dark": "themes/dark/svg/pds-schedule.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-audit",
@@ -6406,7 +6554,7 @@
     ],
     "file": "svg/pds-audit.svg",
     "lineFile": "line/pds-audit.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6418,13 +6566,14 @@
       "file": "animated/pds-audit.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-audit.svg",
     "dark": "themes/dark/svg/pds-audit.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-batch",
@@ -6440,7 +6589,7 @@
     ],
     "file": "svg/pds-batch.svg",
     "lineFile": "line/pds-batch.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6452,13 +6601,14 @@
       "file": "animated/pds-batch.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-batch.svg",
     "dark": "themes/dark/svg/pds-batch.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-workflow",
@@ -6474,7 +6624,7 @@
     ],
     "file": "svg/pds-workflow.svg",
     "lineFile": "line/pds-workflow.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6486,13 +6636,14 @@
       "file": "animated/pds-workflow.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-workflow.svg",
     "dark": "themes/dark/svg/pds-workflow.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-code",
@@ -6508,7 +6659,7 @@
     ],
     "file": "svg/pds-code.svg",
     "lineFile": "line/pds-code.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6520,13 +6671,14 @@
       "file": "animated/pds-code.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-code.svg",
     "dark": "themes/dark/svg/pds-code.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-success",
@@ -6542,7 +6694,7 @@
     ],
     "file": "svg/pds-success.svg",
     "lineFile": "line/pds-success.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6554,13 +6706,14 @@
       "file": "animated/pds-success.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-success.svg",
     "dark": "themes/dark/svg/pds-success.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-warning",
@@ -6576,7 +6729,7 @@
     ],
     "file": "svg/pds-warning.svg",
     "lineFile": "line/pds-warning.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6588,13 +6741,14 @@
       "file": "animated/pds-warning.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-warning.svg",
     "dark": "themes/dark/svg/pds-warning.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-error",
@@ -6610,7 +6764,7 @@
     ],
     "file": "svg/pds-error.svg",
     "lineFile": "line/pds-error.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6622,13 +6776,14 @@
       "file": "animated/pds-error.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-error.svg",
     "dark": "themes/dark/svg/pds-error.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-info",
@@ -6644,7 +6799,7 @@
     ],
     "file": "svg/pds-info.svg",
     "lineFile": "line/pds-info.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6656,13 +6811,14 @@
       "file": "animated/pds-info.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-info.svg",
     "dark": "themes/dark/svg/pds-info.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-offline",
@@ -6678,7 +6834,7 @@
     ],
     "file": "svg/pds-offline.svg",
     "lineFile": "line/pds-offline.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6690,13 +6846,14 @@
       "file": "animated/pds-offline.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-offline.svg",
     "dark": "themes/dark/svg/pds-offline.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-maintenance",
@@ -6712,7 +6869,7 @@
     ],
     "file": "svg/pds-maintenance.svg",
     "lineFile": "line/pds-maintenance.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6724,13 +6881,14 @@
       "file": "animated/pds-maintenance.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-maintenance.svg",
     "dark": "themes/dark/svg/pds-maintenance.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-timeout",
@@ -6746,7 +6904,7 @@
     ],
     "file": "svg/pds-timeout.svg",
     "lineFile": "line/pds-timeout.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6758,13 +6916,14 @@
       "file": "animated/pds-timeout.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-timeout.svg",
     "dark": "themes/dark/svg/pds-timeout.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-retry",
@@ -6780,7 +6939,7 @@
     ],
     "file": "svg/pds-retry.svg",
     "lineFile": "line/pds-retry.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6792,13 +6951,14 @@
       "file": "animated/pds-retry.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-retry.svg",
     "dark": "themes/dark/svg/pds-retry.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-empty",
@@ -6814,7 +6974,7 @@
     ],
     "file": "svg/pds-empty.svg",
     "lineFile": "line/pds-empty.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6826,13 +6986,14 @@
       "file": "animated/pds-empty.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-empty.svg",
     "dark": "themes/dark/svg/pds-empty.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-loading",
@@ -6848,7 +7009,7 @@
     ],
     "file": "svg/pds-loading.svg",
     "lineFile": "line/pds-loading.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6860,13 +7021,14 @@
       "file": "animated/pds-loading.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-loading.svg",
     "dark": "themes/dark/svg/pds-loading.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-font-size",
@@ -6882,7 +7044,7 @@
     ],
     "file": "svg/pds-font-size.svg",
     "lineFile": "line/pds-font-size.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6894,13 +7056,14 @@
       "file": "animated/pds-font-size.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-font-size.svg",
     "dark": "themes/dark/svg/pds-font-size.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-contrast",
@@ -6916,7 +7079,7 @@
     ],
     "file": "svg/pds-contrast.svg",
     "lineFile": "line/pds-contrast.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6928,13 +7091,14 @@
       "file": "animated/pds-contrast.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-contrast.svg",
     "dark": "themes/dark/svg/pds-contrast.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-moon",
@@ -6950,7 +7114,7 @@
     ],
     "file": "svg/pds-moon.svg",
     "lineFile": "line/pds-moon.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6962,13 +7126,14 @@
       "file": "animated/pds-moon.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-moon.svg",
     "dark": "themes/dark/svg/pds-moon.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-sun",
@@ -6984,7 +7149,7 @@
     ],
     "file": "svg/pds-sun.svg",
     "lineFile": "line/pds-sun.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -6996,13 +7161,14 @@
       "file": "animated/pds-sun.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-sun.svg",
     "dark": "themes/dark/svg/pds-sun.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-language",
@@ -7018,7 +7184,7 @@
     ],
     "file": "svg/pds-language.svg",
     "lineFile": "line/pds-language.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7030,13 +7196,14 @@
       "file": "animated/pds-language.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-language.svg",
     "dark": "themes/dark/svg/pds-language.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-reduced-motion",
@@ -7052,7 +7219,7 @@
     ],
     "file": "svg/pds-reduced-motion.svg",
     "lineFile": "line/pds-reduced-motion.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7064,13 +7231,14 @@
       "file": "animated/pds-reduced-motion.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-reduced-motion.svg",
     "dark": "themes/dark/svg/pds-reduced-motion.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-reader",
@@ -7086,7 +7254,7 @@
     ],
     "file": "svg/pds-reader.svg",
     "lineFile": "line/pds-reader.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7098,13 +7266,14 @@
       "file": "animated/pds-reader.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-reader.svg",
     "dark": "themes/dark/svg/pds-reader.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-keyboard",
@@ -7120,7 +7289,7 @@
     ],
     "file": "svg/pds-keyboard.svg",
     "lineFile": "line/pds-keyboard.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7132,13 +7301,14 @@
       "file": "animated/pds-keyboard.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-keyboard.svg",
     "dark": "themes/dark/svg/pds-keyboard.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-accessibility",
@@ -7154,7 +7324,7 @@
     ],
     "file": "svg/pds-accessibility.svg",
     "lineFile": "line/pds-accessibility.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7166,13 +7336,14 @@
       "file": "animated/pds-accessibility.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-accessibility.svg",
     "dark": "themes/dark/svg/pds-accessibility.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-ticket",
@@ -7188,7 +7359,7 @@
     ],
     "file": "svg/pds-ticket.svg",
     "lineFile": "line/pds-ticket.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7200,13 +7371,14 @@
       "file": "animated/pds-ticket.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-ticket.svg",
     "dark": "themes/dark/svg/pds-ticket.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-qr",
@@ -7222,7 +7394,7 @@
     ],
     "file": "svg/pds-qr.svg",
     "lineFile": "line/pds-qr.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7234,13 +7406,14 @@
       "file": "animated/pds-qr.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-qr.svg",
     "dark": "themes/dark/svg/pds-qr.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-clock",
@@ -7256,7 +7429,7 @@
     ],
     "file": "svg/pds-clock.svg",
     "lineFile": "line/pds-clock.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7268,13 +7441,14 @@
       "file": "animated/pds-clock.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-clock.svg",
     "dark": "themes/dark/svg/pds-clock.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-help",
@@ -7290,7 +7464,7 @@
     ],
     "file": "svg/pds-help.svg",
     "lineFile": "line/pds-help.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7302,13 +7476,14 @@
       "file": "animated/pds-help.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-help.svg",
     "dark": "themes/dark/svg/pds-help.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-feedback",
@@ -7324,7 +7499,7 @@
     ],
     "file": "svg/pds-feedback.svg",
     "lineFile": "line/pds-feedback.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7336,13 +7511,14 @@
       "file": "animated/pds-feedback.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-feedback.svg",
     "dark": "themes/dark/svg/pds-feedback.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-contact",
@@ -7358,7 +7534,7 @@
     ],
     "file": "svg/pds-contact.svg",
     "lineFile": "line/pds-contact.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7370,13 +7546,14 @@
       "file": "animated/pds-contact.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-contact.svg",
     "dark": "themes/dark/svg/pds-contact.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-image",
@@ -7392,7 +7569,7 @@
     ],
     "file": "svg/pds-image.svg",
     "lineFile": "line/pds-image.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7404,13 +7581,14 @@
       "file": "animated/pds-image.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-image.svg",
     "dark": "themes/dark/svg/pds-image.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-upload-file",
@@ -7426,7 +7604,7 @@
     ],
     "file": "svg/pds-upload-file.svg",
     "lineFile": "line/pds-upload-file.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7438,13 +7616,14 @@
       "file": "animated/pds-upload-file.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-upload-file.svg",
     "dark": "themes/dark/svg/pds-upload-file.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds-download-file",
@@ -7460,7 +7639,7 @@
     ],
     "file": "svg/pds-download-file.svg",
     "lineFile": "line/pds-download-file.svg",
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "status": "website-design-concept",
     "note": "新製現代操作圖示，色彩取自平台品牌；非傳統文化符號。",
     "motion": {
@@ -7472,13 +7651,14 @@
       "file": "animated/pds-download-file.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
     "origin": "PDS V3.1",
     "light": "themes/light/svg/pds-download-file.svg",
     "dark": "themes/dark/svg/pds-download-file.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-diamond-relief",
@@ -7945,7 +8125,7 @@
   {
     "id": "pds3d-culture-book",
     "code": "3D-15",
-    "name": "文化探索・立體書冊",
+    "name": "文化探索・2D",
     "term": "3D cultural book",
     "category": "3D 原創 / 功能圖示",
     "description": "書脊固定，左右書頁由內收至展開，頁面菱紋及花飾隨頁面運動。",
@@ -7958,27 +8138,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-culture-book.svg",
     "motion": {
-      "name": "3D cultural book",
-      "term": "3D cultural book",
-      "description": "書脊固定，左右書頁由內收至展開，頁面菱紋及花飾隨頁面運動。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1250,
       "trigger": "文化探索入口",
       "file": "animated/pds3d-culture-book.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-culture-book.svg",
     "dark": "themes/dark/svg/pds3d-culture-book.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-community-map",
     "code": "3D-16",
-    "name": "部落地圖・折頁地圖",
+    "name": "部落地圖・2D",
     "term": "Folded map and route",
     "category": "3D 原創 / 功能圖示",
     "description": "三片地圖依折線展開，路線沿固定路徑描繪，圖釘最後落在指定位置。畫面是抽象地圖，不是實際部落座標。",
@@ -7991,27 +8172,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-community-map.svg",
     "motion": {
-      "name": "Folded map and route",
-      "term": "Folded map and route",
-      "description": "三片地圖依折線展開，路線沿固定路徑描繪，圖釘最後落在指定位置。畫面是抽象地圖，不是實際部落座標。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1600,
       "trigger": "部落地圖入口",
       "file": "animated/pds3d-community-map.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-community-map.svg",
     "dark": "themes/dark/svg/pds3d-community-map.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-map-pin",
     "code": "3D-17",
-    "name": "定位・立體菱紋圖釘",
+    "name": "定位・2D",
     "term": "Diamond location pin",
     "category": "3D 原創 / 功能圖示",
     "description": "圖釘從上方下落、落地回彈；地面兩圈定位波紋向外擴散，不改變圖釘輪廓。",
@@ -8024,27 +8206,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-map-pin.svg",
     "motion": {
-      "name": "Diamond location pin",
-      "term": "Diamond location pin",
-      "description": "圖釘從上方下落、落地回彈；地面兩圈定位波紋向外擴散，不改變圖釘輪廓。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1400,
       "trigger": "定位成功",
       "file": "animated/pds3d-map-pin.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-map-pin.svg",
     "dark": "themes/dark/svg/pds3d-map-pin.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-film-board",
     "code": "3D-18",
-    "name": "影音典藏・立體場記板",
+    "name": "影音典藏・2D",
     "term": "Clapperboard open and close",
     "category": "3D 原創 / 功能圖示",
     "description": "場記板頂部繞固定鉸鏈翻起並合上，播放三角同步回彈，底部刺繡飾帶不變形。",
@@ -8057,27 +8240,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-film-board.svg",
     "motion": {
-      "name": "Clapperboard open and close",
-      "term": "Clapperboard open and close",
-      "description": "場記板頂部繞固定鉸鏈翻起並合上，播放三角同步回彈，底部刺繡飾帶不變形。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1180,
       "trigger": "影音典藏入口",
       "file": "animated/pds3d-film-board.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-film-board.svg",
     "dark": "themes/dark/svg/pds3d-film-board.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-language-bubble",
     "code": "3D-19",
-    "name": "族語學習・立體對話",
+    "name": "族語學習・2D",
     "term": "Speech bubble with line reveal",
     "category": "3D 原創 / 功能圖示",
     "description": "前後對話框保持分層，前景線條依序描繪，花飾短暫綻放；不使用未核實族語文字。",
@@ -8090,27 +8274,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-language-bubble.svg",
     "motion": {
-      "name": "Speech bubble with line reveal",
-      "term": "Speech bubble with line reveal",
-      "description": "前後對話框保持分層，前景線條依序描繪，花飾短暫綻放；不使用未核實族語文字。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1250,
       "trigger": "族語學習入口",
       "file": "animated/pds3d-language-bubble.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-language-bubble.svg",
     "dark": "themes/dark/svg/pds3d-language-bubble.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-calendar",
     "code": "3D-20",
-    "name": "活動日曆・立體日期",
+    "name": "活動日曆・2D",
     "term": "Calendar page and date selection",
     "category": "3D 原創 / 功能圖示",
     "description": "日曆裝訂環固定，日期格波次抬升，選取格沿欄位滑動後回到目前日期。",
@@ -8123,27 +8308,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-calendar.svg",
     "motion": {
-      "name": "Calendar page and date selection",
-      "term": "Calendar page and date selection",
-      "description": "日曆裝訂環固定，日期格波次抬升，選取格沿欄位滑動後回到目前日期。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1450,
       "trigger": "活動日期選取",
       "file": "animated/pds3d-calendar.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-calendar.svg",
     "dark": "themes/dark/svg/pds3d-calendar.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-favorite-heart",
     "code": "3D-21",
-    "name": "收藏・立體刺繡愛心",
+    "name": "收藏・2D",
     "term": "Embroidered heart pulse",
     "category": "3D 原創 / 功能圖示",
     "description": "愛心短促雙次回彈，中心菱紋維持附著，流蘇延遲擺盪。",
@@ -8156,27 +8342,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-favorite-heart.svg",
     "motion": {
-      "name": "Embroidered heart pulse",
-      "term": "Embroidered heart pulse",
-      "description": "愛心短促雙次回彈，中心菱紋維持附著，流蘇延遲擺盪。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1000,
       "trigger": "收藏切換",
       "file": "animated/pds3d-favorite-heart.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-favorite-heart.svg",
     "dark": "themes/dark/svg/pds3d-favorite-heart.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-notification-bell",
     "code": "3D-22",
-    "name": "通知・立體鐘鈴",
+    "name": "通知・2D",
     "term": "Bell swing and signal rings",
     "category": "3D 原創 / 功能圖示",
     "description": "鈴身繞頂部吊點左右擺盪，金色鈴舌反向跟隨，兩側聲波沿弧線擴散。此為功能圖示，非服飾臀鈴。",
@@ -8189,27 +8376,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-notification-bell.svg",
     "motion": {
-      "name": "Bell swing and signal rings",
-      "term": "Bell swing and signal rings",
-      "description": "鈴身繞頂部吊點左右擺盪，金色鈴舌反向跟隨，兩側聲波沿弧線擴散。此為功能圖示，非服飾臀鈴。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1450,
       "trigger": "新通知抵達",
       "file": "animated/pds3d-notification-bell.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-notification-bell.svg",
     "dark": "themes/dark/svg/pds3d-notification-bell.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-search-lens",
     "code": "3D-23",
-    "name": "搜尋・立體花紋透鏡",
+    "name": "搜尋・2D",
     "term": "Lens scan and focus",
     "category": "3D 原創 / 功能圖示",
     "description": "手柄及透鏡一起沿斜向掃視，中心花紋跟隨透鏡；四角對焦標記短暫靠攏。",
@@ -8222,27 +8410,28 @@
     "status": "design-concept",
     "file": "svg/pds3d-search-lens.svg",
     "motion": {
-      "name": "Lens scan and focus",
-      "term": "Lens scan and focus",
-      "description": "手柄及透鏡一起沿斜向掃視，中心花紋跟隨透鏡；四角對焦標記短暫靠攏。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1350,
       "trigger": "搜尋／定位結果",
       "file": "animated/pds3d-search-lens.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-search-lens.svg",
     "dark": "themes/dark/svg/pds3d-search-lens.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-settings-gear",
     "code": "3D-24",
-    "name": "設定・立體菱心齒輪",
+    "name": "設定・2D",
     "term": "Gear rotation with fixed center",
     "category": "3D 原創 / 功能圖示",
     "description": "外部齒輪先蓄力反轉後加速旋轉一圈；中心菱紋及底座固定，不讓整個圖示旋轉。",
@@ -8255,22 +8444,23 @@
     "status": "design-concept",
     "file": "svg/pds3d-settings-gear.svg",
     "motion": {
-      "name": "Gear rotation with fixed center",
-      "term": "Gear rotation with fixed center",
-      "description": "外部齒輪先蓄力反轉後加速旋轉一圈；中心菱紋及底座固定，不讓整個圖示旋轉。",
+      "name": "2D outline reveal",
+      "term": "2D outline reveal",
+      "description": "保留功能辨識及原觸發方式，以平面輪廓描線呈現，不使用透視、漸層或立體陰影。",
       "durationMs": 1380,
       "trigger": "開啟設定",
       "file": "animated/pds3d-settings-gear.svg",
       "targetFps": 60,
       "loop": false,
-      "status": "2.5D-upgrade",
+      "status": "2D-functional",
       "fpsTolerance": 5
     },
-    "kind": "native-svg-2.5d",
+    "kind": "native-svg-2d",
     "origin": "3D V1.0",
     "light": "themes/light/svg/pds3d-settings-gear.svg",
     "dark": "themes/dark/svg/pds3d-settings-gear.svg",
-    "isIcon": true
+    "isIcon": true,
+    "visualStyle": "flat-2d"
   },
   {
     "id": "pds3d-button-press",

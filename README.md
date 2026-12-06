@@ -1,14 +1,18 @@
-# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.18.0 RC1
+# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.19.0 RC1
 
 2026-12-06（Asia/Taipei）。此庫是 PDS 元件原始碼、圖冊、互動 adapter 與可重現的離線交付，不是正式產品。MAIN 已重置，舊產品整合與驗收紀錄只保留歷史參考。正式新產品從本庫 main 領用，不恢復舊產品程式。
 
 ## 最新版本與下載
 
-- 版本：2.18.0-rc.1；共用受控 Tabs、Button、Input、Card 家族與統一領用索引；既有 ID 與數量不增。
+- 版本：2.19.0-rc.1；190 個功能圖示改回 2D，文化與裝飾／介面立體資產維持 3D；共用受控 Tabs、Button、Input、Card 家族與統一領用索引；既有 ID 與數量不增。
 - 既有圖冊 459 項：250 SVG 元件、175 UI、32 動效原型、2 播放器。另有 2 個 PAI 專項呈現 adapter；在圖冊補充入口中可操作，不混入既有 459 項統計。
-- 2,105 個 SVG 原件與原始 Logo 保留，文化核定標記不變。
-- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.18.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v218-build.json)。
-- [新版交付及驗證](V2.18-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
+- 2,105 個 SVG 檔案與原識別碼、原 Logo 保留：1,608 個功能變體及 3 個 Sprite 更新；494 個非功能 SVG 原檔不變。文化核定標記不變。
+- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.19.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v219-build.json)。
+- [新版交付及驗證](V2.19-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
+
+## V2.19 視覺政策
+
+功能圖示採 2D 輪廓或平面色，取消立體投影與漸層；文化紋樣、裝飾、頭像框、卡片角框及 UI 材質保留 3D。250 個 SVG ID 不變，其中 190 個功能 ID／60 個非功能 ID；34 個原複雜功能圖示改用簡潔輪廓描線，其餘 156 個保留原幾何及既有動效。32 個 UI 動效示範保持原件。共用 Card 與 Input 強化鍵盤焦點、媒體尺寸與高對比模式。
 
 ## 共用機制與互動圖冊
 
@@ -35,7 +39,7 @@
 - npm run build：重建 index.html、元件片段及 adapter。
 - npm run build:offline：重建完整離線 ZIP，含 SHA256SUMS.txt。
 - npm run test:answer：單輪與多輪問答回歸。
-- npm run test:intake：全圖冊深淺色各自掛載／卸載 smoke test（459 項＋2 個 PAI；922 次）。本版收據見 test-results/catalog-intake-v218.json；不代表全部互動、實際 paint FPS 或正式產品接線。
+- npm run test:intake：全圖冊深淺色各自掛載／卸載 smoke test（459 項＋2 個 PAI；922 次）。V2.18 歷史收據見 test-results/catalog-intake-v218.json；不代表全部互動、實際 paint FPS 或正式產品接線。
 - npm run test:shared-card：六種立體卡片、深淺色、受控操作、媒體 slot、角框保留區、手機及卸載回歸。
 - npm run test:shared-input：共用 Input 受控狀態、組字事件、手機寬度、原生輸入與離線預覽。
 - npm run test:shared-button：共用 Button 受控狀態、觸控、鍵盤、隔離及卸載檢查。
@@ -52,4 +56,4 @@
 
 本庫包含使用者指定設計及合成示範資料，非正式資料、私有錄音、研究原圖或帳戶金鑰。使用者提供 Logo 原始位元組及權利狀態見 brand/manifest.json。文化待核定標記保留，UNLICENSED 不變。公開原始碼不等於文化核定或第三方自由重用許可。
 
-最新專項測試以 V2.18-HANDOFF.md、test-results/shared-card-v218.json、v218-offline-browser.json、catalog-intake-v218.json 與本版三個既有家族收據為準；深度互動舊專項仍引用 V2.15 歷史收據；QA.json、DELIVERY.json 和舊版本交接文件保留歷史原始證據。排程 FPS 不等於實體顯示繪製 FPS；正式 API、真實資料、實機與跨瀏覽器、MAIN 產品整合、總管獨立驗收及正式部署尚未完成。不得以圖冊示範當作正式產品。
+最新專項測試以 V2.19-HANDOFF.md、test-results/flat-icons-v219.json、flat-icons-browser-v219.json、v219-unit.log 與離線建置收據為準。V2.18 及之前的收據為歷史證據，不視為 V2.19 全套互動驗收。未驗證實體 paint FPS、正式 API、MAIN 產品整合及總管獨立驗收。

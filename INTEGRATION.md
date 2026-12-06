@@ -1,3 +1,7 @@
+## V2.19 領用政策（2026-12-06）
+
+使用 manifest.json 或 component-registry.json 的 visualStyle 識別 flat-2d 功能 SVG 與 cultural-or-ui-depth 非功能 SVG。既有 ID、檔案路徑、mountSVG、主題與觸發契約保持相容。文化、裝飾、UI 立體素材保留其原始幾何與文化狀態。34 個原複雜功能圖示動畫改為平面描線，保留時間與觸發設定，不宣稱維持舊 3D 動作。正式產品請重新驗證真實畫面與資料。
+
 # PDS 3D SVG V2.8 整合說明
 
 **完整原始碼 ZIP** 包含展示 HTML、examples、scripts、tests，可重建及測試；**runtime TGZ** 僅供網站整合，包含執行程式、TypeScript adapter、型別及元件資產，不含完整展示、建置腳本及測試，也不保留原始碼開發用 npm scripts。本文展示、重建及測試命令適用完整原始碼 ZIP。

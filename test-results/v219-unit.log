@@ -1,0 +1,50 @@
+
+> @pds/3d-svg-motion@2.19.0-rc.1 test
+> node --test tests/*.test.cjs
+
+✔ spinner pause/resume controls the captured timeline, not only a CSS class (28.869491ms)
+✔ local reduced-motion cancels already captured infinite decoration (11.150551ms)
+✔ disposing an export before its timeout revokes the blob URL (7.099371ms)
+✔ motion replays cancel previous ownership, including local reduced-mode early return (6.857326ms)
+✔ motion handle remains compatible with array returns and timeline controls (9.177677ms)
+✔ offscreen preview replay does not accumulate idle animation groups (7.956451ms)
+✔ invalid motion identifiers and preview speeds are safely rejected (5.684678ms)
+✔ mount creates an owned child, preserves host content and isolates theme (10.48922ms)
+✔ explicit SVG theme attributes follow their own scope independently (0.952472ms)
+✔ system theme follows media changes and unmount removes every subscription (0.711824ms)
+✔ rapid entry replay cancels the preceding animation group (1.111803ms)
+✔ existing pdsHandle is reused instead of being tracked a second time (0.429225ms)
+✔ per-instance reduced mode does not mutate another instance or the global clock (0.570241ms)
+✔ radio names are unique per component instance (0.629844ms)
+✔ invalid inputs fail explicitly and failed SVG mounts leave no subscriptions (1.645557ms)
+✔ invalid animation speed is rejected before starting a new preview (0.604641ms)
+✔ UMD exports and explicit environment support Node import without a browser (0.621411ms)
+✔ real-browser SVG sanitization, duplicate identifiers and animation scoping (1190.617305ms)
+✔ local off remains off while the global clock is full (5.506887ms)
+✔ reduced ancestor class suppresses decorative media movement (3.603478ms)
+✔ an inner full setting cannot weaken an ancestor off or global reduced (1.751191ms)
+✔ scope precedence crosses a composed Shadow DOM boundary (1.953357ms)
+✔ scope restrictions do not mutate the shared clock or sibling component (3.098598ms)
+✔ without a shared clock the operating-system preference is the base policy (1.587661ms)
+✔ single global rAF; 120 Hz source dispatches 60 Hz and lower subscribers (9.859059ms)
+✔ 144 Hz and 59.94 Hz sources do not alter elapsed animation time (7.035612ms)
+✔ slow frame delivers actual delta once, never a catch-up burst (0.484588ms)
+✔ reduced/off suspend decoration, retain essential sync and emit mode events (2.007226ms)
+✔ hidden page suspends; resume preserves wall time without decorative jump (0.656668ms)
+✔ offscreen elements stop scheduling; removal releases subscriptions (1.340391ms)
+✔ no IntersectionObserver uses scroll/resize visibility fallback (0.715192ms)
+✔ captured animation supports pause, seek, native currentTime and finish promise (1.64537ms)
+✔ reduced capture finishes finite transitions and cancels infinite decoration (0.777034ms)
+✔ detached captured element cancels animations and releases the clock (0.776976ms)
+✔ measurement labels simulated callback cadence and reports unsupported long tasks (1.397202ms)
+✔ measurement interrupted by hiding is not an FPS pass (1.143489ms)
+✔ destroy releases active work, timers and event listeners (0.844131ms)
+✔ nested overlay suspension preserves user pause state and skips covered frames (0.908686ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1344.318543

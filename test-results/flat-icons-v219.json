@@ -1,0 +1,15 @@
+{
+  "base": "5ab8ae07d5c89a85034d2b383831d4e09bbbaaf6",
+  "version": "2.19.0-rc.1",
+  "functionalIds": 190,
+  "preservedNonIconIds": 60,
+  "flatStandaloneVariants": 1608,
+  "flatSpriteSymbols": 570,
+  "preservedSvgFiles": 494,
+  "totalSvgFiles": 2105,
+  "logoUnchanged": true,
+  "uiCatalogUnchanged": true,
+  "culturalFlagsUnchanged": true,
+  "status": "passed",
+  "physicalPaintFpsMeasured": false
+}
