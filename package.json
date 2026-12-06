@@ -57,7 +57,8 @@
     "test:cms-page": "node --test tests/cms-page.browser.cjs",
     "test:answer": "node --test --test-concurrency=1 tests/answer-stream.browser.cjs tests/answer-preview.browser.cjs tests/answer-session.browser.cjs tests/answer-session-preview.browser.cjs",
     "build:offline": "python3 scripts/build-offline.py",
-    "test:release": "node --test tests/v214-release.browser.cjs"
+    "test:release": "node --test tests/v214-release.browser.cjs",
+    "test:intake": "node --test tests/catalog-intake.browser.cjs"
   },
   "engines": {
     "node": ">=20"

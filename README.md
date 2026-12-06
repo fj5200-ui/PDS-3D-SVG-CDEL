@@ -29,6 +29,7 @@
 - npm run build：重建 index.html、元件片段及 adapter。
 - npm run build:offline：重建完整離線 ZIP，含 SHA256SUMS.txt。
 - npm run test:answer：單輪與多輪問答回歸。
+- npm run test:intake：全圖冊深淺色各自掛載／卸載 smoke test（459 項＋2 個 PAI；922 次）。本輪收據見 test-results/catalog-intake.json；不代表全部互動、實際 paint FPS 或正式產品接線。
 - npm run test:release：離線圖冊與補充頁面連結/互動檢查。
 - npm run test:types、npm run check:adapter、npm test、npm run test:assets、npm run test:buttons：型別、adapter、單元與來源結構驗證。
 - npm run pack:runtime：產生領用 npm tarball；不發布至 npm registry。

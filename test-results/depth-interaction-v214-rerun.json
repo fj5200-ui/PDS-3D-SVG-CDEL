@@ -1,0 +1,457 @@
+{
+  "version": "2.14.0-rc.1",
+  "suite": "depth-interaction",
+  "checks": [
+    {
+      "name": "mouse entrance starts two decorative tracks",
+      "passed": true
+    },
+    {
+      "name": "focus transfer does not stack frame tracks",
+      "passed": true
+    },
+    {
+      "name": "explicit preview cancels the previous frame owner and owns exactly two new tracks",
+      "passed": true,
+      "detail": {
+        "old": [
+          {
+            "state": "idle",
+            "owner": "cancelled"
+          },
+          {
+            "state": "idle",
+            "owner": "cancelled"
+          }
+        ],
+        "active": [
+          {
+            "id": "pds-depth-preview",
+            "state": "paused",
+            "owner": "running"
+          },
+          {
+            "id": "pds-depth-preview",
+            "state": "paused",
+            "owner": "running"
+          }
+        ],
+        "newOwnerCount": 1
+      }
+    },
+    {
+      "name": "touch entrance cannot restart decorative preview",
+      "passed": true
+    },
+    {
+      "name": "card disposal releases all motion groups",
+      "passed": true
+    },
+    {
+      "name": "light card focus indicator remains inside clipping bounds",
+      "passed": true
+    },
+    {
+      "name": "dark card focus indicator remains inside clipping bounds",
+      "passed": true
+    },
+    {
+      "name": "avatar preview animates trim only",
+      "passed": true
+    },
+    {
+      "name": "outer off wins across closed shadow and portaled picker",
+      "passed": true
+    },
+    {
+      "name": "picker initially matches scoped dark theme",
+      "passed": true
+    },
+    {
+      "name": "open picker follows theme changes without closing or losing selection",
+      "passed": true
+    },
+    {
+      "name": "removing ancestor restriction restores scoped full policy",
+      "passed": true
+    },
+    {
+      "name": "dynamic ancestor reduced policy reaches open portal",
+      "passed": true
+    },
+    {
+      "name": "reduced dialog closes with focus restored inside closed shadow",
+      "passed": true
+    },
+    {
+      "name": "shadow removal automatically disposes mount and portal",
+      "passed": true
+    },
+    {
+      "name": "light 320 drawer entry uses native motion",
+      "passed": true
+    },
+    {
+      "name": "light 320 drawer fits viewport",
+      "passed": true
+    },
+    {
+      "name": "light 320 drawer restores trigger focus",
+      "passed": true
+    },
+    {
+      "name": "light 1200 drawer entry uses native motion",
+      "passed": true
+    },
+    {
+      "name": "light 1200 drawer fits viewport",
+      "passed": true
+    },
+    {
+      "name": "light 1200 drawer restores trigger focus",
+      "passed": true
+    },
+    {
+      "name": "dark 320 drawer entry uses native motion",
+      "passed": true
+    },
+    {
+      "name": "dark 320 drawer fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark 320 drawer restores trigger focus",
+      "passed": true
+    },
+    {
+      "name": "dark 1200 drawer entry uses native motion",
+      "passed": true
+    },
+    {
+      "name": "dark 1200 drawer fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark 1200 drawer restores trigger focus",
+      "passed": true
+    },
+    {
+      "name": "light card-image narrow long labels clear scaled corner",
+      "passed": true
+    },
+    {
+      "name": "light card-horizontal narrow long labels clear scaled corner",
+      "passed": true
+    },
+    {
+      "name": "light button-primary idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "light button-primary keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-primary key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-secondary idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "light button-secondary keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-secondary key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-outline idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "light button-outline keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-outline key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-danger idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "light button-danger keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "light button-danger key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-underline initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "light tabs-underline keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light tabs-underline real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-underline Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "light tabs-pill initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "light tabs-pill keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light tabs-pill real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-pill Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "light tabs-card initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "light tabs-card keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light tabs-card real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-card Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "light tabs-icon initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "light tabs-icon keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light tabs-icon real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-icon Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "light tabs-scroll initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "light tabs-scroll keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light tabs-scroll real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-scroll Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "light tabs-vertical initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "light tabs-vertical keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "light tabs-vertical real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "light tabs-vertical Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "dark card-image narrow long labels clear scaled corner",
+      "passed": true
+    },
+    {
+      "name": "dark card-horizontal narrow long labels clear scaled corner",
+      "passed": true
+    },
+    {
+      "name": "dark button-primary idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "dark button-primary keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-primary key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-secondary idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "dark button-secondary keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-secondary key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-outline idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "dark button-outline keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-outline key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-danger idle stripe hidden and non-intercepting",
+      "passed": true
+    },
+    {
+      "name": "dark button-danger keyboard press stripe",
+      "passed": true
+    },
+    {
+      "name": "dark button-danger key release clears stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-underline initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-underline keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-underline real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-underline Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-pill initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-pill keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-pill real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-pill Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-card initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-card keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-card real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-card Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-icon initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-icon keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-icon real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-icon Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-scroll initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-scroll keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-scroll real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-scroll Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-vertical initial selected stripe only",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-vertical keyboard selection and roving focus",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-vertical real touch selection no stale stripe",
+      "passed": true
+    },
+    {
+      "name": "dark tabs-vertical Home returns first tab",
+      "passed": true
+    },
+    {
+      "name": "reduced mode retains tab state without depth animation",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true,
+  "source": "96d5837e916b3befbf57f703b0e0c51154acac30"
+}

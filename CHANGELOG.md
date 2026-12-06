@@ -1,5 +1,7 @@
 # V2.14.0 RC1 — 2026-12-06
 
+- Post-RC1 quality evidence: full catalog intake smoke test, 922/922 mounts and disposals in Chromium, and a fresh 105/105 depth-interaction regression. No runtime code or release ZIP changes.
+
 - Consolidate cumulative source branches and preserve historical offline V2.10 archive; main is the sole maintained source.
 - Add controlled single-turn and multi-turn PAI views with versioned citations, authoritative feedback/history, quota fallback and scope isolation.
 - Add supplemental catalog entry, deterministic offline bundle, current README and release checks. 459 original catalog entries + 2 independent PAI adapters; 2,105 SVGs preserved.
