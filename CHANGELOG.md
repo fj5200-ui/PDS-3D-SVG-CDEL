@@ -1,3 +1,8 @@
+## 2.10.2-rc.1 (2026-12-06)
+
+- Fix scoped dialog targeting, stacked overlay teardown, focus restoration, reopen races and motion interruption.
+- Chromium overlay stack 53/53; see V2.10.2-HANDOFF.md.
+
 ## 2.10.1-rc.1 (2026-12-06)
 
 - Fix picker disabled optgroups, stale option selection, duplicate values, native multi/list fields and dynamic lifecycle.

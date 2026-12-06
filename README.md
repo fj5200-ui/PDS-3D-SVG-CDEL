@@ -1,3 +1,7 @@
+# V2.10.2 RC1｜巢狀浮層與生命週期
+
+明確 dialog 目標、原生 Escape/Tab、父子層清理、焦點回復、動效中斷及快速重開。詳見 `V2.10.2-HANDOFF.md`；`npm run test:overlay-stack`。獨立候選，尚未整合。
+
 # V2.10.1 RC1｜表單選擇安全與無障礙
 
 延續 V2.10 RC1，修復停用群組、過時選項、重複值及動態單選／多選切換；保留全部既有 SVG。詳見 `V2.10.1-HANDOFF.md`，執行 `npm run test:picker-safety`。獨立候選，未整合或部署。

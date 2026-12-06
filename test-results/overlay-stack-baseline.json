@@ -1,0 +1,548 @@
+{
+  "suite": "overlay-stack",
+  "version": "2.10.1-rc.1",
+  "checks": [
+    {
+      "name": "light/320  explicit target opens other only",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  close button closes own dialog and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  nested target opens child above parent",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  Escape closes top only and restores child trigger",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  second Escape closes parent and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  nested confirm keeps parent open",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  portaled picker opens above parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  picker Escape returns focus inside parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "pds-field-trigger ",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  external parent close removes picker and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/320  explicit parent close clears descendants",
+      "passed": true,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  explicit target opens other only",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  close button closes own dialog and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  nested target opens child above parent",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  Escape closes top only and restores child trigger",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  second Escape closes parent and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  nested confirm keeps parent open",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  portaled picker opens above parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  picker Escape returns focus inside parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "pds-field-trigger ",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  external parent close removes picker and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "light/1200  explicit parent close clears descendants",
+      "passed": true,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  explicit target opens other only",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  close button closes own dialog and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  nested target opens child above parent",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  Escape closes top only and restores child trigger",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  second Escape closes parent and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  nested confirm keeps parent open",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  portaled picker opens above parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  picker Escape returns focus inside parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "pds-field-trigger ",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  external parent close removes picker and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/320  explicit parent close clears descendants",
+      "passed": true,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  explicit target opens other only",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  close button closes own dialog and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "close-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  nested target opens child above parent",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  Escape closes top only and restores child trigger",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  second Escape closes parent and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  nested confirm keeps parent open",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  portaled picker opens above parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  picker Escape returns focus inside parent",
+      "passed": true,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "pds-field-trigger ",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  external parent close removes picker and restores opener",
+      "passed": false,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": true,
+        "focus": "picker-option",
+        "status": ""
+      }
+    },
+    {
+      "name": "dark/1200  explicit parent close clears descendants",
+      "passed": true,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "closed shadow parent removal clears portal",
+      "passed": false
+    },
+    {
+      "name": "full motion nested dialog opened",
+      "passed": false,
+      "detail": {
+        "parent": true,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-child",
+        "status": ""
+      }
+    },
+    {
+      "name": "full motion child exits, focus returns to parent",
+      "passed": false,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "full motion parent exits, no stale animation",
+      "passed": true,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "open-parent",
+        "status": ""
+      }
+    },
+    {
+      "name": "owner disposal closes all layers and frees motion",
+      "passed": true,
+      "detail": {
+        "parent": false,
+        "child": false,
+        "other": false,
+        "picker": false,
+        "focus": "",
+        "status": ""
+      }
+    },
+    {
+      "name": "no JavaScript errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": false
+}
