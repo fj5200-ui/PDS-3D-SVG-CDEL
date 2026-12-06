@@ -53,7 +53,14 @@ export interface SharedSelectionHandle{
   readonly state:SharedSelectionState;readonly disposed:boolean;
   setState(patch:Partial<SharedSelectionState>):boolean;dispose():void;
 }
-export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle};
+export interface SharedRadioItem{id:string;label:string;disabled?:boolean}
+export interface SharedRadioState{label:string;selectedId:string|null;disabled:boolean}
+export type SharedRadioOptions=Pick<SharedRadioState,'label'|'selectedId'>&Partial<Pick<SharedRadioState,'disabled'>>&{items:readonly SharedRadioItem[];onChange(id:string):void};
+export interface SharedRadioHandle{
+  readonly element:HTMLFieldSetElement;readonly state:SharedRadioState;readonly disposed:boolean;
+  setState(patch:Partial<SharedRadioState>):boolean;dispose():void;
+}
+export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle;mountRadioGroup(host:HTMLElement,options:SharedRadioOptions):SharedRadioHandle};
 declare global{
   const PDSComponents:SharedComponentsRuntime;
   interface Window{PDSComponents:SharedComponentsRuntime}

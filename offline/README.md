@@ -1,6 +1,6 @@
-# 離線圖冊｜V2.20.0 RC1
+# 離線圖冊｜V2.21.0 RC1
 
-[下載 ZIP](PDS-3D-SVG-CDEL-V2.20.0-RC1-offline.zip)，解壓後開啟 index.html。新增共用受控 checkbox／switch 試用，沿用既有展示數。
+[下載 ZIP](PDS-3D-SVG-CDEL-V2.21.0-RC1-offline.zip)，解壓後開啟 index.html。新增共用受控原生 radio 單選群組；保留 checkbox／switch 試用，沿用既有展示數。
 
 最新 V2.19.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.19.0-RC1-offline.zip)。功能 SVG 2D、文化／裝飾與 UI 3D；459＋2 項保留，收據見 ../test-results/offline-v219-build.json。
 

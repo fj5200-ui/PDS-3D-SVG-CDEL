@@ -97,3 +97,18 @@ media slot 由應用層放入經授權且可信的 DOM（圖片 alt 等由應用
     // route unmount: h.dispose()
 
 variant 固定；變更時卸載後重掛。僅支援二元布林值，不把 radio group、混合勾選或批量選取的不同語意假稱為同一正式契約。需要非同步儲存時，應用層自行持有待處理與已儲存狀態、失敗復原及權限。未變更正式 API 契約。
+
+## 共用 Radio group（V2.21）
+
+沿用既有 radio ID，獨立於布林 Selection。原生 fieldset/legend 及 radio 提供群組名稱、方向鍵、Space、觸控及停用；同一畫面多個群組使用不同內部 name。支援 selectedId 為合法 ID 或 null，選項 disabled 為固定設定，群組 disabled 可受控更新。選取意圖僅在 onChange 回呼當次同步接受，拒絕立即復原；外部 setState 不觸發回呼。標籤採純文字。選項列表改變時卸載重掛；內部 name 用於瀏覽器分組，業務表單應以 state.selectedId 為資料來源，不依賴自動產生的表單欄名。無 API、儲存或權限驗證副作用。
+
+    const h = PDSComponents.mountRadioGroup(host, {
+      label:'顯示範圍',
+      items:[{id:'all',label:'全部'},{id:'public',label:'公開'}],
+      selectedId:'all',
+      onChange(id) { h.setState({selectedId:id}); }
+    });
+    h.setState({disabled:true});
+    // route unmount: h.dispose()
+
+API 契約不變；權威選項、權限與儲存仍由 MAIN 提供。

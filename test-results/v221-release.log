@@ -1,0 +1,64 @@
+archive SHA256 matches receipt true
+archive entry hash README.txt true
+archive entry hash SHA256SUMS.txt true
+archive entry hash component-registry.json true
+archive entry hash examples/cms-server-page.html true
+archive entry hash examples/controlled-answer-session.html true
+archive entry hash examples/controlled-answer.html true
+archive entry hash index.html true
+catalog version consistent true
+459 original catalog items retained true
+two PAI entries + CMS fixture visible true
+shared tabs real selection true
+shared tabs variant preserves owner state true
+shared tabs external state commit true
+closed shared preview releases mount true
+shared button mounted true
+shared button real intent true
+shared button controlled busy true
+shared button variant preserves busy true
+shared button pressed state true
+shared button controlled disable true
+shared button icon restored true
+shared button preview disposed true
+radio actual intent true
+selection actual intent true
+selection state survives variant true
+selection controlled rejection true
+intake total 461 true
+intake pagination is bounded true
+intake page changes true
+shared ID keeps separate qualified keys true
+only correct duplicate ID selected true
+motion recipe not confused with UI true
+UI filter count 175 true
+search exact ID true
+exact intake recipe true
+preview uses original live component true
+index dark mode true
+mobile intake no overflow true
+cultural status exact count true
+filtered JSON preserves cultural flags true
+empty result disables export true
+PAI separate count 2 true
+PAI registry preview opens standalone true
+media filter 2 true
+media registry preview opens player true
+standalone single-turn complete true
+standalone single-turn dark mode true
+standalone multi-turn persisted fixture true
+standalone quota fallback true
+standalone CMS page authoritative count true
+standalone CMS next page true
+desktop supplemental layout fits true
+no network requests true
+no JS errors true
+✔ extract and navigate verified offline distribution (13165.591261ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13930.566607

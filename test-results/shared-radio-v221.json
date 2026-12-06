@@ -1,0 +1,230 @@
+{
+  "version": "2.21.0-rc.1",
+  "base": "6acbcc63cc0c05755b776ff6e94853db47b3e18b",
+  "suite": "controlled-radio-group",
+  "checks": [
+    {
+      "name": "320 light native group, name, literal labels",
+      "passed": true
+    },
+    {
+      "name": "320 light group isolation and 44px hit targets",
+      "passed": true
+    },
+    {
+      "name": "320 light real label selection",
+      "passed": true
+    },
+    {
+      "name": "320 light arrow skips disabled",
+      "passed": true
+    },
+    {
+      "name": "320 light focus visible",
+      "passed": true
+    },
+    {
+      "name": "320 light reject restores state",
+      "passed": true
+    },
+    {
+      "name": "320 light external clear is silent",
+      "passed": true
+    },
+    {
+      "name": "320 light form reset retains owner value",
+      "passed": true
+    },
+    {
+      "name": "320 light invalid state patch atomic",
+      "passed": true
+    },
+    {
+      "name": "320 light group disabled",
+      "passed": true
+    },
+    {
+      "name": "320 light forced colors native radio",
+      "passed": true
+    },
+    {
+      "name": "320 light disposed and stale events ignored",
+      "passed": true
+    },
+    {
+      "name": "320 dark native group, name, literal labels",
+      "passed": true
+    },
+    {
+      "name": "320 dark group isolation and 44px hit targets",
+      "passed": true
+    },
+    {
+      "name": "320 dark real label selection",
+      "passed": true
+    },
+    {
+      "name": "320 dark arrow skips disabled",
+      "passed": true
+    },
+    {
+      "name": "320 dark focus visible",
+      "passed": true
+    },
+    {
+      "name": "320 dark reject restores state",
+      "passed": true
+    },
+    {
+      "name": "320 dark external clear is silent",
+      "passed": true
+    },
+    {
+      "name": "320 dark form reset retains owner value",
+      "passed": true
+    },
+    {
+      "name": "320 dark invalid state patch atomic",
+      "passed": true
+    },
+    {
+      "name": "320 dark group disabled",
+      "passed": true
+    },
+    {
+      "name": "320 dark forced colors native radio",
+      "passed": true
+    },
+    {
+      "name": "320 dark disposed and stale events ignored",
+      "passed": true
+    },
+    {
+      "name": "320 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "1280 light native group, name, literal labels",
+      "passed": true
+    },
+    {
+      "name": "1280 light group isolation and 44px hit targets",
+      "passed": true
+    },
+    {
+      "name": "1280 light real label selection",
+      "passed": true
+    },
+    {
+      "name": "1280 light arrow skips disabled",
+      "passed": true
+    },
+    {
+      "name": "1280 light focus visible",
+      "passed": true
+    },
+    {
+      "name": "1280 light reject restores state",
+      "passed": true
+    },
+    {
+      "name": "1280 light external clear is silent",
+      "passed": true
+    },
+    {
+      "name": "1280 light form reset retains owner value",
+      "passed": true
+    },
+    {
+      "name": "1280 light invalid state patch atomic",
+      "passed": true
+    },
+    {
+      "name": "1280 light group disabled",
+      "passed": true
+    },
+    {
+      "name": "1280 light forced colors native radio",
+      "passed": true
+    },
+    {
+      "name": "1280 light disposed and stale events ignored",
+      "passed": true
+    },
+    {
+      "name": "1280 dark native group, name, literal labels",
+      "passed": true
+    },
+    {
+      "name": "1280 dark group isolation and 44px hit targets",
+      "passed": true
+    },
+    {
+      "name": "1280 dark real label selection",
+      "passed": true
+    },
+    {
+      "name": "1280 dark arrow skips disabled",
+      "passed": true
+    },
+    {
+      "name": "1280 dark focus visible",
+      "passed": true
+    },
+    {
+      "name": "1280 dark reject restores state",
+      "passed": true
+    },
+    {
+      "name": "1280 dark external clear is silent",
+      "passed": true
+    },
+    {
+      "name": "1280 dark form reset retains owner value",
+      "passed": true
+    },
+    {
+      "name": "1280 dark invalid state patch atomic",
+      "passed": true
+    },
+    {
+      "name": "1280 dark group disabled",
+      "passed": true
+    },
+    {
+      "name": "1280 dark forced colors native radio",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disposed and stale events ignored",
+      "passed": true
+    },
+    {
+      "name": "1280 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "offline touch accepted",
+      "passed": true
+    },
+    {
+      "name": "offline rejected",
+      "passed": true
+    },
+    {
+      "name": "offline external reset",
+      "passed": true
+    },
+    {
+      "name": "offline disposed",
+      "passed": true
+    },
+    {
+      "name": "offline zero HTTP requests and page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

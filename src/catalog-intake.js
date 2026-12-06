@@ -131,3 +131,18 @@ function initialiseSharedSelections(){
   addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }
+
+function initialiseSharedRadio(){
+  const section=$('shared-radio-preview'),host=$('shared-radio-host');
+  if(!section)return;
+  const disabled=$('shared-radio-disabled'),reject=$('shared-radio-reject'),status=$('shared-radio-state');
+  const items=[{id:'all',label:'全部'},{id:'public',label:'公開'},{id:'favorites',label:'已收藏'},{id:'unavailable',label:'無權限',disabled:true}];
+  let h=null,selectedId='all';
+  const report=()=>{status.textContent='目前：'+(items.find(x=>x.id===selectedId)?.label??'未選取');};
+  const mount=()=>{h?.dispose();h=PDSComponents.mountRadioGroup(host,{label:'顯示範圍',items,selectedId,disabled:disabled.checked,onChange(id){if(!reject.checked){selectedId=id;h.setState({selectedId});report();}}});report();};
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  disabled.addEventListener('change',()=>h?.setState({disabled:disabled.checked}));
+  $('shared-radio-reset').onclick=()=>{selectedId='all';h?.setState({selectedId});report();};
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

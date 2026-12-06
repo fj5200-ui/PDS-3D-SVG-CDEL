@@ -94,6 +94,14 @@ def build():
             result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
             result[-1]['recipe']='PDSComponents.mountSelection(host, { label, checked, variant: '+json.dumps(variant)+', onChange })'
             result[-1]['note']+='；布林狀態由應用層控制，沒有假 API 或自動儲存。'
+        if x['id']=='radio':
+            result[-1]['reuse']={'family':'radio-group','variant':'native','template':'native fieldset + radio group','entrypoint':'PDSComponents.mountRadioGroup','status':'controlled-primitive'}
+            result[-1]['demoRecipe']=result[-1]['recipe']
+            result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+            result[-1]['entrypoint']='PDSComponents.mountRadioGroup'
+            result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+            result[-1]['recipe']='PDSComponents.mountRadioGroup(host, { label, items, selectedId, onChange })'
+            result[-1]['note']+='；唯一選取值、選項停用及操作接受由應用層控制。'
     for x in read('ui-motion-manifest.json'):
         result.append(entry(x,'motion','動效原型','PDSIntegrate.mountMotion',
             dict(asset=x['file'],runtime=x['runtime'],clock=x['clock']),

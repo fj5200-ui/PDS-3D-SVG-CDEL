@@ -514,3 +514,10 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
   .pds-shared-selection.u-switch>input{position:static;opacity:1;width:20px;height:20px;appearance:auto;flex:none}
   .pds-shared-selection.u-switch>i{display:none}
 }
+
+/* V2.21: Native radio group, no fake buttons or decorative cultural overlays. */
+.pds-shared-radio{min-inline-size:0;max-width:100%;margin:0;padding:8px 4px;border:1px solid var(--line);border-radius:10px;color:var(--ink);box-sizing:border-box}
+.pds-shared-radio legend{max-width:100%;padding-inline:6px;font-weight:600;overflow-wrap:anywhere}
+.pds-shared-selection[data-selection-variant=radio]>input{appearance:auto;accent-color:#3c59be;width:20px;height:20px;flex:none;margin:0;cursor:inherit}
+.pds-shared-radio:disabled{opacity:.65}
+@media(forced-colors:active){.pds-shared-radio{border-color:ButtonText}}
