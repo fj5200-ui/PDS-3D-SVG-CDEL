@@ -1,3 +1,8 @@
+## 2.10.1-rc.1 (2026-12-06)
+
+- Fix picker disabled optgroups, stale option selection, duplicate values, native multi/list fields and dynamic lifecycle.
+- Chromium picker safety 33/33; see V2.10.1-HANDOFF.md.
+
 # V2.10.0 RC1 · 2026-12-06
 
 - CMS 名稱與狀態複合篩選、篩選外選取防誤封存、批次名稱確認、權威版本及權限變更重新選取。
