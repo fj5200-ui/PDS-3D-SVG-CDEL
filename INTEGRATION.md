@@ -275,6 +275,10 @@ ui.dispose();
 
 `mountReview(host,{rows,layout:'review'|'flow',onAction})` 共用 request/resolve 契約。正式模式 `demo` 預設 false；資料須由呼叫端提供，每筆 `allowedActions` 未提供即不授權任何寫入。操作包含 `submit`, `approve`, `return`, `publish`, `archive`。示範只有本機資料，沒有網路寫入。`requestId` 為 UI 實例協調標記，不是伺服器冪等鍵；應用層須依正式契約產生冪等鍵、驗證版本、角色、文化審核與發布權限。請求期間保留原資料；只接受匹配目前請求的回覆，獨立 `update` 新資料後舊回覆不覆寫；失敗保留選取及理由。呼叫端須明確回覆失敗以解除 pending。列表的搜尋、排序、分頁及跨頁選取限呼叫端提供的資料集，並非全資料庫搜尋或全量批次操作。部分成功須由 MAIN 按實際逐筆結果更新；目前套件僅有整批 ok 與權威資料替換介面。
 
+### V2.10 RC1 CMS 複合篩選
+
+`mountTable` 新增可選 `statusFilter`（all 或 CMSStatus）。`getState()` 增加 statusFilter、filteredCount、hiddenSelected、sortKey、sortDirection；原 CMSAction requestId/action/records/reason 與 resolve 介面不變。名稱與狀態篩選僅限呼叫端提供的 rows，非伺服器全量搜尋。跨頁選取保留，但篩選外選取存在時不可封存，必須清除篩選外選取或恢復篩選；資料的版本、狀態、名稱、數值、可用動作變更時重新選取。受控模式無有效 revision 不送出動作。確認預覽最多列五筆名稱及其餘數量，呼叫端仍須驗證全部 ID/版本、RBAC、冪等及權威回覆。DOM 僅保存目前頁面，不表示完整資料虛擬化。
+
 `PDSCMS.mountState(host,{state:{status:'loading'|'empty'|'error'|'data'},onAction})`；重試／查看內容事件為 `state-retry`／`state-explore`，呼叫端以 `update` 寫入新狀態。無權威結果時不自行改成 data。型別見 `types/cms.d.ts`。所有 mount 均可 `dispose()`。
 
 此套件沒有正式帳號、RBAC 寫入、審核後端、資料庫或真實發布接線。正式規劃尚需模組篩選、伺服器分頁、審核分權、文化／授權治理、版本管理及批次逐筆結果，不能以本機狀態流代替正式驗收。

@@ -3,17 +3,18 @@
  * Supply authoritative rows after each server-confirmed mutation. */
 import type { Handle } from './business';
 export type CMSStatus='draft'|'pending'|'approved'|'returned'|'published'|'archived'|'unknown';
+export type CMSStatusFilter=CMSStatus|'all';
 export type CMSActionKind='submit'|'approve'|'return'|'publish'|'archive';
 export interface CMSRecord {id:string;name:string;status:CMSStatus;revision:string;value:number;allowedActions?:CMSActionKind[]}
 export interface CMSAction {type:'cms-action';requestId:string;action:CMSActionKind;records:{id:string;revision:string}[];reason:string}
 export interface CMSResolution {requestId:string;ok:boolean;rows?:CMSRecord[];message?:string}
-export interface CMSListState {rows:CMSRecord[];selected:string[];page:number;query:string;pending:string|null;confirmation:boolean}
+export interface CMSListState {rows:CMSRecord[];selected:string[];page:number;query:string;statusFilter:CMSStatusFilter;filteredCount:number;hiddenSelected:number;sortKey:'name'|'value';sortDirection:-1|0|1;pending:string|null;confirmation:boolean}
 export interface CMSReviewState {rows:CMSRecord[];selectedId:string|null;reason:string;pending:string|null;confirmation:boolean}
 export interface CMSHandle<T> extends Handle<T> {update(next:{rows?:CMSRecord[];message?:string}):void;resolve(result:CMSResolution):boolean}
 export interface CMSOptions {demo?:boolean;rows?:CMSRecord[];onAction?:(action:CMSAction)=>void}
 export interface SystemState {status:'loading'|'empty'|'error'|'data';title:string;message:string;items:string[];retryEnabled:boolean;emptyAction:boolean}
 export interface CMSAPI {
- mountTable(host:HTMLElement,options?:CMSOptions&{pageSize?:number}):CMSHandle<CMSListState>;
+ mountTable(host:HTMLElement,options?:CMSOptions&{pageSize?:number;statusFilter?:CMSStatusFilter}):CMSHandle<CMSListState>;
  mountReview(host:HTMLElement,options?:CMSOptions&{layout?:'review'|'flow'}):CMSHandle<CMSReviewState>;
  mountState(host:HTMLElement,options?:{demo?:boolean;state?:Partial<SystemState>;onAction?:(action:{type:'state-retry'|'state-explore'})=>void}):Handle<SystemState&{requested:boolean}>&{update(next:Partial<SystemState>):void};
 }

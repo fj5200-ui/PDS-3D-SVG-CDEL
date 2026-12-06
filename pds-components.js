@@ -500,26 +500,100 @@ let cmsRequestSeq=0;
 function cmsRequest(kind,records,reason=''){return {type:'cms-action',requestId:'pds-cms-'+(++cmsRequestSeq),action:kind,records:records.map(r=>({id:r.id,revision:r.revision})),reason}}
 function cmsBadge(n,status){n.className='u-badge '+({approved:'good',published:'good',pending:'warn',returned:'bad'}[status]||'');n.textContent=cmsStates[status]||'未知'}
 function cmsNotice(panel,callback,detail){try{notifyBusiness(panel,callback,detail)}catch(e){return false}return true}
-function cmsEligible(record,action,demo){return !!record&&(action==='archive'?Object.hasOwn(cmsStates,record.status)&&record.status!=='archived':!!transitions[record.status]?.[action])&&(demo||record.allowedActions.includes(action))}
+function cmsEligible(record,action,demo){return !!record&&(action==='archive'?Object.hasOwn(cmsStates,record.status)&&record.status!=='archived':!!transitions[record.status]?.[action])&&(demo||(record.revision.trim().length>0&&record.allowedActions.includes(action)))}
 function mountCMSList(host,options={}){
- const demo=options.demo===true,api=createBusiness(host,'cms-list',`<div class="pds-biz-kicker">${demo?'本機示範 · 非正式管理資料':'CMS · 應用層提供資料'}</div><label class="pds-cms-search">搜尋名稱<input class="u-input" type="search" placeholder="搜尋資料" autocomplete="off"></label><div class="pds-cms-toolbar"><span data-cms-count aria-live="polite"></span>${actionButton('封存選取','cms-archive')} ${actionButton('清除選取','cms-clear')}</div><div class="pds-cms-table-wrap"><table class="u-table pds-cms-table"><thead><tr><th scope="col"><input type="checkbox" data-cms-all aria-label="選取本頁全部資料"></th><th scope="col" aria-sort="none">${actionButton('名稱 ↕','cms-name')}</th><th scope="col" aria-sort="none">${actionButton('數值 ↕','cms-value')}</th><th scope="col">狀態</th></tr></thead><tbody></tbody></table></div><div data-cms-empty hidden>沒有符合的資料</div><div class="pds-cms-toolbar">${actionButton('上一頁','cms-prev')}<span data-cms-page></span>${actionButton('下一頁','cms-next')}</div><div class="pds-cms-confirm" hidden><strong>確認封存選取資料？</strong><p>本操作會交由既有應用程式處理。</p>${actionButton('確認封存','cms-confirm')}${actionButton('取消','cms-cancel')}</div><div class="pds-biz-status" role="status" aria-live="polite"></div>`),p=api.element;
+ const demo=options.demo===true,filterLabels={all:'全部',...cmsStates,unknown:'未知'};
+ const api=createBusiness(host,'cms-list',`<div class="pds-biz-kicker">${demo?'本機示範 · 非正式管理資料':'CMS · 應用層提供資料'}</div>
+ <label class="pds-cms-search">搜尋名稱<input class="u-input" type="search" placeholder="搜尋資料" autocomplete="off"></label>
+ <fieldset class="pds-cms-filters"><legend>資料狀態</legend><div class="pds-cms-filter-grid">${Object.entries(filterLabels).map(([id,label])=>`<button type="button" class="u-btn secondary pds-biz-action" data-cms-filter="${id}" aria-pressed="false"><span>${label}</span><small data-cms-filter-count>0</small></button>`).join('')}</div></fieldset>
+ <div class="pds-cms-toolbar"><span data-cms-count aria-live="polite"></span>${actionButton('封存選取','cms-archive')} ${actionButton('清除選取','cms-clear')}</div>
+ <div class="pds-cms-selection-note" hidden><span data-cms-hidden></span>${actionButton('清除篩選外選取','cms-prune')}</div>
+ <div class="pds-cms-table-wrap"><table class="u-table pds-cms-table"><thead><tr><th scope="col"><label class="pds-cms-check-hit"><input type="checkbox" data-cms-all aria-label="選取本頁全部資料"></label></th><th scope="col" aria-sort="none">${actionButton('名稱 ↕','cms-name')}</th><th scope="col" aria-sort="none">${actionButton('數值 ↕','cms-value')}</th><th scope="col">狀態</th></tr></thead><tbody></tbody></table></div><div data-cms-empty hidden>沒有符合的資料</div>
+ <div class="pds-cms-toolbar">${actionButton('上一頁','cms-prev')}<span data-cms-page></span>${actionButton('下一頁','cms-next')}</div>
+ <div class="pds-cms-confirm" hidden><strong>確認封存選取資料？</strong><span data-cms-confirm-summary></span><ul data-cms-confirm-list></ul><p>確認後交由既有應用程式核對權限與版本，不直接操作伺服器。</p>${actionButton('確認封存','cms-confirm')}${actionButton('取消','cms-cancel')}</div><div class="pds-biz-status" role="status" aria-live="polite"></div>`),p=api.element;
  const q=p.querySelector('input[type=search]'),body=p.querySelector('tbody'),all=p.querySelector('[data-cms-all]'),status=p.querySelector('[role=status]'),confirm=p.querySelector('.pds-cms-confirm');
- let rows=normalizeCMSRows(options.rows??(demo?demoRecords:[])),selected=new Set(),sort='value',direction=0,page=0,pending=null,proposed=null,alive=true,rowsEpoch=0,pendingEpoch=0;const size=Number.isInteger(options.pageSize)?Math.max(1,Math.min(50,options.pageSize)):3;const nodes=new Map();
+ const filters=[...p.querySelectorAll('[data-cms-filter]')],note=p.querySelector('.pds-cms-selection-note');
+ let rows=normalizeCMSRows(options.rows??(demo?demoRecords:[])),selected=new Set(),sort='value',direction=0,page=0,pending=null,proposed=null,alive=true,rowsEpoch=0,pendingEpoch=0;
+ let statusFilter=Object.hasOwn(filterLabels,options.statusFilter)?options.statusFilter:'all';
+ const size=Number.isInteger(options.pageSize)?Math.max(1,Math.min(50,options.pageSize)):3,nodes=new Map();
  const buttons=Object.fromEntries([...p.querySelectorAll('[data-biz]')].map(b=>[b.dataset.biz,b]));
- function filtered(){let arr=rows.filter(r=>r.name.toLocaleLowerCase().includes(q.value.trim().toLocaleLowerCase()));if(direction)arr.sort((a,b)=>direction*(sort==='value'?a.value-b.value:a.name.localeCompare(b.name,'zh-Hant')));return arr}
- function render(motion=false){const arr=filtered();page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(arr.length/size)-1)));const visible=arr.slice(page*size,page*size+size),old=new Map([...body.children].map(n=>[n.dataset.id,n.getBoundingClientRect()]));const focused=document.activeElement?.dataset?.cmsRow;
-  for(const [id,node] of nodes)if(!rows.some(r=>r.id===id)){node._pdsMotionHandle?.cancel();node.remove();nodes.delete(id)}
-  for(const n of [...body.children])if(!visible.some(r=>r.id===n.dataset.id)){n._pdsMotionHandle?.cancel();n.remove()}
-  for(const [i,r] of visible.entries()){let n=nodes.get(r.id);if(!n){n=document.createElement('tr');n.dataset.id=r.id;n.innerHTML='<td><input type="checkbox"></td><td><span data-cms-name></span><small data-cms-revision></small></td><td data-cms-value></td><td><span></span></td>';nodes.set(r.id,n)}const box=n.querySelector('input');box.dataset.cmsRow=r.id;box.setAttribute('aria-label','選取 '+r.name);box.checked=selected.has(r.id);box.disabled=!!pending||!!proposed; n.dataset.selected=String(box.checked);n.querySelector('[data-cms-name]').textContent=r.name;n.querySelector('[data-cms-revision]').textContent=r.revision;n.querySelector('[data-cms-value]').textContent=r.value;cmsBadge(n.lastElementChild.firstElementChild,r.status);if(body.children[i]!==n)body.insertBefore(n,body.children[i]||null)}
-  if(motion)for(const n of body.children){const a=old.get(n.dataset.id),b=n.getBoundingClientRect();if(a&&Math.abs(a.top-b.top)>1)animate(n,[{transform:`translateY(${a.top-b.top}px)`},{transform:'translateY(0px)'}],{duration:260});else if(!a)animate(n,[{opacity:0,translate:'0px 6px'},{opacity:1,translate:'0px 0px'}],{duration:210})}
-  if(focused&&document.activeElement===document.body)nodes.get(focused)?.querySelector('input')?.focus({preventScroll:true});const count=visible.filter(r=>selected.has(r.id)).length;all.checked=!!visible.length&&count===visible.length;all.indeterminate=count>0&&count<visible.length;all.disabled=!!pending||!!proposed||!visible.length;const pick=rows.filter(r=>selected.has(r.id));buttons['cms-archive'].disabled=!!pending||!!proposed||!pick.length||!pick.every(r=>cmsEligible(r,'archive',demo))||(!demo&&!options.onAction);buttons['cms-clear'].disabled=!!pending||!!proposed||!selected.size;buttons['cms-prev'].disabled=page===0||!!proposed;buttons['cms-next'].disabled=(page+1)*size>=arr.length||!!proposed; q.disabled=!!proposed;for(const k of ['name','value']){buttons['cms-'+k].disabled=!!proposed;buttons['cms-'+k].closest('th').setAttribute('aria-sort',sort===k&&direction?(direction===1?'ascending':'descending'):'none')};p.querySelector('[data-cms-count]').textContent=`已選 ${selected.size} 筆 · 共 ${arr.length} 筆`;p.querySelector('[data-cms-page]').textContent=`${page+1} / ${Math.max(1,Math.ceil(arr.length/size))}`;p.querySelector('[data-cms-empty]').hidden=arr.length>0;confirm.hidden=!proposed;p.setAttribute('aria-busy',String(!!pending));}
- function replaceRows(next){rows=normalizeCMSRows(next);selected=new Set([...selected].filter(id=>rows.some(r=>r.id===id)))}
- api.getState=()=>({rows:rows.map(cloneRecord),selected:[...selected],page,query:q.value,pending:pending?.requestId??null,confirmation:!!proposed});
- api.update=next=>{if(!alive)return;if(Array.isArray(next.rows)){rowsEpoch++;replaceRows(next.rows);if(proposed){proposed=null;status.textContent='資料已更新，請重新確認'}}if('message'in next)status.textContent=String(next.message??'');render()};
- api.resolve=result=>{if(!alive||!pending||result?.requestId!==pending.requestId)return false;const completed=pending;pending=null;if(result.ok===true){if(Array.isArray(result.rows)&&pendingEpoch===rowsEpoch)replaceRows(result.rows);for(const r of completed.records)selected.delete(r.id)}status.textContent=String(result.message??(result.ok?'應用程式已回覆':'操作未完成，可重試'));render(true);if(document.activeElement===document.body||confirm.contains(document.activeElement))q.focus({preventScroll:true});return true};
- listenOn(p,q,'input',()=>{page=0;render(true)});listen(p,'change',e=>{if(pending||proposed)return;if(e.target===all){for(const r of filtered().slice(page*size,page*size+size)){if(all.checked)selected.add(r.id);else selected.delete(r.id)}}else if(e.target.dataset.cmsRow){if(e.target.checked)selected.add(e.target.dataset.cmsRow);else selected.delete(e.target.dataset.cmsRow)}else return;render()});
- listen(p,'click',e=>{const b=e.target.closest('[data-biz]');if(!b||b.disabled)return;const a=b.dataset.biz;e.stopPropagation();if(a==='cms-name'||a==='cms-value'){let k=a.slice(4);direction=sort===k&&direction===1?-1:1;sort=k;page=0;render(true)}else if(a==='cms-prev'||a==='cms-next'){page+=a==='cms-prev'?-1:1;render(true)}else if(a==='cms-clear'){selected.clear();render()}else if(a==='cms-archive'){proposed=cmsRequest('archive',rows.filter(r=>selected.has(r.id)));render();buttons['cms-cancel'].focus()}else if(a==='cms-cancel'){proposed=null;render();buttons['cms-archive'].focus()}else if(a==='cms-confirm'&&proposed){pending=proposed;pendingEpoch=rowsEpoch;proposed=null;const request=pending;status.textContent=demo?'本機模擬處理':'等待應用程式回覆';render();if(demo)api.resolve({requestId:request.requestId,ok:true,rows:rows.map(r=>request.records.some(k=>k.id===r.id)?{...r,status:'archived'}:r),message:'本機示範已封存，未寫入正式服務'});else if(!cmsNotice(p,options.onAction,request))api.resolve({requestId:request.requestId,ok:false,message:'接線處理失敗，可重試'})}});
- listen(p,'keydown',e=>{if(e.key==='Escape'&&proposed){e.preventDefault();e.stopPropagation();proposed=null;render();buttons['cms-archive'].focus()}});onDispose(p,()=>{alive=false;pending=null;nodes.clear()});render();return api;
+ const focus=()=>p.getRootNode()?.activeElement||document.activeElement;
+ const matchingNames=()=>{const value=q.value.trim().toLocaleLowerCase();return rows.filter(r=>r.name.toLocaleLowerCase().includes(value));};
+ function filtered(named=matchingNames()){
+  let arr=statusFilter==='all'?[...named]:named.filter(r=>r.status===statusFilter);
+  if(direction)arr.sort((a,b)=>direction*(sort==='value'?a.value-b.value:a.name.localeCompare(b.name,'zh-Hant')));
+  return arr;
+ }
+ function selection(arr=filtered()){
+  const ids=new Set(arr.map(r=>r.id)),pick=rows.filter(r=>selected.has(r.id)),hidden=pick.filter(r=>!ids.has(r.id)).length;
+  return {ids,pick,hidden,allowed:!!pick.length&&!hidden&&pick.every(r=>cmsEligible(r,'archive',demo))&&(demo||!!options.onAction)};
+ }
+ function render(motion=false){
+  const named=matchingNames(),arr=filtered(named),sel=selection(arr),counts={all:named.length};
+  for(const r of named)counts[r.status]=(counts[r.status]||0)+1;
+  page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(arr.length/size)-1)));
+  const visible=arr.slice(page*size,page*size+size),visibleIds=new Set(visible.map(r=>r.id)),old=new Map([...body.children].map(n=>[n.dataset.id,n.getBoundingClientRect()])),focused=focus()?.dataset?.cmsRow;
+  // Keep only the mounted page's DOM. Selection and data are independent of rows' DOM identity.
+  for(const [id,node] of nodes)if(!visibleIds.has(id)){node._pdsMotionHandle?.cancel();node.remove();nodes.delete(id);}
+  for(const [i,r] of visible.entries()){
+   let n=nodes.get(r.id);
+   if(!n){n=document.createElement('tr');n.dataset.id=r.id;n.innerHTML='<td><label class="pds-cms-check-hit"><input type="checkbox"></label></td><td><span data-cms-name></span><small data-cms-revision></small></td><td data-cms-value></td><td><span></span></td>';nodes.set(r.id,n);}
+   const box=n.querySelector('input');box.dataset.cmsRow=r.id;box.setAttribute('aria-label','選取 '+r.name);box.checked=selected.has(r.id);box.disabled=!!pending||!!proposed;n.dataset.selected=String(box.checked);
+   n.querySelector('[data-cms-name]').textContent=r.name;n.querySelector('[data-cms-revision]').textContent=r.revision;n.querySelector('[data-cms-value]').textContent=r.value;cmsBadge(n.lastElementChild.firstElementChild,r.status);
+   if(body.children[i]!==n)body.insertBefore(n,body.children[i]||null);
+  }
+  if(motion)for(const n of body.children){const a=old.get(n.dataset.id),b=n.getBoundingClientRect();if(a&&Math.abs(a.top-b.top)>1)animate(n,[{transform:`translateY(${a.top-b.top}px)`},{transform:'translateY(0px)'}],{duration:260});else if(!a)animate(n,[{opacity:0,translate:'0px 6px'},{opacity:1,translate:'0px 0px'}],{duration:210});}
+  if(focused&&focus()===document.body)nodes.get(focused)?.querySelector('input')?.focus({preventScroll:true});
+  const count=visible.filter(r=>selected.has(r.id)).length;all.checked=!!visible.length&&count===visible.length;all.indeterminate=count>0&&count<visible.length;all.disabled=!!pending||!!proposed||!visible.length;
+  buttons['cms-archive'].disabled=!!pending||!!proposed||!sel.allowed;buttons['cms-clear'].disabled=!!pending||!!proposed||!selected.size;
+  buttons['cms-prune'].disabled=!!pending||!!proposed||!sel.hidden;note.hidden=!sel.hidden;
+  note.querySelector('[data-cms-hidden]').textContent=`有 ${sel.hidden} 筆選取不在目前篩選結果；先清除或恢復篩選，才能批次封存。`;
+  for(const button of filters){const id=button.dataset.cmsFilter;button.setAttribute('aria-pressed',String(id===statusFilter));button.disabled=!!proposed;button.querySelector('[data-cms-filter-count]').textContent=String(counts[id]||0);button.setAttribute('aria-label',filterLabels[id]+'，'+(counts[id]||0)+' 筆');}
+  buttons['cms-prev'].disabled=page===0||!!proposed;buttons['cms-next'].disabled=(page+1)*size>=arr.length||!!proposed;q.disabled=!!proposed;
+  for(const k of ['name','value']){buttons['cms-'+k].disabled=!!proposed;buttons['cms-'+k].closest('th').setAttribute('aria-sort',sort===k&&direction?(direction===1?'ascending':'descending'):'none');}
+  p.querySelector('[data-cms-count]').textContent=`已選 ${selected.size} 筆 · 共 ${arr.length} 筆`;p.querySelector('[data-cms-page]').textContent=`${page+1} / ${Math.max(1,Math.ceil(arr.length/size))}`;p.querySelector('[data-cms-empty]').hidden=arr.length>0;
+  confirm.hidden=!proposed;const list=confirm.querySelector('[data-cms-confirm-list]');list.replaceChildren();
+  if(proposed){
+   confirm.querySelector('[data-cms-confirm-summary]').textContent=`將封存 ${proposed.records.length} 筆資料`;
+   const byId=new Map(rows.map(r=>[r.id,r]));
+   for(const record of proposed.records.slice(0,5)){const item=document.createElement('li');item.textContent=byId.get(record.id)?.name||record.id;list.append(item);}
+   if(proposed.records.length>5){const item=document.createElement('li');item.textContent=`另有 ${proposed.records.length-5} 筆`;list.append(item);}
+  }
+  p.setAttribute('aria-busy',String(!!pending));
+ }
+ // A new authoritative revision, status, identity label, value or action set
+ // invalidates the user's previous selection; identical rows preserve it.
+ const fingerprint=r=>JSON.stringify([r.id,r.revision,r.status,r.name,r.value,[...new Set(r.allowedActions)].sort()]);
+ function replaceRows(next){
+  const previous=new Map(rows.map(r=>[r.id,fingerprint(r)]));rows=normalizeCMSRows(next);const current=new Map(rows.map(r=>[r.id,fingerprint(r)])),before=selected.size;
+  selected=new Set([...selected].filter(id=>current.has(id)&&current.get(id)===previous.get(id)));
+  return before-selected.size;
+ }
+ api.getState=()=>{const arr=filtered(),sel=selection(arr);return {rows:rows.map(cloneRecord),selected:[...selected],page,query:q.value,statusFilter,filteredCount:arr.length,hiddenSelected:sel.hidden,sortKey:sort,sortDirection:direction,pending:pending?.requestId??null,confirmation:!!proposed};};
+ api.update=next=>{if(!alive)return;let restore=false;if(Array.isArray(next.rows)){rowsEpoch++;const invalidated=replaceRows(next.rows);if(proposed){restore=confirm.contains(focus());proposed=null;status.textContent='資料已更新，請重新確認';}else if(invalidated)status.textContent=`有 ${invalidated} 筆資料已變更，請重新選取。`;}if('message'in next)status.textContent=String(next.message??'');render();if(restore)q.focus({preventScroll:true});};
+ api.resolve=result=>{if(!alive||!pending||result?.requestId!==pending.requestId)return false;const completed=pending;pending=null;if(result.ok===true){if(Array.isArray(result.rows)&&pendingEpoch===rowsEpoch)replaceRows(result.rows);for(const r of completed.records)selected.delete(r.id);}status.textContent=String(result.message??(result.ok?'應用程式已回覆':'操作未完成，可重試'));render(true);if(focus()===document.body||confirm.contains(focus()))q.focus({preventScroll:true});return true;};
+ listenOn(p,q,'input',()=>{if(proposed)return;page=0;render(true);});
+ listen(p,'change',e=>{if(pending||proposed)return;if(e.target===all){for(const r of filtered().slice(page*size,page*size+size)){if(all.checked)selected.add(r.id);else selected.delete(r.id);}}else if(e.target.dataset.cmsRow){if(e.target.checked)selected.add(e.target.dataset.cmsRow);else selected.delete(e.target.dataset.cmsRow);}else return;render();});
+ listen(p,'click',e=>{
+  const b=e.target.closest('[data-biz],[data-cms-filter]');if(!b||b.disabled)return;e.stopPropagation();
+  if(b.dataset.cmsFilter!==undefined){if(!proposed&&Object.hasOwn(filterLabels,b.dataset.cmsFilter)){statusFilter=b.dataset.cmsFilter;page=0;render(true);}return;}
+  const a=b.dataset.biz;
+  if(a==='cms-name'||a==='cms-value'){const k=a.slice(4);direction=sort===k&&direction===1?-1:1;sort=k;page=0;render(true);}
+  else if(a==='cms-prev'||a==='cms-next'){page+=a==='cms-prev'?-1:1;render(true);}
+  else if(a==='cms-clear'){if(!pending&&!proposed){selected.clear();render();}}
+  else if(a==='cms-prune'){if(!pending&&!proposed){const ids=selection().ids;selected=new Set([...selected].filter(id=>ids.has(id)));render();q.focus({preventScroll:true});}}
+  else if(a==='cms-archive'&&!pending&&!proposed){const sel=selection();if(!sel.allowed)return;proposed=cmsRequest('archive',sel.pick);render();buttons['cms-cancel'].focus();}
+  else if(a==='cms-cancel'){proposed=null;render();(buttons['cms-archive'].disabled?q:buttons['cms-archive']).focus();}
+  else if(a==='cms-confirm'&&proposed&&!pending){
+   const sel=selection(),current=new Map(sel.pick.map(r=>[r.id,r.revision]));
+   if(!sel.allowed||current.size!==proposed.records.length||proposed.records.some(r=>!current.has(r.id)||current.get(r.id)!==r.revision)){proposed=null;status.textContent='選取或版本已變更，請重新確認';render();q.focus();return;}
+   pending=proposed;pendingEpoch=rowsEpoch;proposed=null;const request=pending;status.textContent=demo?'本機模擬處理':'等待應用程式回覆';render();
+   if(demo)api.resolve({requestId:request.requestId,ok:true,rows:rows.map(r=>request.records.some(k=>k.id===r.id)?{...r,status:'archived'}:r),message:'本機示範已封存，未寫入正式服務'});
+   else if(!cmsNotice(p,options.onAction,request))api.resolve({requestId:request.requestId,ok:false,message:'接線處理失敗，可重試'});
+  }
+ });
+ listen(p,'keydown',e=>{if(e.key==='Escape'&&proposed){e.preventDefault();e.stopPropagation();proposed=null;render();(buttons['cms-archive'].disabled?q:buttons['cms-archive']).focus();}});
+ onDispose(p,()=>{alive=false;pending=null;nodes.clear();});render();return api;
 }
 function mountCMSReview(host,options={}){
  const demo=options.demo===true,flow=options.layout==='flow',api=createBusiness(host,'cms-review',`<div class="pds-biz-kicker">${demo?'本機流程示範 · 非正式核定':'審核與發布 · 應用層權限'}</div><div class="pds-review-items" aria-label="選取內容"></div><div class="pds-review-card"><div class="pds-review-top"><strong data-review-name></strong><span data-review-badge></span></div><small data-review-revision></small><ol class="pds-review-steps">${['草稿','審核','已核准','發布'].map((s,i)=>`<li><span>${i+1}</span><small>${s}</small></li>`).join('')}</ol><label class="pds-cms-search">處理理由<textarea class="u-input" maxlength="500" rows="2" placeholder="退回時必填"></textarea></label><div class="pds-review-actions">${['submit','approve','return','publish'].map(a=>actionButton(cmsLabels[a],a)).join('')}</div><div class="pds-cms-confirm" hidden><strong>確認發布這份資料？</strong>${actionButton('確認發布','publish-confirm')}${actionButton('取消','publish-cancel')}</div></div><div class="pds-biz-status" role="status" aria-live="polite"></div>`),p=api.element;
@@ -544,8 +618,8 @@ function mountSystemState(host,options={}){
 function bindCMS(root){for(const host of root.querySelectorAll('[data-pds-cms]')){if(businessInstances.has(host))continue;const kind=host.dataset.pdsCms;const api=kind==='table'||kind==='batch'?mountCMSList(host,{demo:true}):kind==='review'||kind==='flow'?mountCMSReview(host,{demo:true,layout:kind}):mountSystemState(host,{demo:true,state:{status:kind}});onDispose(root,()=>api.dispose())}}
 window.PDSCMS={mountTable:mountCMSList,mountReview:mountCMSReview,mountState:mountSystemState};
 for(const [id,kind,desc,motion,note] of [
- ['table','table','搜尋、穩定排序、跨頁選取、批次封存確認；正式資料由應用層提供。','table-flip','列排序連續位移、選取狀態'],
- ['batch','batch','跨頁選取、半選、取消與批次封存，待回覆鎖定；不直接操作伺服器。','batch-selection','批次選取及確認回饋'],
+ ['table','table','名稱與狀態複合篩選、穩定排序、跨頁選取、篩選外提示及版本核對；正式資料由應用層提供。','table-flip','列排序連續位移、選取狀態'],
+ ['batch','batch','跨頁選取、半選、篩選外選取處置、批次名稱確認與版本變更重新選取；不直接操作伺服器。','batch-selection','批次選取及確認回饋'],
  ['review-queue','review','依實際資料與應用層權限顯示核准、退回；理由及失敗保留。','review-step','目前審核階段局部隆起'],
  ['publish-flow','flow','草稿、送審、核准、發布依序推進；發布需確認，正式狀態由應用層回覆。','review-step','進度節點連續回彈'],
  ['skeleton','loading','固定內容高度、局部掃掠；有資料時依實際狀態替換。','state-sweep','骨架連續掃掠，降低動態時停止'],

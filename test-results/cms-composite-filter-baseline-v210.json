@@ -1,0 +1,52 @@
+{
+  "version": "2.9.1-rc.1",
+  "suite": "cms-composite-filter",
+  "checks": [
+    {
+      "name": "hidden selection prevents accidental bulk archive",
+      "passed": false
+    },
+    {
+      "name": "hidden selection visible in controlled state",
+      "passed": false
+    },
+    {
+      "name": "reset search restores visible selection",
+      "passed": true
+    },
+    {
+      "name": "new revision requires explicit reselection",
+      "passed": false
+    },
+    {
+      "name": "revoked permission clears old selection",
+      "passed": false
+    },
+    {
+      "name": "controlled archive cannot submit without revision",
+      "passed": false
+    },
+    {
+      "name": "external revision invalidates pending confirmation",
+      "passed": true
+    },
+    {
+      "name": "invalidated confirmation emits no request",
+      "passed": true
+    },
+    {
+      "name": "status filter controls available",
+      "passed": false
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": false
+}

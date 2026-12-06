@@ -32,3 +32,16 @@
 @media(forced-colors:active){.pds-review-steps li[data-step=current] span,.pds-cms-table tr[data-selected=true]{outline:2px solid Highlight}.pds-state-skeleton{border:1px solid CanvasText}}
 
 .pds-business .pds-cms-table th:nth-child(3){width:58px}.pds-business .pds-cms-table th .u-btn{padding:7px 3px;min-width:0;min-height:36px;width:100%;white-space:nowrap!important;font-size:10.5px;line-height:1.25}.pds-cms-table th:nth-child(2) .u-btn{width:auto;max-width:100%}.pds-review-items button,.pds-review-actions .pds-biz-action,.pds-cms-toolbar .pds-biz-action{min-height:44px}
+
+/* V2.10 CMS composite filters, selection safety and 44px checkbox hit area. */
+.pds-cms-filters{margin:0;min-inline-size:0;padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.pds-cms-filters legend{padding:0 5px;color:var(--muted);font-size:12px}
+.pds-cms-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,62px),1fr));gap:5px;min-width:0}
+.pds-business .pds-cms-filter-grid .pds-biz-action{min-width:0;min-height:44px;padding:5px 4px 10px;white-space:normal;line-height:1.25;display:grid;justify-items:center;align-content:center;gap:2px;overflow-wrap:anywhere}
+.pds-cms-filter-grid button small{font-size:10px;font-variant-numeric:tabular-nums;color:inherit}
+.pds-cms-selection-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:12px;color:var(--ink)}
+.pds-cms-selection-note>span{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}.pds-business .pds-cms-selection-note .pds-biz-action{min-height:44px;white-space:normal}
+.pds-business .pds-cms-table th:first-child,.pds-business .pds-cms-table td:first-child{width:44px;padding:0}
+.pds-cms-check-hit{display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}.pds-cms-check-hit:focus-within{outline:2px solid var(--pds-focus);outline-offset:-3px;border-radius:5px}
+.pds-cms-table .pds-cms-check-hit input{width:18px;height:18px}.pds-cms-confirm [data-cms-confirm-list]{margin:0;padding-inline-start:20px;overflow-wrap:anywhere}.pds-cms-confirm [data-cms-confirm-summary]{font-weight:650}
+@media(forced-colors:active){.pds-cms-filter-grid button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
