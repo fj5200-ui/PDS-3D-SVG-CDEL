@@ -177,3 +177,16 @@ function initialiseSharedMultiSelect(){
   addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }
+
+function initialiseSharedDate(){
+  const section=$('shared-date-preview'),host=$('shared-date-host');
+  if(!section)return;
+  let h=null,value={start:'2026-12-06',end:'2026-12-10'};
+  const report=()=>{$('shared-date-state').textContent='目前：'+(value.start||'未設定')+' 至 '+(value.end||'未設定');};
+  const mount=()=>{h?.dispose();h=PDSComponents.mountDateField(host,{variant:'range',label:'活動日期',...value,min:'2026-01-01',max:'2027-12-31',disabled:$('shared-date-disabled').checked,onChange(next){if(!$('shared-date-reject').checked){value=next;h.setState(value);report();}}});report();};
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  $('shared-date-disabled').addEventListener('change',()=>h?.setState({disabled:$('shared-date-disabled').checked}));
+  $('shared-date-reset').onclick=()=>{value={start:'',end:''};h?.setState(value);report();};
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

@@ -1,6 +1,6 @@
 {
   "name": "@pds/3d-svg-motion",
-  "version": "2.23.0-rc.1",
+  "version": "2.24.0-rc.1",
   "private": true,
   "description": "PDS 2D functional SVG, 3D cultural decoration and UI, 60 Hz motion, controlled presentation adapters",
   "main": "pds-integrate.js",
@@ -37,7 +37,8 @@
     "V2.20-HANDOFF.md",
     "V2.21-HANDOFF.md",
     "V2.22-HANDOFF.md",
-    "V2.23-HANDOFF.md"
+    "V2.23-HANDOFF.md",
+    "V2.24-HANDOFF.md"
   ],
   "scripts": {
     "build": "python3 scripts/build.py",
@@ -67,7 +68,7 @@
     "test:cms-page": "node --test tests/cms-page.browser.cjs",
     "test:answer": "node --test --test-concurrency=1 tests/answer-stream.browser.cjs tests/answer-preview.browser.cjs tests/answer-session.browser.cjs tests/answer-session-preview.browser.cjs",
     "build:offline": "python3 scripts/build-offline.py",
-    "test:release": "node --test tests/v223-release.browser.cjs",
+    "test:release": "node --test tests/v224-release.browser.cjs",
     "test:intake": "node --test tests/catalog-intake.browser.cjs",
     "build:registry": "python3 scripts/build-registry.py",
     "test:shared-tabs": "node --test tests/shared-tabs.browser.cjs",
@@ -79,7 +80,8 @@
     "test:shared-selection": "node --test tests/shared-selection.browser.cjs",
     "test:shared-radio": "node --test tests/shared-radio.browser.cjs",
     "test:shared-select": "node --test tests/shared-select.browser.cjs",
-    "test:shared-multi": "node --test tests/shared-multi.browser.cjs"
+    "test:shared-multi": "node --test tests/shared-multi.browser.cjs",
+    "test:shared-date": "node --test tests/shared-date.browser.cjs"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,15 @@
+{
+  "base": "e05cf450431f8fd25b34d0e7a38ded49616e2a80",
+  "svgCount": 2105,
+  "svgXmlPassed": 2105,
+  "svgChanged": 0,
+  "registryCount": 461,
+  "catalogCount": 459,
+  "supplementalCount": 2,
+  "keysAndStatusIdentical": true,
+  "changedRegistryIds": [
+    "date",
+    "date-range"
+  ],
+  "brandChanged": false
+}

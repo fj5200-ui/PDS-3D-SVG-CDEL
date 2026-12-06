@@ -1,0 +1,296 @@
+{
+  "version": "2.24.0-rc.1",
+  "base": "e05cf450431f8fd25b34d0e7a38ded49616e2a80",
+  "suite": "controlled-civil-date",
+  "checks": [
+    {
+      "name": "320 light native opt-out and accessible names",
+      "passed": true
+    },
+    {
+      "name": "320 light leap day and dynamic bounds",
+      "passed": true
+    },
+    {
+      "name": "320 light layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "320 light accepted change",
+      "passed": true
+    },
+    {
+      "name": "320 light rejected change restored",
+      "passed": true
+    },
+    {
+      "name": "320 light inverted range blocked",
+      "passed": true
+    },
+    {
+      "name": "320 light owner change and described error",
+      "passed": true
+    },
+    {
+      "name": "320 light invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "320 light required empty invalid",
+      "passed": true
+    },
+    {
+      "name": "320 light readonly",
+      "passed": true
+    },
+    {
+      "name": "320 light readonly rejects synthetic change",
+      "passed": true
+    },
+    {
+      "name": "320 light disabled form omitted",
+      "passed": true
+    },
+    {
+      "name": "320 light form reset and stable local dates",
+      "passed": true
+    },
+    {
+      "name": "320 light single instance isolation",
+      "passed": true
+    },
+    {
+      "name": "320 light focus",
+      "passed": true
+    },
+    {
+      "name": "320 light forced colors focus and native field",
+      "passed": true
+    },
+    {
+      "name": "320 light lifecycle and stale events",
+      "passed": true
+    },
+    {
+      "name": "320 dark native opt-out and accessible names",
+      "passed": true
+    },
+    {
+      "name": "320 dark leap day and dynamic bounds",
+      "passed": true
+    },
+    {
+      "name": "320 dark layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "320 dark accepted change",
+      "passed": true
+    },
+    {
+      "name": "320 dark rejected change restored",
+      "passed": true
+    },
+    {
+      "name": "320 dark inverted range blocked",
+      "passed": true
+    },
+    {
+      "name": "320 dark owner change and described error",
+      "passed": true
+    },
+    {
+      "name": "320 dark invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "320 dark required empty invalid",
+      "passed": true
+    },
+    {
+      "name": "320 dark readonly",
+      "passed": true
+    },
+    {
+      "name": "320 dark readonly rejects synthetic change",
+      "passed": true
+    },
+    {
+      "name": "320 dark disabled form omitted",
+      "passed": true
+    },
+    {
+      "name": "320 dark form reset and stable local dates",
+      "passed": true
+    },
+    {
+      "name": "320 dark single instance isolation",
+      "passed": true
+    },
+    {
+      "name": "320 dark focus",
+      "passed": true
+    },
+    {
+      "name": "320 dark forced colors focus and native field",
+      "passed": true
+    },
+    {
+      "name": "320 dark lifecycle and stale events",
+      "passed": true
+    },
+    {
+      "name": "320 detached auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "1280 light native opt-out and accessible names",
+      "passed": true
+    },
+    {
+      "name": "1280 light leap day and dynamic bounds",
+      "passed": true
+    },
+    {
+      "name": "1280 light layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "1280 light accepted change",
+      "passed": true
+    },
+    {
+      "name": "1280 light rejected change restored",
+      "passed": true
+    },
+    {
+      "name": "1280 light inverted range blocked",
+      "passed": true
+    },
+    {
+      "name": "1280 light owner change and described error",
+      "passed": true
+    },
+    {
+      "name": "1280 light invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "1280 light required empty invalid",
+      "passed": true
+    },
+    {
+      "name": "1280 light readonly",
+      "passed": true
+    },
+    {
+      "name": "1280 light readonly rejects synthetic change",
+      "passed": true
+    },
+    {
+      "name": "1280 light disabled form omitted",
+      "passed": true
+    },
+    {
+      "name": "1280 light form reset and stable local dates",
+      "passed": true
+    },
+    {
+      "name": "1280 light single instance isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 light focus",
+      "passed": true
+    },
+    {
+      "name": "1280 light forced colors focus and native field",
+      "passed": true
+    },
+    {
+      "name": "1280 light lifecycle and stale events",
+      "passed": true
+    },
+    {
+      "name": "1280 dark native opt-out and accessible names",
+      "passed": true
+    },
+    {
+      "name": "1280 dark leap day and dynamic bounds",
+      "passed": true
+    },
+    {
+      "name": "1280 dark layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "1280 dark accepted change",
+      "passed": true
+    },
+    {
+      "name": "1280 dark rejected change restored",
+      "passed": true
+    },
+    {
+      "name": "1280 dark inverted range blocked",
+      "passed": true
+    },
+    {
+      "name": "1280 dark owner change and described error",
+      "passed": true
+    },
+    {
+      "name": "1280 dark invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "1280 dark required empty invalid",
+      "passed": true
+    },
+    {
+      "name": "1280 dark readonly",
+      "passed": true
+    },
+    {
+      "name": "1280 dark readonly rejects synthetic change",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disabled form omitted",
+      "passed": true
+    },
+    {
+      "name": "1280 dark form reset and stable local dates",
+      "passed": true
+    },
+    {
+      "name": "1280 dark single instance isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 dark focus",
+      "passed": true
+    },
+    {
+      "name": "1280 dark forced colors focus and native field",
+      "passed": true
+    },
+    {
+      "name": "1280 dark lifecycle and stale events",
+      "passed": true
+    },
+    {
+      "name": "1280 detached auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "zero JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

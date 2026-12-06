@@ -1,0 +1,20 @@
+✔ controlled native date and range (1717.289915ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2390.887544
+PDS integration UMD matches TypeScript source; JavaScript syntax passed.
+(node:127) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Built pds-integrate.js from src/integration.ts; JavaScript syntax passed. No tsc type check was performed.
+(node:136) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exported 175 UI fragments.
+Registry: {'svg': 250, 'ui': 175, 'motion': 32, 'media': 2, 'pai': 2}
+/work/tests/media-browser.html: 838059 bytes
+{"version": "2.24.0-rc.1", "html_bytes": 6750622, "svg": 250, "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": 459}
+{"version": "2.24.0-rc.1", "file": "offline/PDS-3D-SVG-CDEL-V2.24.0-RC1-offline.zip", "bytes": 2720572, "sha256": "76d49904d5dbe18722530e91640ef081f69478f59cdef62064597ff01c2db3d2", "entries": [{"path": "README.txt", "bytes": 311, "sha256": "0da7f0770c202c7d2edffdd85909bf8c351c04f5d43db062de1db7066228b433"}, {"path": "SHA256SUMS.txt", "bytes": 544, "sha256": "be84a4e54f735e86d88562c871aa9500cc0dda2ab393aa7190bcfbc8656df59e"}, {"path": "component-registry.json", "bytes": 283027, "sha256": "4a3f02e5ebd9d056e98cd77b2887dff6d658722f870d75221585abc0e1d5dc7b"}, {"path": "examples/cms-server-page.html", "bytes": 420992, "sha256": "a14a3a9509648b3aa963412eb6c263f48fe62526e63ee35c27a160d569a1a872"}, {"path": "examples/controlled-answer-session.html", "bytes": 127741, "sha256": "1dc5ded580231a369f504396e962246011322b9d163b0b5df3d51cf21fb739c6"}, {"path": "examples/controlled-answer.html", "bytes": 111107, "sha256": "2478505fbff5c7c2c74028f730d944440cd150d1b6d0837b4c3f71a4d7e4e635"}, {"path": "index.html", "bytes": 6750622, "sha256": "8bf2673150ba7a4566a26d4a9bdfbcc1dc8794c497d40f9d3ffd732ca9c9dedb"}]}

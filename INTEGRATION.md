@@ -363,3 +363,6 @@ handle = PDSCMS.mountTable(host, {
 
 ### V2.23 受控多選
 沿用既有 multi-select ID；新產品領用 `PDSComponents.mountMultiSelect`，參考 SHARED-COMPONENTS.md、types/shared-tabs.d.ts 及 component-registry.json。正式 API 與 RBAC 契約不變。
+
+### V2.24 受控民用日期與區間
+沿用 date/date-range ID；領用 PDSComponents.mountDateField，原 PDS 月曆示範保留。見 SHARED-COMPONENTS.md、types/shared-tabs.d.ts、component-registry.json。正式 API 不變。

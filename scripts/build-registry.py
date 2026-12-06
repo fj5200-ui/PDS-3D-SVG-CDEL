@@ -118,6 +118,15 @@ def build():
             result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
             result[-1]['recipe']='PDSComponents.mountMultiSelect(host, { label, items, selectedIds, onChange })'
             result[-1]['note']+='；多選、停用項保留、驗證及接受由應用層控制；遠端查詢不由元件負責。'
+        if x['id'] in ('date','date-range'):
+            variant='single' if x['id']=='date' else 'range'
+            result[-1]['reuse']={'family':'civil-date','variant':variant,'template':'native date fields with PDS skin','entrypoint':'PDSComponents.mountDateField','status':'controlled-primitive'}
+            result[-1]['demoRecipe']=result[-1]['recipe']
+            result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+            result[-1]['entrypoint']='PDSComponents.mountDateField'
+            result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+            result[-1]['recipe']='PDSComponents.mountDateField(host, { label, start, variant: '+json.dumps(variant)+', onChange })'
+            result[-1]['note']+='；使用原生日期欄位作為受控替代入口，原 PDS 自訂月曆示範保留；日期為 YYYY-MM-DD 民用日期，應用層持有值及正式驗證。'
     for x in read('ui-motion-manifest.json'):
         result.append(entry(x,'motion','動效原型','PDSIntegrate.mountMotion',
             dict(asset=x['file'],runtime=x['runtime'],clock=x['clock']),

@@ -537,3 +537,15 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-shared-multi fieldset>button{min-height:44px;max-width:100%;white-space:normal}
 .pds-shared-multi[data-disabled=true] fieldset{opacity:.65}
 @media(forced-colors:active){.pds-shared-multi>summary:focus-visible{outline-color:Highlight}}
+
+/* Native civil-date field, preserving PDS surface and readable focus. */
+.pds-shared-date{min-inline-size:0;max-width:100%;box-sizing:border-box;border:0;margin:0;padding:0;color:var(--ink)}
+.pds-shared-date legend{font-weight:650;margin-block-end:8px}
+.pds-shared-date-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.pds-shared-date-fields .u-field{min-width:0}
+.pds-shared-date input.u-input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;font-size:16px;color:var(--ink);background:var(--surface);color-scheme:light}
+[data-theme=dark] .pds-shared-date input.u-input{color-scheme:dark}
+.pds-shared-date input:focus-visible{outline:2px solid var(--pds-focus);outline-offset:2px}
+.pds-shared-date small:not([hidden]){display:block;margin-top:4px;overflow-wrap:anywhere}
+.pds-shared-date [hidden]{display:none!important}
+@media(forced-colors:active){.pds-shared-date input.u-input{color:FieldText;background:Field;border-color:ButtonText;forced-color-adjust:auto}.pds-shared-date input:focus-visible{outline-color:Highlight}}

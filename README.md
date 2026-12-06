@@ -1,14 +1,14 @@
-# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.23.0 RC1
+# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.24.0 RC1
 
 2026-12-06（Asia/Taipei）。此庫是 PDS 元件原始碼、圖冊、互動 adapter 與可重現的離線交付，不是正式產品。MAIN 已重置，舊產品整合與驗收紀錄只保留歷史參考。正式新產品從本庫 main 領用，不恢復舊產品程式。
 
 ## 最新版本與下載
 
-- 版本：2.23.0-rc.1；190 個功能圖示改回 2D，文化與裝飾／介面立體資產維持 3D；共用受控 Tabs、Button、Input、Card、Selection 家族、原生受控 Radio Group／Select／Multi-select 與統一領用索引；既有 ID 與數量不增。
+- 版本：2.24.0-rc.1；190 個功能圖示改回 2D，文化與裝飾／介面立體資產維持 3D；共用受控 Tabs、Button、Input、Card、Selection 家族、原生受控 Radio Group／Select／Multi-select／Date／Date range 與統一領用索引；既有 ID 與數量不增。
 - 既有圖冊 459 項：250 SVG 元件、175 UI、32 動效原型、2 播放器。另有 2 個 PAI 專項呈現 adapter；在圖冊補充入口中可操作，不混入既有 459 項統計。
 - 2,105 個 SVG 檔案與原識別碼、原 Logo 保留：1,608 個功能變體及 3 個 Sprite 更新；494 個非功能 SVG 原檔不變。文化核定標記不變。
-- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.23.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v223-build.json)。
-- [新版交付及驗證](V2.23-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
+- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.24.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v224-build.json)。
+- [新版交付及驗證](V2.24-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
 
 ## 沿用 V2.19 視覺政策
 
@@ -40,6 +40,7 @@
 - npm run build:offline：重建完整離線 ZIP，含 SHA256SUMS.txt。
 - npm run test:answer：單輪與多輪問答回歸。
 - npm run test:intake：全圖冊深淺色各自掛載／卸載 smoke test（459 項＋2 個 PAI；922 次）。V2.18 歷史收據見 test-results/catalog-intake-v218.json；不代表全部互動、實際 paint FPS 或正式產品接線。
+- npm run test:shared-date：受控日期、區間、閏年、上下限、外部控制、表單與離線預覽。
 - npm run test:shared-multi：受控多選、拒絕操作、停用項保留、表單、鍵盤與觸控、離線預覽。
 - npm run test:shared-radio：原生單選群組，鍵盤／觸控、群組隔離、受控值、停用與離線預覽。
 - npm run test:shared-selection：受控 checkbox／switch、手機／桌面、鍵盤／觸控、外部狀態、離線預覽。
@@ -59,4 +60,4 @@
 
 本庫包含使用者指定設計及合成示範資料，非正式資料、私有錄音、研究原圖或帳戶金鑰。使用者提供 Logo 原始位元組及權利狀態見 brand/manifest.json。文化待核定標記保留，UNLICENSED 不變。公開原始碼不等於文化核定或第三方自由重用許可。
 
-V2.22 專項測試見 V2.23-HANDOFF.md、test-results/shared-select-v222.json 與離線建置收據。V2.21 歷史專項測試見 V2.21-HANDOFF.md、test-results/shared-radio-v221.json 與離線建置收據。V2.20 歷史專項測試見 V2.20-HANDOFF.md、test-results/shared-selection-v220.json 與離線建置收據。V2.19 歷史專項測試以 V2.19-HANDOFF.md、test-results/flat-icons-v219.json、flat-icons-browser-v219.json、v219-unit.log 與離線建置收據為準。V2.18 及之前的收據為歷史證據，不視為 V2.19 全套互動驗收。未驗證實體 paint FPS、正式 API、MAIN 產品整合及總管獨立驗收。
+V2.24 專項測試見 V2.24-HANDOFF.md、test-results/shared-date-v224.json 與離線建置收據。V2.23 歷史專項見 V2.23-HANDOFF.md。V2.22 專項測試見 V2.22-HANDOFF.md、test-results/shared-select-v222.json 與離線建置收據。V2.21 歷史專項測試見 V2.21-HANDOFF.md、test-results/shared-radio-v221.json 與離線建置收據。V2.20 歷史專項測試見 V2.20-HANDOFF.md、test-results/shared-selection-v220.json 與離線建置收據。V2.19 歷史專項測試以 V2.19-HANDOFF.md、test-results/flat-icons-v219.json、flat-icons-browser-v219.json、v219-unit.log 與離線建置收據為準。V2.18 及之前的收據為歷史證據，不視為 V2.19 全套互動驗收。未驗證實體 paint FPS、正式 API、MAIN 產品整合及總管獨立驗收。

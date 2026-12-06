@@ -538,6 +538,18 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-shared-multi[data-disabled=true] fieldset{opacity:.65}
 @media(forced-colors:active){.pds-shared-multi>summary:focus-visible{outline-color:Highlight}}
 
+/* Native civil-date field, preserving PDS surface and readable focus. */
+.pds-shared-date{min-inline-size:0;max-width:100%;box-sizing:border-box;border:0;margin:0;padding:0;color:var(--ink)}
+.pds-shared-date legend{font-weight:650;margin-block-end:8px}
+.pds-shared-date-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.pds-shared-date-fields .u-field{min-width:0}
+.pds-shared-date input.u-input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;font-size:16px;color:var(--ink);background:var(--surface);color-scheme:light}
+[data-theme=dark] .pds-shared-date input.u-input{color-scheme:dark}
+.pds-shared-date input:focus-visible{outline:2px solid var(--pds-focus);outline-offset:2px}
+.pds-shared-date small:not([hidden]){display:block;margin-top:4px;overflow-wrap:anywhere}
+.pds-shared-date [hidden]{display:none!important}
+@media(forced-colors:active){.pds-shared-date input.u-input{color:FieldText;background:Field;border-color:ButtonText;forced-color-adjust:auto}.pds-shared-date input:focus-visible{outline-color:Highlight}}
+
 body{font:16px/1.55 system-ui;margin:24px auto;padding:0 16px;max-width:860px}main{max-width:480px}#run{padding:12px 18px;min-height:44px;margin-bottom:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px}pds-audio-player,pds-video-player{margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px;border-radius:10px}h1{font-size:24px}</style></head><body><h1>PDS 2.1 媒體瀏覽器實測</h1><p>測試將實際播放隨附的測試音訊與抽象影片。音訊不是族語；結果依此瀏覽器實際行為產生。</p><button id="run" disabled>載入媒體中…</button><main><pds-audio-player id="audio"></pds-audio-player><pds-video-player id="video" muted></pds-video-player></main><pre id="result" role="status">尚未執行。</pre><script>/* PDS Motion Clock 2.6.0 — dependency-free, opt-in 60 Hz animation ownership.
  * Measures JavaScript callbacks/updates, NOT compositor or painted-frame FPS.
  * Native Animation objects are never patched. Use the returned handle for
