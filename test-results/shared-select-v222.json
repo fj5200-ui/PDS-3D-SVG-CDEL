@@ -1,0 +1,248 @@
+{
+  "version": "2.22.0-rc.1",
+  "base": "f3fd0865c0541bfa4b63a89c1e7e7f9e5732c16a",
+  "suite": "controlled-select",
+  "checks": [
+    {
+      "name": "320 light native label, null and required",
+      "passed": true
+    },
+    {
+      "name": "320 light literal label and disabled option",
+      "passed": true
+    },
+    {
+      "name": "320 light size and fit",
+      "passed": true
+    },
+    {
+      "name": "320 light selected intent accepted",
+      "passed": true
+    },
+    {
+      "name": "320 light rejection restores owner value",
+      "passed": true
+    },
+    {
+      "name": "320 light disabled selection cannot emit",
+      "passed": true
+    },
+    {
+      "name": "320 light external value and accessible error",
+      "passed": true
+    },
+    {
+      "name": "320 light optional clear accepted",
+      "passed": true
+    },
+    {
+      "name": "320 light reset preserves owner state",
+      "passed": true
+    },
+    {
+      "name": "320 light invalid update atomic",
+      "passed": true
+    },
+    {
+      "name": "320 light disabled state",
+      "passed": true
+    },
+    {
+      "name": "320 light focus and native control",
+      "passed": true
+    },
+    {
+      "name": "320 light forced colors",
+      "passed": true
+    },
+    {
+      "name": "320 light disposal and stale event ignored",
+      "passed": true
+    },
+    {
+      "name": "320 dark native label, null and required",
+      "passed": true
+    },
+    {
+      "name": "320 dark literal label and disabled option",
+      "passed": true
+    },
+    {
+      "name": "320 dark size and fit",
+      "passed": true
+    },
+    {
+      "name": "320 dark selected intent accepted",
+      "passed": true
+    },
+    {
+      "name": "320 dark rejection restores owner value",
+      "passed": true
+    },
+    {
+      "name": "320 dark disabled selection cannot emit",
+      "passed": true
+    },
+    {
+      "name": "320 dark external value and accessible error",
+      "passed": true
+    },
+    {
+      "name": "320 dark optional clear accepted",
+      "passed": true
+    },
+    {
+      "name": "320 dark reset preserves owner state",
+      "passed": true
+    },
+    {
+      "name": "320 dark invalid update atomic",
+      "passed": true
+    },
+    {
+      "name": "320 dark disabled state",
+      "passed": true
+    },
+    {
+      "name": "320 dark focus and native control",
+      "passed": true
+    },
+    {
+      "name": "320 dark forced colors",
+      "passed": true
+    },
+    {
+      "name": "320 dark disposal and stale event ignored",
+      "passed": true
+    },
+    {
+      "name": "320 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "1280 light native label, null and required",
+      "passed": true
+    },
+    {
+      "name": "1280 light literal label and disabled option",
+      "passed": true
+    },
+    {
+      "name": "1280 light size and fit",
+      "passed": true
+    },
+    {
+      "name": "1280 light selected intent accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 light rejection restores owner value",
+      "passed": true
+    },
+    {
+      "name": "1280 light disabled selection cannot emit",
+      "passed": true
+    },
+    {
+      "name": "1280 light external value and accessible error",
+      "passed": true
+    },
+    {
+      "name": "1280 light optional clear accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 light reset preserves owner state",
+      "passed": true
+    },
+    {
+      "name": "1280 light invalid update atomic",
+      "passed": true
+    },
+    {
+      "name": "1280 light disabled state",
+      "passed": true
+    },
+    {
+      "name": "1280 light focus and native control",
+      "passed": true
+    },
+    {
+      "name": "1280 light forced colors",
+      "passed": true
+    },
+    {
+      "name": "1280 light disposal and stale event ignored",
+      "passed": true
+    },
+    {
+      "name": "1280 dark native label, null and required",
+      "passed": true
+    },
+    {
+      "name": "1280 dark literal label and disabled option",
+      "passed": true
+    },
+    {
+      "name": "1280 dark size and fit",
+      "passed": true
+    },
+    {
+      "name": "1280 dark selected intent accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 dark rejection restores owner value",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disabled selection cannot emit",
+      "passed": true
+    },
+    {
+      "name": "1280 dark external value and accessible error",
+      "passed": true
+    },
+    {
+      "name": "1280 dark optional clear accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 dark reset preserves owner state",
+      "passed": true
+    },
+    {
+      "name": "1280 dark invalid update atomic",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disabled state",
+      "passed": true
+    },
+    {
+      "name": "1280 dark focus and native control",
+      "passed": true
+    },
+    {
+      "name": "1280 dark forced colors",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disposal and stale event ignored",
+      "passed": true
+    },
+    {
+      "name": "1280 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "zero page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

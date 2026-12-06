@@ -1,3 +1,7 @@
+## V2.22 共用受控下拉選擇
+
+領用 PDSComponents.mountSelect；見 SHARED-COMPONENTS.md 與 types/shared-tabs.d.ts。正式 API 契約不變。
+
 ## V2.21 共用受控單選群組
 
 既有 radio ID 以 PDSComponents.mountRadioGroup(host, { label, items, selectedId, onChange }) 領用；selectedId 為 ID 或 null，應用層同步接受操作，群組停用受控。選項列表改變時卸載重掛。詳見 SHARED-COMPONENTS.md 與 types/shared-tabs.d.ts。正式 API 契約不變。

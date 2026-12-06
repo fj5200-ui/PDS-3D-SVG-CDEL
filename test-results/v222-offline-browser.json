@@ -1,0 +1,248 @@
+{
+  "version": "2.22.0-rc.1",
+  "suite": "v222-offline-release",
+  "checks": [
+    {
+      "name": "archive SHA256 matches receipt",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash README.txt",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash SHA256SUMS.txt",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash component-registry.json",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash examples/cms-server-page.html",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash examples/controlled-answer-session.html",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash examples/controlled-answer.html",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash index.html",
+      "passed": true
+    },
+    {
+      "name": "catalog version consistent",
+      "passed": true
+    },
+    {
+      "name": "459 original catalog items retained",
+      "passed": true
+    },
+    {
+      "name": "two PAI entries + CMS fixture visible",
+      "passed": true
+    },
+    {
+      "name": "shared tabs real selection",
+      "passed": true
+    },
+    {
+      "name": "shared tabs variant preserves owner state",
+      "passed": true
+    },
+    {
+      "name": "shared tabs external state commit",
+      "passed": true
+    },
+    {
+      "name": "closed shared preview releases mount",
+      "passed": true
+    },
+    {
+      "name": "shared button mounted",
+      "passed": true
+    },
+    {
+      "name": "shared button real intent",
+      "passed": true
+    },
+    {
+      "name": "shared button controlled busy",
+      "passed": true
+    },
+    {
+      "name": "shared button variant preserves busy",
+      "passed": true
+    },
+    {
+      "name": "shared button pressed state",
+      "passed": true
+    },
+    {
+      "name": "shared button controlled disable",
+      "passed": true
+    },
+    {
+      "name": "shared button icon restored",
+      "passed": true
+    },
+    {
+      "name": "shared button preview disposed",
+      "passed": true
+    },
+    {
+      "name": "radio actual intent",
+      "passed": true
+    },
+    {
+      "name": "select actual accepted intent",
+      "passed": true
+    },
+    {
+      "name": "select rejected intent restores value",
+      "passed": true
+    },
+    {
+      "name": "select required external clear",
+      "passed": true
+    },
+    {
+      "name": "select preview disposed",
+      "passed": true
+    },
+    {
+      "name": "selection actual intent",
+      "passed": true
+    },
+    {
+      "name": "selection state survives variant",
+      "passed": true
+    },
+    {
+      "name": "selection controlled rejection",
+      "passed": true
+    },
+    {
+      "name": "intake total 461",
+      "passed": true
+    },
+    {
+      "name": "intake pagination is bounded",
+      "passed": true
+    },
+    {
+      "name": "intake page changes",
+      "passed": true
+    },
+    {
+      "name": "shared ID keeps separate qualified keys",
+      "passed": true
+    },
+    {
+      "name": "only correct duplicate ID selected",
+      "passed": true
+    },
+    {
+      "name": "motion recipe not confused with UI",
+      "passed": true
+    },
+    {
+      "name": "UI filter count 175",
+      "passed": true
+    },
+    {
+      "name": "search exact ID",
+      "passed": true
+    },
+    {
+      "name": "exact intake recipe",
+      "passed": true
+    },
+    {
+      "name": "preview uses original live component",
+      "passed": true
+    },
+    {
+      "name": "index dark mode",
+      "passed": true
+    },
+    {
+      "name": "mobile intake no overflow",
+      "passed": true
+    },
+    {
+      "name": "cultural status exact count",
+      "passed": true
+    },
+    {
+      "name": "filtered JSON preserves cultural flags",
+      "passed": true
+    },
+    {
+      "name": "empty result disables export",
+      "passed": true
+    },
+    {
+      "name": "PAI separate count 2",
+      "passed": true
+    },
+    {
+      "name": "PAI registry preview opens standalone",
+      "passed": true
+    },
+    {
+      "name": "media filter 2",
+      "passed": true
+    },
+    {
+      "name": "media registry preview opens player",
+      "passed": true
+    },
+    {
+      "name": "standalone single-turn complete",
+      "passed": true
+    },
+    {
+      "name": "standalone single-turn dark mode",
+      "passed": true
+    },
+    {
+      "name": "standalone multi-turn persisted fixture",
+      "passed": true
+    },
+    {
+      "name": "standalone quota fallback",
+      "passed": true
+    },
+    {
+      "name": "standalone CMS page authoritative count",
+      "passed": true
+    },
+    {
+      "name": "standalone CMS next page",
+      "passed": true
+    },
+    {
+      "name": "desktop supplemental layout fits",
+      "passed": true
+    },
+    {
+      "name": "no network requests",
+      "passed": true
+    },
+    {
+      "name": "no JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

@@ -1,3 +1,9 @@
+# 離線圖冊｜V2.22.0 RC1
+
+[下載 ZIP](PDS-3D-SVG-CDEL-V2.22.0-RC1-offline.zip)，解壓後開啟 index.html。新增受控原生下拉選擇入口，既有展示與歷史 ZIP 保留。
+
+---
+
 # 離線圖冊｜V2.21.0 RC1
 
 [下載 ZIP](PDS-3D-SVG-CDEL-V2.21.0-RC1-offline.zip)，解壓後開啟 index.html。新增共用受控原生 radio 單選群組；保留 checkbox／switch 試用，沿用既有展示數。

@@ -822,7 +822,63 @@ function mountRadioGroup(host,options){
     dispose(){if(!dead)dispose(root);}
   };
 }
-window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,mountCard,mountSelection,mountRadioGroup,markup:(id)=>items.find(x=>x.id===id)?.render()};
+// Native single-select: application owns accepted ID, validation and effects.
+let sharedSelectSerial=0;
+function mountSelect(host,options){
+  if(!host||host.nodeType!==1||!host.isConnected)throw new TypeError('A connected mount element is required');
+  const {items,onChange,name}=options||{};
+  if(!Array.isArray(items)||!items.length||typeof onChange!=='function'||(name!==undefined&&typeof name!=='string'))throw new TypeError('Invalid select options');
+  const ids=new Set();
+  const choices=items.map(item=>{
+    if(!item||typeof item.id!=='string'||!item.id.trim()||ids.has(item.id)||typeof item.label!=='string'||!item.label.trim()||(item.disabled!==undefined&&typeof item.disabled!=='boolean'))throw new TypeError('Invalid select item');
+    ids.add(item.id);return {id:item.id,label:item.label,disabled:item.disabled??false};
+  });
+  const fields=new Set(['label','selectedId','placeholder','hint','error','required','disabled']);
+  function validate(x){
+    if(typeof x.label!=='string'||!x.label.trim()||(x.selectedId!==null&&!ids.has(x.selectedId))||['placeholder','hint','error'].some(k=>typeof x[k]!=='string')||!x.placeholder.trim()||['required','disabled'].some(k=>typeof x[k]!=='boolean'))throw new TypeError('Invalid select state');
+    return x;
+  }
+  let state=validate({label:options.label,selectedId:options.selectedId,placeholder:options.placeholder??'請選擇',hint:options.hint??'',error:options.error??'',required:options.required??false,disabled:options.disabled??false}),dead=false;
+  const root=document.createElement('div'),title=document.createElement('label'),field=document.createElement('select'),placeholder=document.createElement('option'),hint=document.createElement('small'),error=document.createElement('small');
+  root.className='pds-shared-input pds-shared-select u-field';root.dataset.pdsScope='';
+  let id;do{id='pds-shared-select-'+(++sharedSelectSerial);}while(document.getElementById(id)||document.getElementById(id+'-hint')||document.getElementById(id+'-error'));
+  title.htmlFor=id;field.id=id;field.className='u-input';hint.id=id+'-hint';error.id=id+'-error';hint.className='u-muted';error.className='pds-shared-input-error';
+  if(name!==undefined)field.name=name;
+  placeholder.value='';field.append(placeholder);
+  for(const item of choices){const opt=document.createElement('option');opt.value=item.id;opt.textContent=item.label;opt.disabled=item.disabled;field.append(opt);}
+  root.append(title,field,hint,error);
+  function refresh(){
+    title.textContent=state.label;placeholder.textContent=state.placeholder;placeholder.disabled=state.required;
+    field.required=state.required;field.disabled=state.disabled;
+    hint.textContent=state.hint;hint.hidden=!state.hint;error.textContent=state.error;error.hidden=!state.error;
+    field.setAttribute('aria-invalid',String(!!state.error));
+    const described=[state.hint&&hint.id,state.error&&error.id].filter(Boolean).join(' ');
+    if(described)field.setAttribute('aria-describedby',described);else field.removeAttribute('aria-describedby');
+    const value=state.selectedId??'';
+    for(const opt of field.options)opt.defaultSelected=opt.value===value;
+    field.value=value;
+  }
+  refresh();host.append(root);
+  try{
+    registerRoot(root);lifetimes.get(root).bound=true;
+    listenOn(root,field,'change',()=>{
+      if(dead)return;
+      const next=field.value===''?null:field.value;
+      try{if(!field.matches(':disabled')&&field.selectedOptions.length===1&&!field.selectedOptions[0].disabled&&next!==state.selectedId)onChange(next);}
+      finally{if(!dead)refresh();}
+    });
+    onDispose(root,()=>{dead=true;root.remove();});
+  }catch(error){dispose(root);root.remove();throw error;}
+  return {element:root,field,get state(){return {...state};},get disposed(){return dead;},
+    setState(patch){
+      if(dead)return false;
+      if(!patch||typeof patch!=='object'||Array.isArray(patch)||Object.keys(patch).some(k=>!fields.has(k)))throw new TypeError('Invalid select patch');
+      state=validate({...state,...patch});refresh();return true;
+    },
+    dispose(){if(!dead)dispose(root);}
+  };
+}
+window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,mountCard,mountSelection,mountRadioGroup,mountSelect,markup:(id)=>items.find(x=>x.id===id)?.render()};
 const entryTypes={"timeline": "sequence", "bento": "panel", "masonry": "panel", "quote": "panel", "badge": "panel", "avatar-group": "sequence", "kpi": "panel", "bar-chart": "chart", "line-chart": "chart", "ring-chart": "chart", "empty-state": "panel", "hero": "panel", "curation": "panel", "citation": "panel", "album": "panel", "mini-player": "panel", "word-card": "panel", "sentence-player": "panel", "registration": "panel", "news-card": "panel", "post-editor": "panel", "conversation-list": "sequence", "attachment-preview": "panel", "profile": "panel", "passkey": "panel", "device-approval": "panel", "session-expired": "panel", "system-status": "panel", "dashboard": "chart", "rich-text": "panel", "media-picker": "panel", "crop": "panel", "review-queue": "sequence", "publish-flow": "sequence", "version-diff": "panel", "rbac": "panel", "batch": "sequence", "import": "panel", "export": "panel", "duplicate": "panel", "audio-text": "panel", "jobs": "sequence", "resource-monitor": "chart", "service-health": "panel", "quota": "chart", "deployment": "sequence", "logs": "sequence", "audit": "sequence", "conflict": "panel", "android-top": "panel", "android-permission": "panel", "android-settings": "panel", "android-onboarding": "panel", "android-offline": "panel", "android-splash": "panel"};
 function frameTracks(root,speed=1){const result=[];const nodes=[...root.querySelectorAll('.pds-corner,.pds-avatar-bead')];for(let i=0;i<nodes.length;i++){const n=nodes[i];let frames=n.matches('.pds-corner')?[{opacity:.15,scale:'.55'},{opacity:1,scale:'1.08',offset:.68},{opacity:1,scale:'1'}]:[{opacity:.35,scale:'.55'},{opacity:1,scale:'1.22',offset:.62},{opacity:1,scale:'1'}];const a=n.animate(frames,{duration:Math.round((n.matches('.pds-corner')?420:320)/speed),delay:Math.min(i,18)*30/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a);}return result;}
 function previewDepth(root,id,speed=1){if(!root||!Number.isFinite(speed)||speed<=0)return [];root._pdsPreviewHandle?.cancel();root._pdsPreviewHandle=null;const previous=root.getAnimations({subtree:true}).filter(a=>a.id==='pds-depth-preview');new Set(previous.map(a=>a.pdsHandle).filter(Boolean)).forEach(h=>h.cancel());previous.forEach(a=>{capturedAnimations.delete(a);a.finished.catch(()=>{});a.cancel()});if(reduced(root))return [];const frames=frameTracks(root,speed);if(frames.length){if(window.PDSMotionClock){frames.pdsHandle=PDSMotionClock.trackAnimations(frames,{element:root});root._pdsPreviewHandle=frames.pdsHandle;frames.forEach(a=>a.pdsHandle=frames.pdsHandle);}return frames;}let nodes=[];const t=entryTypes[id];if(t==='chart'){nodes=[...root.querySelectorAll('.u-bars span,.u-ring,.u-chart path.trace')];}else if(t==='sequence'){nodes=[...root.querySelectorAll('.u-row,.timeline > *,tr,.u-content-card,.stepper > *, .mini-avatar')].filter(x=>x.getBoundingClientRect().height).slice(0,10);}else if(t==='panel'){nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);}if(!nodes.length)nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);const result=[];for(let i=0;i<nodes.length;i++){const n=nodes[i];if(!n.getBoundingClientRect().height)continue;let frames=n.matches('.u-bars span')?[{transform:'scaleY(.08)'},{transform:'scaleY(1)'}]:n.matches('.trace')?[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}]:[{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'translateY(-1px)'},{opacity:1,transform:'none'}];const a=n.animate(frames,{duration:Math.round(420/speed),delay:Math.min(i,6)*35/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a)}if(window.PDSMotionClock&&result.length){result.pdsHandle=PDSMotionClock.trackAnimations(result,{element:root});root._pdsPreviewHandle=result.pdsHandle;result.forEach(a=>a.pdsHandle=result.pdsHandle);}return result;}

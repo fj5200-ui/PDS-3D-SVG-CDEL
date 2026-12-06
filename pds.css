@@ -521,3 +521,8 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-shared-selection[data-selection-variant=radio]>input{appearance:auto;accent-color:#3c59be;width:20px;height:20px;flex:none;margin:0;cursor:inherit}
 .pds-shared-radio:disabled{opacity:.65}
 @media(forced-colors:active){.pds-shared-radio{border-color:ButtonText}}
+
+/* Native select retains platform keyboard, mobile picker and high-contrast behavior. */
+.pds-shared-select select.u-input{appearance:auto;box-sizing:border-box;color:var(--ink);background-color:var(--surface);min-height:44px;max-width:100%;font-size:16px;color-scheme:light}
+[data-theme=dark] .pds-shared-select select.u-input{color-scheme:dark}
+@media(forced-colors:active){.pds-shared-select select.u-input{color:FieldText;background:Field;border-color:ButtonText;forced-color-adjust:auto}}

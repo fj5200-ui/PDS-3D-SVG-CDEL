@@ -112,3 +112,15 @@ variant 固定；變更時卸載後重掛。僅支援二元布林值，不把 ra
     // route unmount: h.dispose()
 
 API 契約不變；權威選項、權限與儲存仍由 MAIN 提供。
+
+## 共用 Select primitive（V2.22）
+沿用既有 select ID 與 u-input 立體樣式；原生單選、關聯 label、hint/error、必填與空值。selectedId 為合法 ID 或 null；必填時空值為原生 invalid。選項固定，disabled 選項不接受操作；應用層可顯示既有但已停用的選取值。選項或 name 改變需卸載重掛。應用層在 onChange 當次同步接受意圖；拒絕則復原，不觸發 API 或自動儲存。外部 setState 不回送事件，form reset 保留最近受控值。非同步驗證、權限與儲存由 MAIN 處理；不混入多選、部落遠端查詢、章節階層等不同語意。
+```js
+const h = PDSComponents.mountSelect(host, {
+  label:'顯示範圍', items:[{id:'all',label:'全部'},{id:'public',label:'公開'}],
+  selectedId:null, required:true,
+  onChange(id) { h.setState({selectedId:id}); }
+});
+h.setState({error:'',hint:'請選擇範圍'});
+// route unmount: h.dispose()
+```

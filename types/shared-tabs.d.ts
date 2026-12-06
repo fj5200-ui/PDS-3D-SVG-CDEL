@@ -60,7 +60,14 @@ export interface SharedRadioHandle{
   readonly element:HTMLFieldSetElement;readonly state:SharedRadioState;readonly disposed:boolean;
   setState(patch:Partial<SharedRadioState>):boolean;dispose():void;
 }
-export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle;mountRadioGroup(host:HTMLElement,options:SharedRadioOptions):SharedRadioHandle};
+export interface SharedSelectItem{id:string;label:string;disabled?:boolean}
+export interface SharedSelectState{label:string;selectedId:string|null;placeholder:string;hint:string;error:string;required:boolean;disabled:boolean}
+export type SharedSelectOptions=Pick<SharedSelectState,'label'|'selectedId'>&Partial<Omit<SharedSelectState,'label'|'selectedId'>>&{items:readonly SharedSelectItem[];name?:string;onChange(id:string|null):void};
+export interface SharedSelectHandle{
+  readonly element:HTMLElement;readonly field:HTMLSelectElement;readonly state:SharedSelectState;readonly disposed:boolean;
+  setState(patch:Partial<SharedSelectState>):boolean;dispose():void;
+}
+export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle;mountRadioGroup(host:HTMLElement,options:SharedRadioOptions):SharedRadioHandle;mountSelect(host:HTMLElement,options:SharedSelectOptions):SharedSelectHandle};
 declare global{
   const PDSComponents:SharedComponentsRuntime;
   interface Window{PDSComponents:SharedComponentsRuntime}
