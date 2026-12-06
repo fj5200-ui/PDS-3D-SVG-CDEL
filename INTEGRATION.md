@@ -100,6 +100,12 @@ for (const handle of [light,dark]) handle.resume();
 
 `PDSMotionClock.suspend(coveredRoot)` 回傳 release 函式；彈窗關閉時呼叫一次，巢狀覆蓋相互獨立。這不取代使用者自己的暫停。adapter 亦會在已掛載的 host 從文件移除後清理；仍建議框架明確呼叫 dispose()。
 
+### V2.9 RC1 動效生命週期
+
+`PDSMotionClock` 2.6.0 延續原有呼叫方式。對已掛載的元素使用 `suspend(scope)`，返回的 release 可重複安全呼叫；被移除的 scope 會自動清除，舊 release 不會解除新世代鎖。`cleanup(host)` 涵蓋可辨認的 composed descendants，包括傳入元素參照的巢狀 closed ShadowRoot。普通插槽重新分派會更新覆蓋關係；外部無法取得的 closed shadow 插槽分派不宣稱通用支援。
+
+`getStats().lifecycleRoots` 為目前共用的 DOM 生命週期 observer root 數。純文字更新不造成拓撲重掃；有元素移動、刪除或插槽異動時重新核對。有 owner 的頁面必須在框架卸載時仍明確呼叫 dispose()/cancel()/stop()，不能只依賴自動清理。
+
 增量整合可視需求載入 `styles/pds-theme-comparison.css`（完整 `pds.css` 已含）；詳情的並列展示由 catalog 提供，不會將其自動接入正式路由。
 
 ## 4. 共用動效 clock

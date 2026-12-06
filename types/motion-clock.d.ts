@@ -68,6 +68,8 @@ export interface MotionStats extends CadenceSummary {
   trackedGroups: number;
   watchedElements: number;
   suspendedScopes: number;
+  /** Number of shared document/shadow-root lifecycle observers. */
+  lifecycleRoots: number;
   rafPending: boolean;
   totalRafCallbacks: number;
   totalSchedulerUpdates: number;

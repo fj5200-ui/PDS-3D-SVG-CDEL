@@ -1,6 +1,6 @@
 {
   "name": "@pds/3d-svg-motion",
-  "version": "2.8.1-rc.1",
+  "version": "2.9.0-rc.1",
   "private": true,
   "description": "PDS 3D SVG, 60 Hz motion, controlled learning, communication, CMS, map and media presentation adapters",
   "main": "pds-integrate.js",
@@ -36,14 +36,15 @@
     "build:adapter": "node scripts/build-integration.cjs",
     "check:adapter": "node scripts/build-integration.cjs --check",
     "pack:runtime": "python3 scripts/package-runtime.py",
-    "test:types": "tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts",
+    "test:types": "tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts types/motion-clock.d.ts",
     "test:integration-browser": "python3 tests/svg-integration-browser.py",
     "test:comparison-browser": "python3 tests/comparison-browser.py",
     "test:playback": "python3 tests/playback-browser.py",
     "test:business": "python3 tests/business-browser.py",
     "test:cms": "python3 tests/cms-browser.py",
     "test:communication": "python3 tests/communication-browser.py",
-    "test:prefetch-http": "node --test tests/prefetch-http.browser.cjs"
+    "test:prefetch-http": "node --test tests/prefetch-http.browser.cjs",
+    "test:shadow-motion": "node --test tests/shadow-motion.browser.cjs"
   },
   "engines": {
     "node": ">=20"
