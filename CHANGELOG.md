@@ -1,3 +1,8 @@
+## V2.12.0 RC1 — 2026-12-06
+
+- CMS 批次逐筆結果與重送防護、審核版本切換清除過時理由、取消確認焦點復原。
+- Chromium 58/58 新增、75/75 CMS/離線回歸，詳見 V2.12-HANDOFF.md。
+
 ## 2.11.0-rc.1 (2026-12-06)
 
 - Track captured CSS animations by individual target and coalesce scan bursts.

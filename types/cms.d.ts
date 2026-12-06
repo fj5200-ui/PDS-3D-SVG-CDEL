@@ -7,8 +7,10 @@ export type CMSStatusFilter=CMSStatus|'all';
 export type CMSActionKind='submit'|'approve'|'return'|'publish'|'archive';
 export interface CMSRecord {id:string;name:string;status:CMSStatus;revision:string;value:number;allowedActions?:CMSActionKind[]}
 export interface CMSAction {type:'cms-action';requestId:string;action:CMSActionKind;records:{id:string;revision:string}[];reason:string}
-export interface CMSResolution {requestId:string;ok:boolean;rows?:CMSRecord[];message?:string}
-export interface CMSListState {rows:CMSRecord[];selected:string[];page:number;query:string;statusFilter:CMSStatusFilter;filteredCount:number;hiddenSelected:number;sortKey:'name'|'value';sortDirection:-1|0|1;pending:string|null;confirmation:boolean}
+export interface CMSRecordOutcome {id:string;revision:string;status:'succeeded'|'failed'|'conflict';message?:string}
+/** Table: optional outcomes must exactly cover the requested IDs/revisions. Explicit outcomes take precedence over ok. Review: legacy whole-request receipt. */
+export interface CMSResolution {requestId:string;ok:boolean;rows?:CMSRecord[];message?:string;outcomes?:CMSRecordOutcome[]}
+export interface CMSListState {rows:CMSRecord[];selected:string[];page:number;query:string;statusFilter:CMSStatusFilter;filteredCount:number;hiddenSelected:number;sortKey:'name'|'value';sortDirection:-1|0|1;pending:string|null;confirmation:boolean;outcomes:CMSRecordOutcome[]}
 export interface CMSReviewState {rows:CMSRecord[];selectedId:string|null;reason:string;pending:string|null;confirmation:boolean}
 export interface CMSHandle<T> extends Handle<T> {update(next:{rows?:CMSRecord[];message?:string}):void;resolve(result:CMSResolution):boolean}
 export interface CMSOptions {demo?:boolean;rows?:CMSRecord[];onAction?:(action:CMSAction)=>void}

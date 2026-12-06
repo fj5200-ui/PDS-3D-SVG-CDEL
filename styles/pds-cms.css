@@ -45,3 +45,11 @@
 .pds-cms-check-hit{display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}.pds-cms-check-hit:focus-within{outline:2px solid var(--pds-focus);outline-offset:-3px;border-radius:5px}
 .pds-cms-table .pds-cms-check-hit input{width:18px;height:18px}.pds-cms-confirm [data-cms-confirm-list]{margin:0;padding-inline-start:20px;overflow-wrap:anywhere}.pds-cms-confirm [data-cms-confirm-summary]{font-weight:650}
 @media(forced-colors:active){.pds-cms-filter-grid button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+
+/* V2.12: bounded, text-only batch receipts with existing PDS surface tokens. */
+.pds-cms-results{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-wrap:anywhere}
+.pds-cms-results[hidden]{display:none}
+.pds-cms-results summary{cursor:pointer;font-weight:650}
+.pds-cms-results summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pds-cms-results ul{max-height:14rem;overflow:auto;margin:8px 0 0;padding-inline-start:20px}
+.pds-cms-results li+li{margin-top:4px}

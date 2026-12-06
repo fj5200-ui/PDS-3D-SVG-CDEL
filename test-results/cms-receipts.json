@@ -1,0 +1,243 @@
+{
+  "version": "2.12.0-rc.1",
+  "suite": "cms-receipts",
+  "checks": [
+    {
+      "name": "light/320 partial or missing IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 duplicate IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 wrong revision rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 unknown outcome rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 malformed receipt keeps pending",
+      "passed": true
+    },
+    {
+      "name": "light/320 valid mixed receipt accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 only failed unchanged item stays selected",
+      "passed": true
+    },
+    {
+      "name": "light/320 successful/conflicting revisions blocked",
+      "passed": true
+    },
+    {
+      "name": "light/320 no optimistic record changes",
+      "passed": true
+    },
+    {
+      "name": "light/320 result summary and literal HTML",
+      "passed": true
+    },
+    {
+      "name": "light/320 result panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "light/320 select all cannot reselect blocked records",
+      "passed": true
+    },
+    {
+      "name": "light/320 retry sends failed ID only",
+      "passed": true
+    },
+    {
+      "name": "light/320 successful retry accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 caller rows update but previous blocked versions stay blocked",
+      "passed": true
+    },
+    {
+      "name": "light/320 fresh revision unlocks conflict, without implicit selection",
+      "passed": true
+    },
+    {
+      "name": "dark/390 partial or missing IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 duplicate IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 wrong revision rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 unknown outcome rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 malformed receipt keeps pending",
+      "passed": true
+    },
+    {
+      "name": "dark/390 valid mixed receipt accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 only failed unchanged item stays selected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 successful/conflicting revisions blocked",
+      "passed": true
+    },
+    {
+      "name": "dark/390 no optimistic record changes",
+      "passed": true
+    },
+    {
+      "name": "dark/390 result summary and literal HTML",
+      "passed": true
+    },
+    {
+      "name": "dark/390 result panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark/390 select all cannot reselect blocked records",
+      "passed": true
+    },
+    {
+      "name": "dark/390 retry sends failed ID only",
+      "passed": true
+    },
+    {
+      "name": "dark/390 successful retry accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 caller rows update but previous blocked versions stay blocked",
+      "passed": true
+    },
+    {
+      "name": "dark/390 fresh revision unlocks conflict, without implicit selection",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 partial or missing IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 duplicate IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 wrong revision rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 unknown outcome rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 malformed receipt keeps pending",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 valid mixed receipt accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 only failed unchanged item stays selected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 successful/conflicting revisions blocked",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 no optimistic record changes",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 result summary and literal HTML",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 result panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 select all cannot reselect blocked records",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 retry sends failed ID only",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 successful retry accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 caller rows update but previous blocked versions stay blocked",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 fresh revision unlocks conflict, without implicit selection",
+      "passed": true
+    },
+    {
+      "name": "late mixed result cannot replace caller newer revision",
+      "passed": true
+    },
+    {
+      "name": "duplicate receipt after completion rejected",
+      "passed": true
+    },
+    {
+      "name": "identical authoritative review refresh preserves reason",
+      "passed": true
+    },
+    {
+      "name": "review revision change clears obsolete reason",
+      "passed": true
+    },
+    {
+      "name": "same revision failure preserves reason",
+      "passed": true
+    },
+    {
+      "name": "selected record removal clears old reason",
+      "passed": true
+    },
+    {
+      "name": "external update cancels publication confirmation without action",
+      "passed": true
+    },
+    {
+      "name": "cancelled publication confirmation restores focus",
+      "passed": true
+    },
+    {
+      "name": "dispose releases DOM",
+      "passed": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

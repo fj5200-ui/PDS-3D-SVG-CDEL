@@ -288,3 +288,22 @@ ui.dispose();
 載入既有 `pds-motion-clock.js`、`media-players.js`、`pds-playback.js`、`pds-components.js`、`pds.css`，於已連接 DOM 的 host 呼叫 `PDSCommunication.mountPractice(host,{reference:{src,cues}})`；`cues` 是由應用層核實的秒數區間及文字。`getRecording()` 只取本機 Blob；`clear()` 與 `dispose()` 負責清除。安全來源由應用層指定；正式版須在 HTTPS 安全環境驗證麥克風授權。沒有 STT 或語音自動上傳。
 
 `mountConversation(host,{state,onAction})` 發出 conversation-select，呼叫端回填 selectedId。`mountAttachment(host)` 提供 File[] 及 clear。`mountChat(host,{conversationId,canSend,state,onAction})` 發出 message-send（requestId、conversationId、body、files）；`resolve({requestId,ok,rows,message})` 僅匹配當前請求。應用層新推送資料優先；失敗保留草稿、附件。切換有草稿的會話需先明確 discardDraft。`mountNotifications(host,{canMark,state,onAction})` 發出 notification-read；以同一 requestId 與權威 rows 確認，失敗不改已讀。未給寫入權限預設拒絕。每個實例使用 `dispose()`。本契約僅獨立前端 adapter，不等於正式 API／RBAC；MAIN 負責 API 冪等、授權、附件掃描與大小驗證、串流傳輸及資料保存。
+
+## V2.12 逐筆回覆（候選 UI 契約）
+
+既有 `mountTable` 可接收以下完整批次收據（範例為呼叫端已確認的結果，不代表任何真實服務）：
+
+```js
+table.resolve({
+  requestId: request.requestId,
+  ok: false,
+  outcomes: [
+    {id: 'a', revision: 'v1', status: 'succeeded'},
+    {id: 'b', revision: 'v2', status: 'failed', message: '暫時失敗'},
+    {id: 'c', revision: 'v3', status: 'conflict', message: '請重新讀取'}
+  ],
+  rows: authoritativeRows
+});
+```
+
+每筆必須對應原請求 ID 及版本且恰好一次，否則回傳 false 並維持 pending。成功/衝突原版本不可重送；新權威版本允許重新選取；失敗且資料未變者維持選取。既有 `{requestId,ok,rows,message}` 舊式回覆保留。提供 outcomes 時，逐筆結果優先於 ok；不得提供推測結果。若呼叫端在請求期間已更新資料，較晚的回覆 rows 不覆蓋最新資料。逐筆結果僅適用 table，review 繼續使用單筆回覆。請依正式 MAIN 契約完成 API 介接、權限與伺服器分頁，詳見 V2.12-HANDOFF.md。
