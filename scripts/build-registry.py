@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Generate the exact catalogue intake registry without changing asset rights."""
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+def read(name):
+    return json.loads((ROOT/name).read_text(encoding='utf-8'))
+def entry(item, kind, category, entrypoint, paths, recipe, note):
+    for p in paths.values():
+        if not (ROOT/p).is_file():
+            raise ValueError(f"Missing {item['id']} asset: {p}")
+    return dict(key=kind+':'+item['id'], id=item['id'], kind=kind, name=item['name'], term=item.get('term',''),
+                category=category, status=item['status'], paths=paths, entrypoint=entrypoint,
+                recipe=recipe, note=note, themes=['light','dark'])
+def build():
+    result=[]
+    for x in read('manifest.json'):
+        paths=dict(static=x['file'],light=x['light'],dark=x['dark'],animated=x['motion']['file'])
+        result.append(entry(x,'svg',x['category'],'PDSIntegrate.mountSVG',paths,
+            "PDSIntegrate.mountSVG(host, svgText, { theme, animated: false })",
+            x.get('note','')+'；svgText 由應用層提供，沿用原素材核定狀態。'))
+    # Verified from existing tabs() callers; shared template does not imply identical business semantics.
+    tab_family={
+        'tabs-underline':'underline','tabs-pill':'pill','tabs-card':'cardtabs',
+        'tabs-icon':'icon','tabs-scroll':'scrolltabs','tabs-vertical':'vertical',
+        'segmented':'segmented','bottom-nav':'icon','pagination':'segmented',
+        'conversation-list':'vertical','notification-center':'pill','workspace':'segmented',
+        'layout-picker':'cardtabs','android-bottom':'icon','android-onboarding':'pill'
+    }
+    supported={'tabs-underline','tabs-pill','tabs-card','tabs-scroll','tabs-vertical','segmented'}
+    for x in read('ui-manifest.json'):
+        note='本機互動示範；正式資料、事件、權限與狀態由 MAIN 接入。'
+        if x['cat']=='Android 介面樣式':
+            note+=' 此為 Web 介面參考，非原生 Compose 元件。'
+        result.append(entry(x,'ui',x['cat'],'PDSIntegrate.mountComponent',
+            dict(fragment=x['file'],runtime='pds-components.js',adapter='pds-integrate.js',style='pds.css'),
+            'PDSIntegrate.mountComponent(host, '+json.dumps(x['id'])+', { theme })',note))
+        if x['id'] in tab_family:
+            result[-1]['reuse']={
+                'family':'tabs','variant':tab_family[x['id']],
+                'template':'tabs() in pds-components.js',
+                'entrypoint':'PDSComponents.mountTabs' if x['id'] in supported else None,
+                'status':'controlled-variant' if x['id'] in supported else 'shared-demo-template'
+            }
+            result[-1]['note']+='；同源頁籤外觀，不另建立重複元件。'
+            if x['id'] in supported:
+                result[-1]['demoRecipe']=result[-1]['recipe']
+                result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+                result[-1]['entrypoint']='PDSComponents.mountTabs'
+                result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+                result[-1]['recipe']='PDSComponents.mountTabs(host, { items, selectedId, variant: '+json.dumps(tab_family[x['id']])+', onSelect })'
+
+
+    for x in read('ui-motion-manifest.json'):
+        result.append(entry(x,'motion','動效原型','PDSIntegrate.mountMotion',
+            dict(asset=x['file'],runtime=x['runtime'],clock=x['clock']),
+            'PDSIntegrate.mountMotion(host, '+json.dumps(x['id'])+', { theme, autoplay: false })',
+            '動效原型；60 ± 5 FPS 是排程目標，非實體繪製保證。'))
+    for id,name in [('pds-audio-player','音紋播放器'),('pds-video-player','影音播放器')]:
+        result.append(entry(dict(id=id,name=name,status='local-player-example'),'media','媒體播放器',id,
+            dict(runtime='media-players.js'), 'player.setMedia(mediaSource, label)',
+            '原生媒體 custom element；由應用層提供已授權來源。'))
+    for id,name,page,script,style,typefile,contract in [
+        ('PDSAnswer','串流問答','examples/controlled-answer.html','pds-answer.js','styles/pds-answer.css','types/answer.d.ts','ANSWER-INTEGRATION.md'),
+        ('PDSAnswerSession','多輪會話','examples/controlled-answer-session.html','pds-answer-session.js','styles/pds-answer-session.css','types/answer-session.d.ts','ANSWER-SESSION-INTEGRATION.md')]:
+        result.append(entry(dict(id=id,name=name,status='controlled-presentation-adapter'),'pai','PAI 專項',id+'.mount',
+            dict(preview=page,runtime=script,style=style,types=typefile,contract=contract),
+            id+'.mount(host, options)','受控呈現 adapter；不另建 API、身份、帳務或知識服務。'))
+    keys=[(x['kind'],x['id']) for x in result]
+    if len(keys)!=len(set(keys)): raise ValueError('Duplicate registry entry')
+    counts={k:sum(x['kind']==k for x in result) for k in ('svg','ui','motion','media','pai')}
+    data=dict(schemaVersion=1,version=read('package.json')['version'],counts=counts,
+        originalCatalogCount=sum(counts[k] for k in ('svg','ui','motion','media')),
+        supplementalCount=counts['pai'],entries=result)
+    (ROOT/'component-registry.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+    print('Registry:',counts)
+if __name__=='__main__': build()

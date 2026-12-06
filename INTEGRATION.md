@@ -44,7 +44,11 @@
 
 TypeScript 原始碼在 `src/integration.ts`，可在專案既有建置流程匯入。型別宣告分成 `types/integration.d.ts`、`types/motion-clock.d.ts`、`types/media-players.d.ts`。本輪 TypeScript adapter 已通過 tsc --noEmit --strict（ES2021、DOM、DOM.Iterable）。
 
-## 2A. 斜紋狀態契約（V2.2）
+## 2A. 共用元件領用（V2.15）
+
+正式頁籤優先使用 [共用受控 Tabs 家族](SHARED-COMPONENTS.md) 的 PDSComponents.mountTabs；不為不同頁面複製選取、鍵盤及動效機制。圖冊 ID 仍相容。component-registry.json 提供 kind:id 唯一鍵及正式/示範 recipe。真正路由、分頁與原生 Android 不因外觀相似而混用語意。
+
+## 2B. 斜紋狀態契約（V2.2）
 
 直接按壓由 `:active` 表達；鍵盤按住由元件的事件生命週期管理。持續選取必須來自實際頁面或控制狀態，不由滑鼠停留或 click 歷史推測。
 

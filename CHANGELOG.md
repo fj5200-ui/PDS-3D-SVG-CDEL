@@ -1,3 +1,10 @@
+# V2.15.0 RC1 — 2026-12-06
+
+- Shared controlled Tabs implementation: six variants, application-owned state, common keyboard and indicator geometry.
+- Preserve 15 shared-template examples; distinguish demo reuse from production semantics.
+- Interactive offline catalogue adds qualified kind:id registry, search/filter/pagination, live preview, copy/export and shared variant comparison.
+- Retain 459 catalogue entries + 2 PAI adapters, original SVG and cultural flags; see V2.15-HANDOFF.md.
+
 # V2.14.0 RC1 — 2026-12-06
 
 - Post-RC1 quality evidence: full catalog intake smoke test, 922/922 mounts and disposals in Chromium, and a fresh 105/105 depth-interaction regression. No runtime code or release ZIP changes.

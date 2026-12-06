@@ -19,6 +19,8 @@ def javascript(source):
 
 def build():
     subprocess.run(["node", str(ROOT / "scripts/build-integration.cjs")], check=True, cwd=ROOT)
+    subprocess.run(["node", str(ROOT / "scripts/export-components.cjs")], check=True, cwd=ROOT)
+    subprocess.run(["python3", str(ROOT / "scripts/build-registry.py")], check=True, cwd=ROOT)
     version = json.loads(text("package.json"))["version"]
     version_label = "V" + version.replace("-rc.", " RC")
     items = json.loads(text("manifest.json"))
@@ -30,7 +32,7 @@ def build():
         with (ROOT / "page-index.csv").open(encoding="utf-8-sig", newline="") as file:
             pages = list(csv.DictReader(file))
     data = {
-        "catalogVersion": version, "items": items, "assets": assets, "anim": animated, "line": line,
+        "catalogVersion": version, "registry": json.loads(text("component-registry.json")), "items": items, "assets": assets, "anim": animated, "line": line,
         "pages": pages, "playerSource": text("media-players.js"),
         "sequenceSource": text("pds-playback.js"),
         "practiceCues": json.loads(text("media/practice-cues.json")),
@@ -45,11 +47,9 @@ def build():
     if (ROOT / "pds-integrate.js").exists():
         modules.append("pds-integrate.js")
     scripts = "\n".join(javascript(text(name)) for name in modules)
-    scripts += "\n" + javascript(declarations + "\n" + text("src/catalog.js"))
-    output = text("src/catalog-shell.html").replace("__PDS_VERSION_LABEL__", version_label).replace("__PDS_CSS__", text("pds.css")).replace("__PDS_SCRIPTS__", scripts).replace("__PDS_LOGO__", "data:image/png;base64," + base64.b64encode((ROOT / "brand/pinuyumayan-logo.png").read_bytes()).decode("ascii"))
+    scripts += "\n" + javascript(declarations + "\n" + text("src/catalog.js") + "\n" + text("src/catalog-intake.js") + "\ninitialiseIntake();initialiseSharedTabs();")
+    output = text("src/catalog-shell.html").replace("__PDS_VERSION_LABEL__", version_label).replace("__PDS_CSS__", text("pds.css") + "\n" + text("styles/pds-catalog-intake.css")).replace("__PDS_SCRIPTS__", scripts).replace("__PDS_LOGO__", "data:image/png;base64," + base64.b64encode((ROOT / "brand/pinuyumayan-logo.png").read_bytes()).decode("ascii"))
     (ROOT / "index.html").write_text(output, encoding="utf-8")
-    # Export the actual current UI markup, rather than leaving V2.0 fragments.
-    subprocess.run(["node", str(ROOT / "scripts/export-components.cjs")], check=True, cwd=ROOT)
     subprocess.run(["python3", str(ROOT / "scripts/build-media-test.py")], check=True, cwd=ROOT)
     print(json.dumps({"version": version, "html_bytes": len(output.encode("utf-8")), "svg": len(items), "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": len(items) + 175 + 32 + 2}, ensure_ascii=False))
 

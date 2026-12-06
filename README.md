@@ -1,14 +1,20 @@
-# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.14.0 RC1
+# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.15.0 RC1
 
 2026-12-06（Asia/Taipei）。此庫是 PDS 元件原始碼、圖冊、互動 adapter 與可重現的離線交付，不是正式產品。MAIN 已重置，舊產品整合與驗收紀錄只保留歷史參考。正式新產品從本庫 main 領用，不恢復舊產品程式。
 
 ## 最新版本與下載
 
-- 版本：2.14.0-rc.1；整合既有 V2.8.1–V2.14 研發歷史與 V2.10 離線交付。
+- 版本：2.15.0-rc.1；新增共用受控 Tabs 家族與統一領用索引；既有 ID 與數量不增。
 - 既有圖冊 459 項：250 SVG 元件、175 UI、32 動效原型、2 播放器。另有 2 個 PAI 專項呈現 adapter；在圖冊補充入口中可操作，不混入既有 459 項統計。
 - 2,105 個 SVG 原件與原始 Logo 保留，文化核定標記不變。
-- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.14.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v214-build.json)。
-- [新版交付及驗證](V2.14-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
+- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.15.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v215-build.json)。
+- [新版交付及驗證](V2.15-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
+
+## 共用機制與互動圖冊
+
+- [共用元件機制](SHARED-COMPONENTS.md)：先重用既有家族及 variant，不為業務或外觀複製同功能元件；不同語意不強行合併。
+- [統一領用索引](component-registry.json)：459＋2 項，kind:id 唯一鍵，保留文化狀態，15 個 Tabs 示範同源、六個受控變體。
+- 新版離線圖冊支援搜尋、篩選、領用方式、JSON 匯出及原互動預覽，另有共用 Tabs 六版型切換與應用層狀態保留。每次發行同步更新互動圖冊、離線 ZIP、領用契約與測試收據。
 
 ## 累積成果與領用方式
 
@@ -29,7 +35,8 @@
 - npm run build：重建 index.html、元件片段及 adapter。
 - npm run build:offline：重建完整離線 ZIP，含 SHA256SUMS.txt。
 - npm run test:answer：單輪與多輪問答回歸。
-- npm run test:intake：全圖冊深淺色各自掛載／卸載 smoke test（459 項＋2 個 PAI；922 次）。本輪收據見 test-results/catalog-intake.json；不代表全部互動、實際 paint FPS 或正式產品接線。
+- npm run test:intake：全圖冊深淺色各自掛載／卸載 smoke test（459 項＋2 個 PAI；922 次）。本版收據見 test-results/catalog-intake-v215.json；不代表全部互動、實際 paint FPS 或正式產品接線。
+- npm run test:shared-tabs：共用 Tabs 受控狀態與隔離回歸。
 - npm run test:release：離線圖冊與補充頁面連結/互動檢查。
 - npm run test:types、npm run check:adapter、npm test、npm run test:assets、npm run test:buttons：型別、adapter、單元與來源結構驗證。
 - npm run pack:runtime：產生領用 npm tarball；不發布至 npm registry。
@@ -42,4 +49,4 @@
 
 本庫包含使用者指定設計及合成示範資料，非正式資料、私有錄音、研究原圖或帳戶金鑰。使用者提供 Logo 原始位元組及權利狀態見 brand/manifest.json。文化待核定標記保留，UNLICENSED 不變。公開原始碼不等於文化核定或第三方自由重用許可。
 
-最新測試以 V2.14-HANDOFF.md 與 test-results/v214-release.json 為準；QA.json、DELIVERY.json 和舊版本交接文件保留歷史原始證據。排程 FPS 不等於實體顯示繪製 FPS；正式 API、真實資料、實機與跨瀏覽器、MAIN 產品整合、總管獨立驗收及正式部署尚未完成。不得以圖冊示範當作正式產品。
+最新測試以 V2.15-HANDOFF.md 與 test-results/v215-offline-browser.json、shared-tabs-v215.json、catalog-intake-v215.json、depth-interaction-v215.json 為準；QA.json、DELIVERY.json 和舊版本交接文件保留歷史原始證據。排程 FPS 不等於實體顯示繪製 FPS；正式 API、真實資料、實機與跨瀏覽器、MAIN 產品整合、總管獨立驗收及正式部署尚未完成。不得以圖冊示範當作正式產品。

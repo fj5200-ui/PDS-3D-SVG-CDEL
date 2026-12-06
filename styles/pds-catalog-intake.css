@@ -1,0 +1,16 @@
+/* Catalogue-only styles, not required by production component runtime. */
+#intake-panel{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);min-width:0}
+#intake-panel summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+#intake-panel .intake-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0}
+#intake-panel label{display:grid;gap:4px;min-width:0;font-size:.85rem}
+#intake-panel input,#intake-panel select{width:100%;min-width:0;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;box-sizing:border-box}
+#intake-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+#intake-panel .intake-row{display:grid;gap:4px;min-width:0;padding:10px;text-align:start;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+#intake-panel .intake-row[aria-pressed=true]{border-color:var(--red);outline:1px solid var(--red)}
+#intake-panel .intake-row small{font-size:.75rem;opacity:.8}
+#intake-selected{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;min-width:0;overflow-wrap:anywhere}
+#intake-selected pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:.8rem}
+#intake-panel .intake-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#intake-panel button:focus-visible,#intake-panel summary:focus-visible,#intake-panel input:focus-visible,#intake-panel select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#intake-panel .tool{min-height:44px;white-space:normal}
+@media(max-width:650px){#intake-panel .intake-controls,#intake-list{grid-template-columns:minmax(0,1fr)}}

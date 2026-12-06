@@ -1,0 +1,66 @@
+/* Offline interactive intake index; no fetch, no product API. */
+function initialiseIntake(){
+  const root=$('intake-panel'), search=$('intake-search'), kind=$('intake-kind'), state=$('intake-status'), list=$('intake-list'), selected=$('intake-selected'), status=$('intake-result');
+  if(!root)return;
+  const labels={svg:'SVG',ui:'UI',motion:'動效',media:'播放器',pai:'PAI'};
+  const statusLabels={'concept-needs-cultural-review':'文化待核定','website-design-concept':'網站設計概念','design-concept':'設計概念','local-ui-example':'本機 UI 示範','local-motion-example':'動效原型','local-player-example':'播放器示範','controlled-presentation-adapter':'受控呈現 adapter'};
+  let page=0, current=null, filtered=[], pageSize=12;
+  for(const value of Object.keys(labels)){const o=new Option(labels[value],value);kind.add(o);}
+  for(const value of new Set(registry.entries.map(e=>e.status))){state.add(new Option(statusLabels[value]||value,value));}
+  function render(){
+    const q=search.value.trim().toLocaleLowerCase();
+    filtered=registry.entries.filter(e=>(!kind.value||e.kind===kind.value)&&(!state.value||e.status===state.value)&&(!q||[e.id,e.name,e.term,e.category,e.status,statusLabels[e.status]].join(' ').toLocaleLowerCase().includes(q)));
+    const total=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(page,total-1);
+    if(current&&!filtered.includes(current)){current=null;selected.hidden=true;}
+    status.textContent=filtered.length+' 項 · 第 '+(page+1)+' / '+total+' 頁';
+    $('intake-prev').disabled=page===0;$('intake-next').disabled=page+1>=total;
+    $('intake-export').disabled=filtered.length===0;
+    list.replaceChildren();
+    for(const e of filtered.slice(page*pageSize,(page+1)*pageSize)){
+      const b=document.createElement('button');b.type='button';b.className='intake-row';b.dataset.intakeId=e.id;b.dataset.intakeKey=e.key;
+      b.setAttribute('aria-pressed',String(current===e));
+      const title=document.createElement('strong');title.textContent=e.name;
+      const meta=document.createElement('small');meta.textContent=labels[e.kind]+' · '+e.id+' · '+(statusLabels[e.status]||e.status);
+      b.append(title,meta);b.onclick=()=>{current=e;show();for(const row of list.children)row.setAttribute('aria-pressed',String(row.dataset.intakeKey===e.key));};
+      list.append(b);
+    }
+    if(!filtered.length){const p=document.createElement('p');p.textContent='沒有符合的元件。';list.append(p);}
+  }
+  function show(){
+    if(!current)return;
+    selected.hidden=false;
+    $('intake-name').textContent=current.name+' · '+current.id;
+    $('intake-note').textContent=(statusLabels[current.status]||current.status)+'｜'+current.note+(current.reuse?'｜共用 Tabs 家族：'+current.reuse.variant+' / '+(current.reuse.entrypoint||'共用示範模板；正式語意需另核對'):'');
+    $('intake-recipe').textContent=current.recipe;
+    $('intake-paths').textContent=Object.entries(current.paths).map(([key,value])=>key+': '+value).join('\n');
+  }
+  const resetPage=()=>{page=0;render();};
+  search.addEventListener('input',resetPage);kind.addEventListener('change',resetPage);state.addEventListener('change',resetPage);
+  $('intake-prev').onclick=()=>{page--;render();};$('intake-next').onclick=()=>{page++;render();};
+  $('intake-reset').onclick=()=>{search.value='';kind.value='';state.value='';current=null;selected.hidden=true;resetPage();search.focus();};
+  $('intake-copy').onclick=()=>current&&copy(current.recipe);
+  $('intake-export').onclick=()=>dl(JSON.stringify({...registry,exportScope:"filtered",entries:filtered,filteredCount:filtered.length},null,2),'PDS-CDEL-'+catalogVersion+'-intake.json','application/json');
+  $('intake-preview').onclick=()=>{
+    if(!current)return;
+    const e=current;
+    if(e.kind==='pai'){location.href=e.paths.preview;return;}
+    if(e.kind==='media'){selectSection('media');$('media').scrollIntoView({block:'start',behavior:'instant'});return;}
+    detail(e.id,e.kind);
+  };
+  render();
+}
+
+function initialiseSharedTabs(){
+  const section=$('shared-tabs-preview'),host=$('shared-tabs-host'),variant=$('shared-tabs-variant');
+  if(!section)return;
+  const entries=[{id:'culture',label:'文化'},{id:'language',label:'語言'},{id:'archive',label:'影音'},{id:'disabled',label:'停用',disabled:true}];
+  let selectedId='culture',handle=null;
+  const renderContent=()=>{if(!handle)return;handle.panel.textContent='目前由應用層提供內容：'+entries.find(x=>x.id===selectedId).label;$('shared-tabs-state').textContent='selectedId: '+selectedId;};
+  const select=id=>{if(!handle?.setSelected(id))return;selectedId=id;renderContent();};
+  const mount=()=>{handle?.dispose();handle=PDSComponents.mountTabs(host,{items:entries,selectedId,variant:variant.value,onSelect:select});renderContent();};
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{handle?.dispose();handle=null;}});
+  variant.addEventListener('change',()=>{if(section.open)mount();});
+  $('shared-tabs-external').onclick=()=>select('language');
+  addEventListener('pagehide',()=>{handle?.dispose();handle=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

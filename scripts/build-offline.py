@@ -20,11 +20,11 @@ def standalone(name):
     text=re.sub(r'<script src="([^"]+)"></script>',script,text)
     assert not re.search(r'<(?:script|link)\b[^>]*(?:src|href)=',text)
     return text.encode('utf-8')
-files={'index.html':(root/'index.html').read_bytes()}
+files={'index.html':(root/'index.html').read_bytes(),'component-registry.json':(root/'component-registry.json').read_bytes()}
 for name in ['examples/controlled-answer.html','examples/controlled-answer-session.html','examples/cms-server-page.html']:
     files[name]=standalone(name)
 files['README.txt']=(
-    'PDS '+label+'\n解壓縮後開啟 index.html。\n既有圖冊459項，另有PAI串流、多輪會話專項2項，CMS伺服器分頁為既有元件的補充展示。\n所有互動資料為本機合成測試，不是正式站/API/文化知識。\n'
+    'PDS '+label+'\n解壓縮後開啟 index.html。\n既有圖冊459項，另有PAI串流、多輪會話專項2項，CMS伺服器分頁為既有元件的補充展示。\n含可搜尋、篩選與下載的元件領用索引及獨立 JSON。所有互動資料為本機合成測試，不是正式站/API/文化知識。\n'
 ).encode('utf-8')
 # Use explicit stable metadata so the archive can be reproduced from the same source.
 files['SHA256SUMS.txt']=''.join(hashlib.sha256(data).hexdigest()+'  '+name+'\n' for name,data in sorted(files.items())).encode()
@@ -38,5 +38,5 @@ with zipfile.ZipFile(out) as z:
     assert z.testzip() is None
     for name,data in files.items(): assert z.read(name)==data
 receipt={'version':version,'file':str(out.relative_to(root)),'bytes':out.stat().st_size,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'entries':[{'path':n,'bytes':len(v),'sha256':hashlib.sha256(v).hexdigest()} for n,v in sorted(files.items())]}
-(root/'test-results/offline-v214-build.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+(root/'test-results/offline-v215-build.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(receipt,ensure_ascii=False))

@@ -1,3 +1,9 @@
+# 離線圖冊｜最新 V2.15.0 RC1
+
+[下載最新 ZIP](PDS-3D-SVG-CDEL-V2.15.0-RC1-offline.zip)，解壓開啟 index.html。新增 461 項統一領用索引及共用 Tabs 六變體互動試用，原件數量不增。收據見 ../test-results/offline-v215-build.json。
+
+以下為歷史發行，保留回復使用。
+
 # 離線圖冊｜最新 V2.14.0 RC1
 
 [下載最新 ZIP](PDS-3D-SVG-CDEL-V2.14.0-RC1-offline.zip)，解壓後開啟 index.html。既有 459 項圖冊＋2 個 PAI 專項 adapter；CMS 分頁補充頁。內含 SHA256SUMS.txt，完整收據見 ../test-results/offline-v214-build.json。
