@@ -84,3 +84,16 @@ h.dispose();
     // route unmount: h.dispose()
 
 media slot 由應用層放入經授權且可信的 DOM（圖片 alt 等由應用層提供），不得直接注入未清理 HTML；slot 主要用於展示媒體，不預設整卡可點擊。純展示卡省略 onAction 及 actionLabel/busy/disabled，action 欄位只在可操作卡有效。由應用層自行持有授權、導航、權威資料、非同步結果；元件不自動切換 busy、不假造 API 成功。variant 或有無 action 固定於掛載時，改變時保存資料後 dispose/remount。卸載前由應用層先回收自行掛入的複雜子元件。型別見 types/shared-tabs.d.ts。
+
+## 共用 Selection primitive（V2.20）
+
+既有 checkbox、switch 兩項共用布林狀態與原生 checkbox 事件；switch 明確使用 role=switch，沿用 u-switch 立體滑塊。標籤純文字、44px 觸控區、鍵盤 Space、深淺色、強制色與減少動態。應用層於 onChange 同步接受或拒絕意圖，外部 setState 不回送事件；不自動送出表單、儲存或請求 API。
+
+    const h = PDSComponents.mountSelection(host, {
+      label:'接收通知', variant:'switch', checked:false,
+      onChange(checked) { h.setState({checked}); }
+    });
+    h.setState({disabled:true});
+    // route unmount: h.dispose()
+
+variant 固定；變更時卸載後重掛。僅支援二元布林值，不把 radio group、混合勾選或批量選取的不同語意假稱為同一正式契約。需要非同步儲存時，應用層自行持有待處理與已儲存狀態、失敗復原及權限。未變更正式 API 契約。

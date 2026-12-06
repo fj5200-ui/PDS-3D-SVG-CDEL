@@ -1,3 +1,7 @@
+## V2.20 共用受控布林選擇
+
+以 `PDSComponents.mountSelection(host, {label, checked, variant, onChange})` 領用 checkbox 或 switch；應用層持有已接受狀態、權限及真實儲存結果。契約與卸載見 SHARED-COMPONENTS.md；不改正式 API。
+
 ## V2.19 領用政策（2026-12-06）
 
 使用 manifest.json 或 component-registry.json 的 visualStyle 識別 flat-2d 功能 SVG 與 cultural-or-ui-depth 非功能 SVG。既有 ID、檔案路徑、mountSVG、主題與觸發契約保持相容。文化、裝飾、UI 立體素材保留其原始幾何與文化狀態。34 個原複雜功能圖示動畫改為平面描線，保留時間與觸發設定，不宣稱維持舊 3D 動作。正式產品請重新驗證真實畫面與資料。

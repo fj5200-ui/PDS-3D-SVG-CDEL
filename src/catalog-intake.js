@@ -116,3 +116,18 @@ function initialiseSharedCards(){
   addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }
+
+function initialiseSharedSelections(){
+  const section=$('shared-selection-preview'),host=$('shared-selection-host');
+  if(!section)return;
+  const variant=$('shared-selection-variant'),disabled=$('shared-selection-disabled'),reject=$('shared-selection-reject'),status=$('shared-selection-state');
+  let h=null,checked=false;
+  const report=()=>{status.textContent='目前：'+(checked?'已啟用':'未啟用');};
+  const mount=()=>{h?.dispose();h=PDSComponents.mountSelection(host,{label:'示範通知設定',variant:variant.value,checked,disabled:disabled.checked,onChange(next){if(!reject.checked){checked=next;h.setState({checked});report();}}});report();};
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  variant.addEventListener('change',()=>{if(section.open)mount();});
+  disabled.addEventListener('change',()=>h?.setState({disabled:disabled.checked}));
+  $('shared-selection-reset').onclick=()=>{checked=false;h?.setState({checked});report();};
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

@@ -85,6 +85,15 @@ def build():
             result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
             result[-1]['recipe']='PDSComponents.mountCard(host, { title, description, variant: '+json.dumps(variant)+', actionLabel, onAction })'
             result[-1]['note']+='；media slot 由應用層提供；資料、導航、授權及操作狀態由應用層持有。'
+        if x['id'] in ('checkbox','switch'):
+            variant=x['id']
+            result[-1]['reuse']={'family':'selection','variant':variant,'template':'native boolean input + existing u-switch skin','entrypoint':'PDSComponents.mountSelection','status':'controlled-primitive'}
+            result[-1]['demoRecipe']=result[-1]['recipe']
+            result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+            result[-1]['entrypoint']='PDSComponents.mountSelection'
+            result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+            result[-1]['recipe']='PDSComponents.mountSelection(host, { label, checked, variant: '+json.dumps(variant)+', onChange })'
+            result[-1]['note']+='；布林狀態由應用層控制，沒有假 API 或自動儲存。'
     for x in read('ui-motion-manifest.json'):
         result.append(entry(x,'motion','動效原型','PDSIntegrate.mountMotion',
             dict(asset=x['file'],runtime=x['runtime'],clock=x['clock']),

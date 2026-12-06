@@ -1,3 +1,7 @@
+# 離線圖冊｜V2.20.0 RC1
+
+[下載 ZIP](PDS-3D-SVG-CDEL-V2.20.0-RC1-offline.zip)，解壓後開啟 index.html。新增共用受控 checkbox／switch 試用，沿用既有展示數。
+
 最新 V2.19.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.19.0-RC1-offline.zip)。功能 SVG 2D、文化／裝飾與 UI 3D；459＋2 項保留，收據見 ../test-results/offline-v219-build.json。
 
 歷史 V2.18.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.18.0-RC1-offline.zip)。解壓開啟 index.html，新增共用 Card 六版型立體受控預覽，保留既有 459 項＋2 個 PAI、Input、Button、Tabs、CMS 補充互動。收據見 ../test-results/offline-v218-build.json。歷史 ZIP 保留。

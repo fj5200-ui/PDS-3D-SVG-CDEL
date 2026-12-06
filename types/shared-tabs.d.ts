@@ -45,7 +45,15 @@ export interface SharedCardHandle{
   readonly state:SharedCardState;readonly disposed:boolean;
   setState(patch:Partial<SharedCardState>):boolean;dispose():void;
 }
-export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle};
+export type SharedSelectionVariant='checkbox'|'switch';
+export interface SharedSelectionState{label:string;checked:boolean;disabled:boolean}
+export type SharedSelectionOptions=Pick<SharedSelectionState,'label'|'checked'>&Partial<Pick<SharedSelectionState,'disabled'>>&{variant?:SharedSelectionVariant;onChange(checked:boolean):void};
+export interface SharedSelectionHandle{
+  readonly element:HTMLLabelElement;readonly field:HTMLInputElement;
+  readonly state:SharedSelectionState;readonly disposed:boolean;
+  setState(patch:Partial<SharedSelectionState>):boolean;dispose():void;
+}
+export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle};
 declare global{
   const PDSComponents:SharedComponentsRuntime;
   interface Window{PDSComponents:SharedComponentsRuntime}

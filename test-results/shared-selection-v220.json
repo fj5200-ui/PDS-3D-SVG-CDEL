@@ -1,0 +1,422 @@
+{
+  "version": "2.20.0-rc.1",
+  "base": "886e4cdf8b917131fdc7829212bf697b5571cb65",
+  "suite": "controlled-selection",
+  "checks": [
+    {
+      "name": "320 light checkbox native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox external state without event",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "320 light checkbox disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "320 light switch native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "320 light switch hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "320 light switch label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "320 light switch keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "320 light switch visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "320 light switch rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "320 light switch external state without event",
+      "passed": true
+    },
+    {
+      "name": "320 light switch form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "320 light switch atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "320 light switch disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "320 light switch reduced motion",
+      "passed": true
+    },
+    {
+      "name": "320 light switch forced color fallback",
+      "passed": true
+    },
+    {
+      "name": "320 light switch disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox external state without event",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "320 dark checkbox disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch external state without event",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch reduced motion",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch forced color fallback",
+      "passed": true
+    },
+    {
+      "name": "320 dark switch disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "320 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox external state without event",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "1280 light checkbox disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch external state without event",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch reduced motion",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch forced color fallback",
+      "passed": true
+    },
+    {
+      "name": "1280 light switch disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox external state without event",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "1280 dark checkbox disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch native accessible role and literal text",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch hit area and overflow",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch label click accepted exactly once",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch keyboard Space and isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch visible focus outline",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch rejected request restored",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch external state without event",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch form reset does not lose accepted state",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch atomic invalid patch",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch disabled input blocks intent",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch reduced motion",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch forced color fallback",
+      "passed": true
+    },
+    {
+      "name": "1280 dark switch disposal blocks stale events",
+      "passed": true
+    },
+    {
+      "name": "1280 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "offline touch accepts",
+      "passed": true
+    },
+    {
+      "name": "offline variant preserves state",
+      "passed": true
+    },
+    {
+      "name": "offline reject",
+      "passed": true
+    },
+    {
+      "name": "offline reset",
+      "passed": true
+    },
+    {
+      "name": "offline no HTTP or page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

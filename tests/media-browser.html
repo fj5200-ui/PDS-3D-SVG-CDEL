@@ -496,6 +496,25 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
   .pds-shared-input .u-input:focus-visible,.pds-shared-card .copy>.u-btn:focus-visible{outline-color:Highlight}
 }
 
+/* V2.20 — native controlled boolean selection; existing 3D switch skin, flat functional check. */
+.pds-shared-selection{display:flex;position:relative;align-items:center;gap:10px;min-height:44px;min-width:44px;max-width:100%;box-sizing:border-box;padding:4px 6px;cursor:pointer;color:var(--ink);text-align:start}
+.pds-shared-selection>span{min-width:0;overflow-wrap:anywhere}
+.pds-shared-selection[data-selection-variant=checkbox]>input{appearance:auto;accent-color:#3c59be;width:20px;height:20px;flex:none;margin:0;cursor:inherit}
+.pds-shared-selection.u-switch>i{flex:none;pointer-events:none}
+.pds-shared-selection.u-switch>input{inset-inline-start:6px;width:42px;height:44px;margin:0;cursor:inherit}
+.pds-shared-selection:focus-within{outline:2px solid var(--pds-focus);outline-offset:2px;border-radius:6px}
+.pds-shared-selection.u-switch>input:focus-visible+i{outline:none}
+.pds-shared-selection[data-disabled=true]{opacity:.65;cursor:not-allowed}
+.pds-shared-selection:has(input:disabled){cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.pds-shared-selection.u-switch i,.pds-shared-selection.u-switch i:after{transition:none!important}}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-shared-selection.u-switch i,
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-shared-selection.u-switch i:after{transition:none!important}
+@media(forced-colors:active){
+  .pds-shared-selection:focus-within{outline-color:Highlight}
+  .pds-shared-selection.u-switch>input{position:static;opacity:1;width:20px;height:20px;appearance:auto;flex:none}
+  .pds-shared-selection.u-switch>i{display:none}
+}
+
 body{font:16px/1.55 system-ui;margin:24px auto;padding:0 16px;max-width:860px}main{max-width:480px}#run{padding:12px 18px;min-height:44px;margin-bottom:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px}pds-audio-player,pds-video-player{margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px;border-radius:10px}h1{font-size:24px}</style></head><body><h1>PDS 2.1 媒體瀏覽器實測</h1><p>測試將實際播放隨附的測試音訊與抽象影片。音訊不是族語；結果依此瀏覽器實際行為產生。</p><button id="run" disabled>載入媒體中…</button><main><pds-audio-player id="audio"></pds-audio-player><pds-video-player id="video" muted></pds-video-player></main><pre id="result" role="status">尚未執行。</pre><script>/* PDS Motion Clock 2.6.0 — dependency-free, opt-in 60 Hz animation ownership.
  * Measures JavaScript callbacks/updates, NOT compositor or painted-frame FPS.
  * Native Animation objects are never patched. Use the returned handle for

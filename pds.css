@@ -495,3 +495,22 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
   .pds-shared-card{border:1px solid CanvasText;box-shadow:none}
   .pds-shared-input .u-input:focus-visible,.pds-shared-card .copy>.u-btn:focus-visible{outline-color:Highlight}
 }
+
+/* V2.20 — native controlled boolean selection; existing 3D switch skin, flat functional check. */
+.pds-shared-selection{display:flex;position:relative;align-items:center;gap:10px;min-height:44px;min-width:44px;max-width:100%;box-sizing:border-box;padding:4px 6px;cursor:pointer;color:var(--ink);text-align:start}
+.pds-shared-selection>span{min-width:0;overflow-wrap:anywhere}
+.pds-shared-selection[data-selection-variant=checkbox]>input{appearance:auto;accent-color:#3c59be;width:20px;height:20px;flex:none;margin:0;cursor:inherit}
+.pds-shared-selection.u-switch>i{flex:none;pointer-events:none}
+.pds-shared-selection.u-switch>input{inset-inline-start:6px;width:42px;height:44px;margin:0;cursor:inherit}
+.pds-shared-selection:focus-within{outline:2px solid var(--pds-focus);outline-offset:2px;border-radius:6px}
+.pds-shared-selection.u-switch>input:focus-visible+i{outline:none}
+.pds-shared-selection[data-disabled=true]{opacity:.65;cursor:not-allowed}
+.pds-shared-selection:has(input:disabled){cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.pds-shared-selection.u-switch i,.pds-shared-selection.u-switch i:after{transition:none!important}}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-shared-selection.u-switch i,
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-shared-selection.u-switch i:after{transition:none!important}
+@media(forced-colors:active){
+  .pds-shared-selection:focus-within{outline-color:Highlight}
+  .pds-shared-selection.u-switch>input{position:static;opacity:1;width:20px;height:20px;appearance:auto;flex:none}
+  .pds-shared-selection.u-switch>i{display:none}
+}
