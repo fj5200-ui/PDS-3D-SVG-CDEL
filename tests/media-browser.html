@@ -446,6 +446,21 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-shared-button{display:inline-flex;max-width:100%;vertical-align:middle;min-width:0}
 .pds-shared-button>.u-btn{min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
 
+/* Shared text input: existing 3D u-input skin, native keyboard/IME and no decorative text overlay. */
+.pds-shared-input{display:grid;gap:6px;min-width:0;width:100%;text-align:start}
+.pds-shared-input>label{font-weight:600;overflow-wrap:anywhere}
+.pds-shared-input-control{display:flex;align-items:center;gap:8px;min-width:0}
+.pds-shared-input .u-input{min-width:0;width:100%;min-height:44px;flex:1;font-size:16px}
+.pds-shared-input textarea{resize:vertical;min-height:88px}
+.pds-shared-input-icon{display:inline-flex;flex:none;color:var(--ink)}
+.pds-shared-input-icon svg{width:20px;height:20px}
+.pds-shared-input .u-input[aria-invalid=true]{border-color:var(--red)}
+.pds-shared-input-error{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.pds-shared-input .u-input:disabled{opacity:.65;cursor:not-allowed}
+.pds-shared-input .u-input:read-only{cursor:default}
+.pds-shared-input>small{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.pds-shared-input .u-input{transition:none!important}}
+
 body{font:16px/1.55 system-ui;margin:24px auto;padding:0 16px;max-width:860px}main{max-width:480px}#run{padding:12px 18px;min-height:44px;margin-bottom:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px}pds-audio-player,pds-video-player{margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px;border-radius:10px}h1{font-size:24px}</style></head><body><h1>PDS 2.1 媒體瀏覽器實測</h1><p>測試將實際播放隨附的測試音訊與抽象影片。音訊不是族語；結果依此瀏覽器實際行為產生。</p><button id="run" disabled>載入媒體中…</button><main><pds-audio-player id="audio"></pds-audio-player><pds-video-player id="video" muted></pds-video-player></main><pre id="result" role="status">尚未執行。</pre><script>/* PDS Motion Clock 2.6.0 — dependency-free, opt-in 60 Hz animation ownership.
  * Measures JavaScript callbacks/updates, NOT compositor or painted-frame FPS.
  * Native Animation objects are never patched. Use the returned handle for

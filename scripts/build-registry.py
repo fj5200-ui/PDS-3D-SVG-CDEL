@@ -29,6 +29,7 @@ def build():
     }
     supported={'tabs-underline','tabs-pill','tabs-card','tabs-scroll','tabs-vertical','segmented'}
     button_family={'button-primary':'primary','button-secondary':'secondary','button-outline':'outline','button-text':'ghost','button-icon':'square','button-loading':'primary','button-danger':'danger'}
+    input_family={'input-text':'text','search-box':'search','textarea':'textarea'}
     for x in read('ui-manifest.json'):
         note='本機互動示範；正式資料、事件、權限與狀態由 MAIN 接入。'
         if x['cat']=='Android 介面樣式':
@@ -62,6 +63,16 @@ def build():
             result[-1]['recipe']='PDSComponents.mountButton(host, { label, variant: '+json.dumps(variant)+extra+', onAction })'
             result[-1]['note']+='；載入／停用／選取由應用層控制；危險動作確認及授權由業務層負責。'
 
+
+        if x['id'] in input_family:
+            variant=input_family[x['id']]
+            result[-1]['reuse']={'family':'input','variant':variant,'template':'native u-input in pds-components.js','entrypoint':'PDSComponents.mountInput','status':'controlled-primitive'}
+            result[-1]['demoRecipe']=result[-1]['recipe']
+            result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+            result[-1]['entrypoint']='PDSComponents.mountInput'
+            result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+            result[-1]['recipe']='PDSComponents.mountInput(host, { label, value, variant: '+json.dumps(variant)+', onChange })'
+            result[-1]['note']+='；應用層持有正式值、驗證錯誤及搜尋結果；不含 demo 過濾、字數計算或 API。'
 
     for x in read('ui-motion-manifest.json'):
         result.append(entry(x,'motion','動效原型','PDSIntegrate.mountMotion',

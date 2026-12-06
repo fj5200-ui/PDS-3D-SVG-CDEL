@@ -1,0 +1,1346 @@
+{
+  "version": "2.17.0-rc.1",
+  "sourceBase": "20f74b46b50b4a0b839b021d2cb9c1852cacd763",
+  "reports": [
+    {
+      "version": "2.17.0-rc.1",
+      "source": "20f74b46b50b4a0b839b021d2cb9c1852cacd763",
+      "suite": "shared-controlled-button",
+      "checks": [
+        {
+          "name": "light primary literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "light primary native action only",
+          "passed": true
+        },
+        {
+          "name": "light primary touch target",
+          "passed": true
+        },
+        {
+          "name": "light primary initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "light primary tap requests only",
+          "passed": true
+        },
+        {
+          "name": "light primary keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "light primary keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "light primary caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "light primary selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "light primary busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "light primary busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "light primary disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "light primary malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "light primary label and state restored",
+          "passed": true
+        },
+        {
+          "name": "light primary other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "light primary disposal",
+          "passed": true
+        },
+        {
+          "name": "light secondary literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "light secondary native action only",
+          "passed": true
+        },
+        {
+          "name": "light secondary touch target",
+          "passed": true
+        },
+        {
+          "name": "light secondary initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "light secondary tap requests only",
+          "passed": true
+        },
+        {
+          "name": "light secondary keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "light secondary keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "light secondary caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "light secondary selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "light secondary busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "light secondary busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "light secondary disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "light secondary malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "light secondary label and state restored",
+          "passed": true
+        },
+        {
+          "name": "light secondary other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "light secondary disposal",
+          "passed": true
+        },
+        {
+          "name": "light outline literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "light outline native action only",
+          "passed": true
+        },
+        {
+          "name": "light outline touch target",
+          "passed": true
+        },
+        {
+          "name": "light outline initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "light outline tap requests only",
+          "passed": true
+        },
+        {
+          "name": "light outline keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "light outline keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "light outline caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "light outline selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "light outline busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "light outline busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "light outline disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "light outline malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "light outline label and state restored",
+          "passed": true
+        },
+        {
+          "name": "light outline other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "light outline disposal",
+          "passed": true
+        },
+        {
+          "name": "light ghost literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "light ghost native action only",
+          "passed": true
+        },
+        {
+          "name": "light ghost touch target",
+          "passed": true
+        },
+        {
+          "name": "light ghost initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "light ghost tap requests only",
+          "passed": true
+        },
+        {
+          "name": "light ghost keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "light ghost keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "light ghost caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "light ghost selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "light ghost busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "light ghost busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "light ghost disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "light ghost malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "light ghost label and state restored",
+          "passed": true
+        },
+        {
+          "name": "light ghost other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "light ghost disposal",
+          "passed": true
+        },
+        {
+          "name": "light danger literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "light danger native action only",
+          "passed": true
+        },
+        {
+          "name": "light danger touch target",
+          "passed": true
+        },
+        {
+          "name": "light danger initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "light danger tap requests only",
+          "passed": true
+        },
+        {
+          "name": "light danger keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "light danger keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "light danger caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "light danger selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "light danger busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "light danger busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "light danger disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "light danger malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "light danger label and state restored",
+          "passed": true
+        },
+        {
+          "name": "light danger other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "light danger disposal",
+          "passed": true
+        },
+        {
+          "name": "light square literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "light square native action only",
+          "passed": true
+        },
+        {
+          "name": "light square touch target",
+          "passed": true
+        },
+        {
+          "name": "light square initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "light square tap requests only",
+          "passed": true
+        },
+        {
+          "name": "light square keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "light square keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "light square caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "light square selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "light square busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "light square busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "light square disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "light square malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "light square label and state restored",
+          "passed": true
+        },
+        {
+          "name": "light square other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "light square disposal",
+          "passed": true
+        },
+        {
+          "name": "dark primary literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "dark primary native action only",
+          "passed": true
+        },
+        {
+          "name": "dark primary touch target",
+          "passed": true
+        },
+        {
+          "name": "dark primary initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "dark primary tap requests only",
+          "passed": true
+        },
+        {
+          "name": "dark primary keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "dark primary keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "dark primary caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "dark primary selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "dark primary busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "dark primary busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "dark primary disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "dark primary malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "dark primary label and state restored",
+          "passed": true
+        },
+        {
+          "name": "dark primary other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "dark primary disposal",
+          "passed": true
+        },
+        {
+          "name": "dark secondary literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "dark secondary native action only",
+          "passed": true
+        },
+        {
+          "name": "dark secondary touch target",
+          "passed": true
+        },
+        {
+          "name": "dark secondary initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "dark secondary tap requests only",
+          "passed": true
+        },
+        {
+          "name": "dark secondary keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "dark secondary keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "dark secondary caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "dark secondary selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "dark secondary busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "dark secondary busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "dark secondary disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "dark secondary malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "dark secondary label and state restored",
+          "passed": true
+        },
+        {
+          "name": "dark secondary other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "dark secondary disposal",
+          "passed": true
+        },
+        {
+          "name": "dark outline literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "dark outline native action only",
+          "passed": true
+        },
+        {
+          "name": "dark outline touch target",
+          "passed": true
+        },
+        {
+          "name": "dark outline initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "dark outline tap requests only",
+          "passed": true
+        },
+        {
+          "name": "dark outline keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "dark outline keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "dark outline caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "dark outline selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "dark outline busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "dark outline busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "dark outline disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "dark outline malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "dark outline label and state restored",
+          "passed": true
+        },
+        {
+          "name": "dark outline other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "dark outline disposal",
+          "passed": true
+        },
+        {
+          "name": "dark ghost literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "dark ghost native action only",
+          "passed": true
+        },
+        {
+          "name": "dark ghost touch target",
+          "passed": true
+        },
+        {
+          "name": "dark ghost initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "dark ghost tap requests only",
+          "passed": true
+        },
+        {
+          "name": "dark ghost keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "dark ghost keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "dark ghost caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "dark ghost selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "dark ghost busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "dark ghost busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "dark ghost disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "dark ghost malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "dark ghost label and state restored",
+          "passed": true
+        },
+        {
+          "name": "dark ghost other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "dark ghost disposal",
+          "passed": true
+        },
+        {
+          "name": "dark danger literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "dark danger native action only",
+          "passed": true
+        },
+        {
+          "name": "dark danger touch target",
+          "passed": true
+        },
+        {
+          "name": "dark danger initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "dark danger tap requests only",
+          "passed": true
+        },
+        {
+          "name": "dark danger keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "dark danger keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "dark danger caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "dark danger selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "dark danger busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "dark danger busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "dark danger disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "dark danger malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "dark danger label and state restored",
+          "passed": true
+        },
+        {
+          "name": "dark danger other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "dark danger disposal",
+          "passed": true
+        },
+        {
+          "name": "dark square literal accessible label",
+          "passed": true
+        },
+        {
+          "name": "dark square native action only",
+          "passed": true
+        },
+        {
+          "name": "dark square touch target",
+          "passed": true
+        },
+        {
+          "name": "dark square initial stripe hidden",
+          "passed": true
+        },
+        {
+          "name": "dark square tap requests only",
+          "passed": true
+        },
+        {
+          "name": "dark square keyboard stripe",
+          "passed": true
+        },
+        {
+          "name": "dark square keyboard click and release",
+          "passed": true
+        },
+        {
+          "name": "dark square caller commit toggle",
+          "passed": true
+        },
+        {
+          "name": "dark square selected stripe shown",
+          "passed": true
+        },
+        {
+          "name": "dark square busy blocks action and hides stripe",
+          "passed": true
+        },
+        {
+          "name": "dark square busy visibly indicated",
+          "passed": true
+        },
+        {
+          "name": "dark square disabled blocks action",
+          "passed": true
+        },
+        {
+          "name": "dark square malformed patch atomic",
+          "passed": true
+        },
+        {
+          "name": "dark square label and state restored",
+          "passed": true
+        },
+        {
+          "name": "dark square other instance unchanged",
+          "passed": true
+        },
+        {
+          "name": "dark square disposal",
+          "passed": true
+        },
+        {
+          "name": "invalid icon rejected",
+          "passed": true
+        },
+        {
+          "name": "plain action cannot become toggle",
+          "passed": true
+        },
+        {
+          "name": "automatic detached cleanup",
+          "passed": true
+        },
+        {
+          "name": "no browser errors",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "browser": "159.0.8154.6",
+      "status": "passed"
+    },
+    {
+      "version": "2.17.0-rc.1",
+      "suite": "controlled-shared-tabs",
+      "source": "20f74b46b50b4a0b839b021d2cb9c1852cacd763",
+      "checks": [
+        {
+          "name": "light underline initial selected",
+          "passed": true
+        },
+        {
+          "name": "light underline literal labels",
+          "passed": true
+        },
+        {
+          "name": "light underline request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "light underline external commit",
+          "passed": true
+        },
+        {
+          "name": "light underline single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "light underline disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "light underline instance isolation",
+          "passed": true
+        },
+        {
+          "name": "light underline keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "light underline proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "light underline caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "light underline disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "light pill initial selected",
+          "passed": true
+        },
+        {
+          "name": "light pill literal labels",
+          "passed": true
+        },
+        {
+          "name": "light pill request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "light pill external commit",
+          "passed": true
+        },
+        {
+          "name": "light pill single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "light pill disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "light pill instance isolation",
+          "passed": true
+        },
+        {
+          "name": "light pill keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "light pill proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "light pill caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "light pill disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs initial selected",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs literal labels",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs external commit",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs instance isolation",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "light cardtabs disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs initial selected",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs literal labels",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs external commit",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs instance isolation",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "light scrolltabs disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "light vertical initial selected",
+          "passed": true
+        },
+        {
+          "name": "light vertical literal labels",
+          "passed": true
+        },
+        {
+          "name": "light vertical request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "light vertical external commit",
+          "passed": true
+        },
+        {
+          "name": "light vertical single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "light vertical disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "light vertical instance isolation",
+          "passed": true
+        },
+        {
+          "name": "light vertical keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "light vertical proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "light vertical caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "light vertical disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "light segmented initial selected",
+          "passed": true
+        },
+        {
+          "name": "light segmented literal labels",
+          "passed": true
+        },
+        {
+          "name": "light segmented request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "light segmented external commit",
+          "passed": true
+        },
+        {
+          "name": "light segmented single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "light segmented disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "light segmented instance isolation",
+          "passed": true
+        },
+        {
+          "name": "light segmented keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "light segmented proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "light segmented caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "light segmented disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "dark underline initial selected",
+          "passed": true
+        },
+        {
+          "name": "dark underline literal labels",
+          "passed": true
+        },
+        {
+          "name": "dark underline request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "dark underline external commit",
+          "passed": true
+        },
+        {
+          "name": "dark underline single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "dark underline disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "dark underline instance isolation",
+          "passed": true
+        },
+        {
+          "name": "dark underline keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "dark underline proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "dark underline caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "dark underline disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "dark pill initial selected",
+          "passed": true
+        },
+        {
+          "name": "dark pill literal labels",
+          "passed": true
+        },
+        {
+          "name": "dark pill request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "dark pill external commit",
+          "passed": true
+        },
+        {
+          "name": "dark pill single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "dark pill disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "dark pill instance isolation",
+          "passed": true
+        },
+        {
+          "name": "dark pill keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "dark pill proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "dark pill caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "dark pill disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs initial selected",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs literal labels",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs external commit",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs instance isolation",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "dark cardtabs disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs initial selected",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs literal labels",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs external commit",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs instance isolation",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "dark scrolltabs disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "dark vertical initial selected",
+          "passed": true
+        },
+        {
+          "name": "dark vertical literal labels",
+          "passed": true
+        },
+        {
+          "name": "dark vertical request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "dark vertical external commit",
+          "passed": true
+        },
+        {
+          "name": "dark vertical single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "dark vertical disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "dark vertical instance isolation",
+          "passed": true
+        },
+        {
+          "name": "dark vertical keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "dark vertical proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "dark vertical caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "dark vertical disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "dark segmented initial selected",
+          "passed": true
+        },
+        {
+          "name": "dark segmented literal labels",
+          "passed": true
+        },
+        {
+          "name": "dark segmented request without optimistic selection",
+          "passed": true
+        },
+        {
+          "name": "dark segmented external commit",
+          "passed": true
+        },
+        {
+          "name": "dark segmented single selected and roving focus",
+          "passed": true
+        },
+        {
+          "name": "dark segmented disabled and invalid rejected",
+          "passed": true
+        },
+        {
+          "name": "dark segmented instance isolation",
+          "passed": true
+        },
+        {
+          "name": "dark segmented keyboard skips disabled",
+          "passed": true
+        },
+        {
+          "name": "dark segmented proper accessible panel relation",
+          "passed": true
+        },
+        {
+          "name": "dark segmented caller-owned panel cannot trigger demo actions",
+          "passed": true
+        },
+        {
+          "name": "dark segmented disposal clears owners",
+          "passed": true
+        },
+        {
+          "name": "duplicate IDs rejected before mounting",
+          "passed": true
+        },
+        {
+          "name": "no browser errors",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "browser": "159.0.8154.6",
+      "status": "passed"
+    }
+  ]
+}

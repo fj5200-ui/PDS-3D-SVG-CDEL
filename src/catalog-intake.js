@@ -78,3 +78,24 @@ function initialiseSharedButtons(){
   addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }
+
+function initialiseSharedInputs(){
+  const section=$('shared-input-preview'),host=$('shared-input-host');
+  if(!section)return;
+  const variant=$('shared-input-variant'),disabled=$('shared-input-disabled'),readOnly=$('shared-input-readonly'),error=$('shared-input-error'),status=$('shared-input-state');
+  let h=null,value='';
+  const report=()=>{status.textContent='目前字數：'+value.length;};
+  const update=()=>h?.setState({disabled:disabled.checked,readOnly:readOnly.checked,error:error.checked?'示範驗證錯誤，請檢查內容':''});
+  const mount=()=>{
+    h?.dispose();
+    if(variant.value!=='textarea')value=value.replace(/[\r\n]/g,' ');
+    h=PDSComponents.mountInput(host,{label:'示範欄位',variant:variant.value,value,maxLength:120,hint:'上限 120 個 UTF-16 字元',placeholder:'輸入文字或卑南語',onChange(next){value=next;h.setState({value});report();}});
+    update();report();
+  };
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  variant.addEventListener('change',()=>{if(section.open)mount();});
+  for(const x of [disabled,readOnly,error])x.addEventListener('change',update);
+  $('shared-input-clear').onclick=()=>{value='';h?.setState({value});report();};
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

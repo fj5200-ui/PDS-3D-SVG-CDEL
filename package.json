@@ -1,6 +1,6 @@
 {
   "name": "@pds/3d-svg-motion",
-  "version": "2.16.0-rc.1",
+  "version": "2.17.0-rc.1",
   "private": true,
   "description": "PDS 3D SVG, 60 Hz motion, controlled learning, communication, CMS, map and media presentation adapters",
   "main": "pds-integrate.js",
@@ -30,7 +30,8 @@
     "V2.14-HANDOFF.md",
     "V2.15-HANDOFF.md",
     "SHARED-COMPONENTS.md",
-    "V2.16-HANDOFF.md"
+    "V2.16-HANDOFF.md",
+    "V2.17-HANDOFF.md"
   ],
   "scripts": {
     "build": "python3 scripts/build.py",
@@ -60,11 +61,12 @@
     "test:cms-page": "node --test tests/cms-page.browser.cjs",
     "test:answer": "node --test --test-concurrency=1 tests/answer-stream.browser.cjs tests/answer-preview.browser.cjs tests/answer-session.browser.cjs tests/answer-session-preview.browser.cjs",
     "build:offline": "python3 scripts/build-offline.py",
-    "test:release": "node --test tests/v216-release.browser.cjs",
+    "test:release": "node --test tests/v217-release.browser.cjs",
     "test:intake": "node --test tests/catalog-intake.browser.cjs",
     "build:registry": "python3 scripts/build-registry.py",
     "test:shared-tabs": "node --test tests/shared-tabs.browser.cjs",
-    "test:shared-button": "node --test tests/shared-button.browser.cjs"
+    "test:shared-button": "node --test tests/shared-button.browser.cjs",
+    "test:shared-input": "node --test tests/shared-input.browser.cjs"
   },
   "engines": {
     "node": ">=20"

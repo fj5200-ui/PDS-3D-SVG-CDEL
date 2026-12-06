@@ -56,3 +56,15 @@ h.dispose();
 ```
 
 不替危險動作執行確認或 RBAC。variant/icon 固定於掛載時；調整先 dispose，再以原狀態重掛。types/shared-tabs.d.ts 維持舊匯入路徑相容，新增 Button 型別。正式資料契約不變。
+
+## 共用 Input primitive（V2.17）
+三種既有 ID（input-text、search-box、textarea）共用 native u-input 3D skin、可辨識搜尋圖示、label、hint、error、required、disabled、readOnly。既有 ID 與 demo recipe 保留，不把 OTP、密碼顯示、標籤、數字加減、自動完成或搜尋結果合併成同一語意。應用層持有正式值與驗證，並在 onChange 當次同步接受值（API 搜尋可另行 debounce；勿延後文字值的接受）。拒絕意圖會復原到已接受值。組字期間保留原生 IME 輸入，compositionend 提出值；不另發網路請求。單行值不含換行；多行以 LF 表示，CR/CRLF 須由業務層轉換。組字期間外部提示與錯誤不會中斷組字。maxLength 為原生 UTF-16 code unit 限制；族語字素計數或正規化須由應用層處理，元件不改寫文化字串。
+
+    const h = PDSComponents.mountInput(host, {
+      label: '族語搜尋', variant: 'search', value: '', maxLength: 120,
+      onChange(next) { h.setState({value:next}); requestSearch(next); }
+    });
+    h.setState({error:'', hint:'輸入中文或族語'});
+    // route unmount: h.dispose()
+
+固定 variant、name、autocomplete、maxLength 變更時以原值卸載重掛；不提供假 API、模擬驗證成功或自動提交。

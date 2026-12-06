@@ -48,7 +48,7 @@ test('existing tab variants use one controlled selection mechanism',async()=>{
   report.status='passed';
  }catch(e){report.status='failed';report.failure=String(e);throw e;}finally{
   await browser?.close();
-  writeFileSync(join(root,'test-results/shared-tabs-v215.json'),JSON.stringify(report,null,2)+'\n');
+  writeFileSync(join(root,'test-results/shared-tabs-v'+report.version.split('.').slice(0,2).join('')+'.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({status:report.status,checks:report.checks.length,passed:report.checks.filter(x=>x.passed).length,errors:report.errors,failure:report.failure}));
  }
 });

@@ -627,7 +627,64 @@ function mountButton(host,options){
     dispose(){if(!dead)dispose(root);}
   };
 }
-window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,markup:(id)=>items.find(x=>x.id===id)?.render()};
+// Shared native text fields: the caller owns committed values, validation and network requests.
+const sharedInputVariants=new Set(['text','search','textarea']);
+let sharedInputSerial=0;
+function mountInput(host,options){
+  if(!host||host.nodeType!==1||!host.isConnected)throw new TypeError('A connected mount element is required');
+  const {variant='text',onChange,maxLength,name,autocomplete}=options||{};
+  if(!sharedInputVariants.has(variant)||typeof onChange!=='function'||(maxLength!==undefined&&(!Number.isSafeInteger(maxLength)||maxLength<1))||(name!==undefined&&typeof name!=='string')||(autocomplete!==undefined&&typeof autocomplete!=='string'))throw new TypeError('Invalid shared input options');
+  const fields=new Set(['label','value','placeholder','hint','error','disabled','readOnly','required']);
+  function validate(x){
+    if(typeof x.label!=='string'||!x.label.trim()||['value','placeholder','hint','error'].some(k=>typeof x[k]!=='string')||['disabled','readOnly','required'].some(k=>typeof x[k]!=='boolean')||(maxLength!==undefined&&x.value.length>maxLength)||(/\r/.test(x.value)||(variant!=='textarea'&&/\n/.test(x.value))))throw new TypeError('Invalid shared input state');
+    return x;
+  }
+  let state=validate({label:options.label,value:options.value,placeholder:options.placeholder??'',hint:options.hint??'',error:options.error??'',disabled:options.disabled??false,readOnly:options.readOnly??false,required:options.required??false}),dead=false,composing=false;
+  const root=document.createElement('div');root.className='pds-shared-input u-field';root.dataset.pdsScope='';
+  const title=document.createElement('label'),wrap=document.createElement('div'),field=document.createElement(variant==='textarea'?'textarea':'input'),hint=document.createElement('small'),error=document.createElement('small');
+  let id;do{id='pds-shared-input-'+(++sharedInputSerial);}while(document.getElementById(id)||document.getElementById(id+'-hint')||document.getElementById(id+'-error'));
+  title.htmlFor=id;field.id=id;field.className='u-input';wrap.className='pds-shared-input-control';hint.id=id+'-hint';error.id=id+'-error';hint.className='u-muted';error.className='pds-shared-input-error';
+  if(variant==='textarea')field.rows=3;else field.type=variant;
+  if(maxLength!==undefined)field.maxLength=maxLength;
+  if(name!==undefined)field.name=name;
+  if(autocomplete!==undefined)field.autocomplete=autocomplete;
+  if(variant==='search'){const glyph=document.createElement('span');glyph.className='pds-shared-input-icon';glyph.setAttribute('aria-hidden','true');glyph.innerHTML=search;wrap.append(glyph);}
+  wrap.append(field);root.append(title,wrap,hint,error);
+  function refresh(){
+    title.textContent=state.label;field.placeholder=state.placeholder;field.disabled=state.disabled;field.readOnly=state.readOnly;field.required=state.required;
+    hint.textContent=state.hint;hint.hidden=!state.hint;error.textContent=state.error;error.hidden=!state.error;
+    field.setAttribute('aria-invalid',String(!!state.error));
+    const described=[state.hint&&hint.id,state.error&&error.id].filter(Boolean).join(' ');
+    if(described)field.setAttribute('aria-describedby',described);else field.removeAttribute('aria-describedby');
+    if(state.disabled||state.readOnly)composing=false;
+    if(!composing&&field.value!==state.value)field.value=state.value;
+  }
+  function request(){
+    if(dead||composing)return;
+    const next=field.value;
+    if(!state.disabled&&!state.readOnly&&next!==state.value&&(maxLength===undefined||next.length<=maxLength)){
+      try{onChange(next);}finally{if(!dead)refresh();}
+    }else refresh();
+  }
+  refresh();host.append(root);
+  try{
+    registerRoot(root);lifetimes.get(root).bound=true;
+    listenOn(root,field,'compositionstart',()=>{if(!state.disabled&&!state.readOnly)composing=true;});
+    listenOn(root,field,'compositionend',()=>{if(composing){composing=false;request();}});
+    listenOn(root,field,'input',event=>{if(!event.isComposing)request();});
+    listenOn(root,field,'blur',()=>{if(composing){composing=false;request();}});
+    onDispose(root,()=>{dead=true;composing=false;root.remove();});
+  }catch(error){dispose(root);root.remove();throw error;}
+  return {element:root,field,get state(){return {...state};},get disposed(){return dead;},
+    setState(patch){
+      if(dead)return false;
+      if(!patch||typeof patch!=='object'||Array.isArray(patch)||Object.keys(patch).some(k=>!fields.has(k)))throw new TypeError('Invalid input patch');
+      state=validate({...state,...patch});refresh();return true;
+    },
+    dispose(){if(!dead)dispose(root);}
+  };
+}
+window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,markup:(id)=>items.find(x=>x.id===id)?.render()};
 const entryTypes={"timeline": "sequence", "bento": "panel", "masonry": "panel", "quote": "panel", "badge": "panel", "avatar-group": "sequence", "kpi": "panel", "bar-chart": "chart", "line-chart": "chart", "ring-chart": "chart", "empty-state": "panel", "hero": "panel", "curation": "panel", "citation": "panel", "album": "panel", "mini-player": "panel", "word-card": "panel", "sentence-player": "panel", "registration": "panel", "news-card": "panel", "post-editor": "panel", "conversation-list": "sequence", "attachment-preview": "panel", "profile": "panel", "passkey": "panel", "device-approval": "panel", "session-expired": "panel", "system-status": "panel", "dashboard": "chart", "rich-text": "panel", "media-picker": "panel", "crop": "panel", "review-queue": "sequence", "publish-flow": "sequence", "version-diff": "panel", "rbac": "panel", "batch": "sequence", "import": "panel", "export": "panel", "duplicate": "panel", "audio-text": "panel", "jobs": "sequence", "resource-monitor": "chart", "service-health": "panel", "quota": "chart", "deployment": "sequence", "logs": "sequence", "audit": "sequence", "conflict": "panel", "android-top": "panel", "android-permission": "panel", "android-settings": "panel", "android-onboarding": "panel", "android-offline": "panel", "android-splash": "panel"};
 function frameTracks(root,speed=1){const result=[];const nodes=[...root.querySelectorAll('.pds-corner,.pds-avatar-bead')];for(let i=0;i<nodes.length;i++){const n=nodes[i];let frames=n.matches('.pds-corner')?[{opacity:.15,scale:'.55'},{opacity:1,scale:'1.08',offset:.68},{opacity:1,scale:'1'}]:[{opacity:.35,scale:'.55'},{opacity:1,scale:'1.22',offset:.62},{opacity:1,scale:'1'}];const a=n.animate(frames,{duration:Math.round((n.matches('.pds-corner')?420:320)/speed),delay:Math.min(i,18)*30/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a);}return result;}
 function previewDepth(root,id,speed=1){if(!root||!Number.isFinite(speed)||speed<=0)return [];root._pdsPreviewHandle?.cancel();root._pdsPreviewHandle=null;const previous=root.getAnimations({subtree:true}).filter(a=>a.id==='pds-depth-preview');new Set(previous.map(a=>a.pdsHandle).filter(Boolean)).forEach(h=>h.cancel());previous.forEach(a=>{capturedAnimations.delete(a);a.finished.catch(()=>{});a.cancel()});if(reduced(root))return [];const frames=frameTracks(root,speed);if(frames.length){if(window.PDSMotionClock){frames.pdsHandle=PDSMotionClock.trackAnimations(frames,{element:root});root._pdsPreviewHandle=frames.pdsHandle;frames.forEach(a=>a.pdsHandle=frames.pdsHandle);}return frames;}let nodes=[];const t=entryTypes[id];if(t==='chart'){nodes=[...root.querySelectorAll('.u-bars span,.u-ring,.u-chart path.trace')];}else if(t==='sequence'){nodes=[...root.querySelectorAll('.u-row,.timeline > *,tr,.u-content-card,.stepper > *, .mini-avatar')].filter(x=>x.getBoundingClientRect().height).slice(0,10);}else if(t==='panel'){nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);}if(!nodes.length)nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);const result=[];for(let i=0;i<nodes.length;i++){const n=nodes[i];if(!n.getBoundingClientRect().height)continue;let frames=n.matches('.u-bars span')?[{transform:'scaleY(.08)'},{transform:'scaleY(1)'}]:n.matches('.trace')?[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}]:[{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'translateY(-1px)'},{opacity:1,transform:'none'}];const a=n.animate(frames,{duration:Math.round(420/speed),delay:Math.min(i,6)*35/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a)}if(window.PDSMotionClock&&result.length){result.pdsHandle=PDSMotionClock.trackAnimations(result,{element:root});root._pdsPreviewHandle=result.pdsHandle;result.forEach(a=>a.pdsHandle=result.pdsHandle);}return result;}

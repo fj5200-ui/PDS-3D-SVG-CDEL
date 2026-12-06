@@ -1,3 +1,9 @@
+# V2.17.0 RC1 — 2026-12-06
+
+- 共用受控 Input primitive：原生 text/search/textarea、標籤、提示、錯誤、IME 組字事件、唯讀/停用及生命週期。3 個既有 ID 提供領用方式，不新增展示。
+- 離線圖冊新增三版型受控操作；保留原文化標記、既有 459＋2 項、2,105 SVG 與 Logo；不變更正式 API 或產品。
+- 實測見 V2.17-HANDOFF.md 與 test-results/。
+
 # V2.16.0 RC1 — 2026-12-06
 
 - 共用原生受控 Button primitive：六變體、受控 busy/disabled/pressed、鍵盤斜紋與卸載；7 個既有展示 ID 提供領用方式，不新增展示。

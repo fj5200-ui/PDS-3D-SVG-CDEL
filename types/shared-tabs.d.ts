@@ -29,7 +29,15 @@ export type SharedButtonOptions=SharedButtonBase&(
   {variant?:Exclude<SharedButtonVariant,'square'>;icon?:never}|
   {variant:'square';icon:'search'|'plus'|'check'}
 );
-export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle};
+export type SharedInputVariant='text'|'search'|'textarea';
+export interface SharedInputState{label:string;value:string;placeholder:string;hint:string;error:string;disabled:boolean;readOnly:boolean;required:boolean}
+export type SharedInputOptions=Pick<SharedInputState,'label'|'value'>&Partial<Omit<SharedInputState,'label'|'value'>>&{variant?:SharedInputVariant;maxLength?:number;name?:string;autocomplete?:string;onChange(value:string):void};
+export interface SharedInputHandle{
+  readonly element:HTMLElement;readonly field:HTMLInputElement|HTMLTextAreaElement;
+  readonly state:SharedInputState;readonly disposed:boolean;
+  setState(patch:Partial<SharedInputState>):boolean;dispose():void;
+}
+export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle};
 declare global{
   const PDSComponents:SharedComponentsRuntime;
   interface Window{PDSComponents:SharedComponentsRuntime}

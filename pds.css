@@ -445,3 +445,18 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 /* Controlled button: inherit existing 3D face, stripe and focus tokens. */
 .pds-shared-button{display:inline-flex;max-width:100%;vertical-align:middle;min-width:0}
 .pds-shared-button>.u-btn{min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
+
+/* Shared text input: existing 3D u-input skin, native keyboard/IME and no decorative text overlay. */
+.pds-shared-input{display:grid;gap:6px;min-width:0;width:100%;text-align:start}
+.pds-shared-input>label{font-weight:600;overflow-wrap:anywhere}
+.pds-shared-input-control{display:flex;align-items:center;gap:8px;min-width:0}
+.pds-shared-input .u-input{min-width:0;width:100%;min-height:44px;flex:1;font-size:16px}
+.pds-shared-input textarea{resize:vertical;min-height:88px}
+.pds-shared-input-icon{display:inline-flex;flex:none;color:var(--ink)}
+.pds-shared-input-icon svg{width:20px;height:20px}
+.pds-shared-input .u-input[aria-invalid=true]{border-color:var(--red)}
+.pds-shared-input-error{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.pds-shared-input .u-input:disabled{opacity:.65;cursor:not-allowed}
+.pds-shared-input .u-input:read-only{cursor:default}
+.pds-shared-input>small{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.pds-shared-input .u-input{transition:none!important}}

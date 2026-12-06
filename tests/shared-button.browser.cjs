@@ -53,5 +53,5 @@ test('shared controlled button variants',async()=>{
   check('no browser errors',report.errors.length===0);
   report.status='passed';
  }catch(e){report.status='failed';report.failure=String(e);throw e;}
- finally{await browser?.close();writeFileSync(join(root,'test-results/shared-button-v216.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,checks:report.checks.length,passed:report.checks.filter(x=>x.passed).length,errors:report.errors,failure:report.failure}));}
+ finally{await browser?.close();writeFileSync(join(root,'test-results/shared-button-v'+report.version.split('.').slice(0,2).join('')+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,checks:report.checks.length,passed:report.checks.filter(x=>x.passed).length,errors:report.errors,failure:report.failure}));}
 });
