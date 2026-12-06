@@ -47,7 +47,7 @@ def build():
     if (ROOT / "pds-integrate.js").exists():
         modules.append("pds-integrate.js")
     scripts = "\n".join(javascript(text(name)) for name in modules)
-    scripts += "\n" + javascript(declarations + "\n" + text("src/catalog.js") + "\n" + text("src/catalog-intake.js") + "\ninitialiseIntake();initialiseSharedTabs();")
+    scripts += "\n" + javascript(declarations + "\n" + text("src/catalog.js") + "\n" + text("src/catalog-intake.js") + "\ninitialiseIntake();initialiseSharedTabs();initialiseSharedButtons();")
     output = text("src/catalog-shell.html").replace("__PDS_VERSION_LABEL__", version_label).replace("__PDS_CSS__", text("pds.css") + "\n" + text("styles/pds-catalog-intake.css")).replace("__PDS_SCRIPTS__", scripts).replace("__PDS_LOGO__", "data:image/png;base64," + base64.b64encode((ROOT / "brand/pinuyumayan-logo.png").read_bytes()).decode("ascii"))
     (ROOT / "index.html").write_text(output, encoding="utf-8")
     subprocess.run(["python3", str(ROOT / "scripts/build-media-test.py")], check=True, cwd=ROOT)

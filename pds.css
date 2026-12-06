@@ -441,3 +441,7 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-cms-page-state[hidden],.pds-cms-filter-grid [data-cms-filter-count][hidden]{display:none!important}
 .pds-cms-page-state[data-phase=loading]::before{content:'';width:38px;height:5px;border-radius:6px;background:var(--pds-focus);opacity:.55}
 .pds-cms-remote-tools{flex-wrap:wrap}
+
+/* Controlled button: inherit existing 3D face, stripe and focus tokens. */
+.pds-shared-button{display:inline-flex;max-width:100%;vertical-align:middle;min-width:0}
+.pds-shared-button>.u-btn{min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}

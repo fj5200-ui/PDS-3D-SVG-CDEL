@@ -1,0 +1,794 @@
+{
+  "version": "2.16.0-rc.1",
+  "source": "d2172499ea5d6c6c22342356cc5c5d52c07120a2",
+  "suite": "shared-controlled-button",
+  "checks": [
+    {
+      "name": "light primary literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "light primary native action only",
+      "passed": true
+    },
+    {
+      "name": "light primary touch target",
+      "passed": true
+    },
+    {
+      "name": "light primary initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "light primary tap requests only",
+      "passed": true
+    },
+    {
+      "name": "light primary keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "light primary keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "light primary caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "light primary selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "light primary busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "light primary busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "light primary disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "light primary malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light primary label and state restored",
+      "passed": true
+    },
+    {
+      "name": "light primary other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "light primary disposal",
+      "passed": true
+    },
+    {
+      "name": "light secondary literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "light secondary native action only",
+      "passed": true
+    },
+    {
+      "name": "light secondary touch target",
+      "passed": true
+    },
+    {
+      "name": "light secondary initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "light secondary tap requests only",
+      "passed": true
+    },
+    {
+      "name": "light secondary keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "light secondary keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "light secondary caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "light secondary selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "light secondary busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "light secondary busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "light secondary disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "light secondary malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light secondary label and state restored",
+      "passed": true
+    },
+    {
+      "name": "light secondary other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "light secondary disposal",
+      "passed": true
+    },
+    {
+      "name": "light outline literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "light outline native action only",
+      "passed": true
+    },
+    {
+      "name": "light outline touch target",
+      "passed": true
+    },
+    {
+      "name": "light outline initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "light outline tap requests only",
+      "passed": true
+    },
+    {
+      "name": "light outline keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "light outline keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "light outline caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "light outline selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "light outline busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "light outline busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "light outline disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "light outline malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light outline label and state restored",
+      "passed": true
+    },
+    {
+      "name": "light outline other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "light outline disposal",
+      "passed": true
+    },
+    {
+      "name": "light ghost literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "light ghost native action only",
+      "passed": true
+    },
+    {
+      "name": "light ghost touch target",
+      "passed": true
+    },
+    {
+      "name": "light ghost initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "light ghost tap requests only",
+      "passed": true
+    },
+    {
+      "name": "light ghost keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "light ghost keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "light ghost caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "light ghost selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "light ghost busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "light ghost busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "light ghost disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "light ghost malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light ghost label and state restored",
+      "passed": true
+    },
+    {
+      "name": "light ghost other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "light ghost disposal",
+      "passed": true
+    },
+    {
+      "name": "light danger literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "light danger native action only",
+      "passed": true
+    },
+    {
+      "name": "light danger touch target",
+      "passed": true
+    },
+    {
+      "name": "light danger initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "light danger tap requests only",
+      "passed": true
+    },
+    {
+      "name": "light danger keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "light danger keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "light danger caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "light danger selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "light danger busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "light danger busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "light danger disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "light danger malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light danger label and state restored",
+      "passed": true
+    },
+    {
+      "name": "light danger other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "light danger disposal",
+      "passed": true
+    },
+    {
+      "name": "light square literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "light square native action only",
+      "passed": true
+    },
+    {
+      "name": "light square touch target",
+      "passed": true
+    },
+    {
+      "name": "light square initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "light square tap requests only",
+      "passed": true
+    },
+    {
+      "name": "light square keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "light square keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "light square caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "light square selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "light square busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "light square busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "light square disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "light square malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light square label and state restored",
+      "passed": true
+    },
+    {
+      "name": "light square other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "light square disposal",
+      "passed": true
+    },
+    {
+      "name": "dark primary literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "dark primary native action only",
+      "passed": true
+    },
+    {
+      "name": "dark primary touch target",
+      "passed": true
+    },
+    {
+      "name": "dark primary initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "dark primary tap requests only",
+      "passed": true
+    },
+    {
+      "name": "dark primary keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "dark primary keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "dark primary caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "dark primary selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "dark primary busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "dark primary busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "dark primary disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "dark primary malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark primary label and state restored",
+      "passed": true
+    },
+    {
+      "name": "dark primary other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "dark primary disposal",
+      "passed": true
+    },
+    {
+      "name": "dark secondary literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "dark secondary native action only",
+      "passed": true
+    },
+    {
+      "name": "dark secondary touch target",
+      "passed": true
+    },
+    {
+      "name": "dark secondary initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "dark secondary tap requests only",
+      "passed": true
+    },
+    {
+      "name": "dark secondary keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "dark secondary keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "dark secondary caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "dark secondary selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "dark secondary busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "dark secondary busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "dark secondary disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "dark secondary malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark secondary label and state restored",
+      "passed": true
+    },
+    {
+      "name": "dark secondary other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "dark secondary disposal",
+      "passed": true
+    },
+    {
+      "name": "dark outline literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "dark outline native action only",
+      "passed": true
+    },
+    {
+      "name": "dark outline touch target",
+      "passed": true
+    },
+    {
+      "name": "dark outline initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "dark outline tap requests only",
+      "passed": true
+    },
+    {
+      "name": "dark outline keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "dark outline keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "dark outline caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "dark outline selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "dark outline busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "dark outline busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "dark outline disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "dark outline malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark outline label and state restored",
+      "passed": true
+    },
+    {
+      "name": "dark outline other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "dark outline disposal",
+      "passed": true
+    },
+    {
+      "name": "dark ghost literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "dark ghost native action only",
+      "passed": true
+    },
+    {
+      "name": "dark ghost touch target",
+      "passed": true
+    },
+    {
+      "name": "dark ghost initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "dark ghost tap requests only",
+      "passed": true
+    },
+    {
+      "name": "dark ghost keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "dark ghost keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "dark ghost caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "dark ghost selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "dark ghost busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "dark ghost busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "dark ghost disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "dark ghost malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark ghost label and state restored",
+      "passed": true
+    },
+    {
+      "name": "dark ghost other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "dark ghost disposal",
+      "passed": true
+    },
+    {
+      "name": "dark danger literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "dark danger native action only",
+      "passed": true
+    },
+    {
+      "name": "dark danger touch target",
+      "passed": true
+    },
+    {
+      "name": "dark danger initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "dark danger tap requests only",
+      "passed": true
+    },
+    {
+      "name": "dark danger keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "dark danger keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "dark danger caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "dark danger selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "dark danger busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "dark danger busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "dark danger disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "dark danger malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark danger label and state restored",
+      "passed": true
+    },
+    {
+      "name": "dark danger other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "dark danger disposal",
+      "passed": true
+    },
+    {
+      "name": "dark square literal accessible label",
+      "passed": true
+    },
+    {
+      "name": "dark square native action only",
+      "passed": true
+    },
+    {
+      "name": "dark square touch target",
+      "passed": true
+    },
+    {
+      "name": "dark square initial stripe hidden",
+      "passed": true
+    },
+    {
+      "name": "dark square tap requests only",
+      "passed": true
+    },
+    {
+      "name": "dark square keyboard stripe",
+      "passed": true
+    },
+    {
+      "name": "dark square keyboard click and release",
+      "passed": true
+    },
+    {
+      "name": "dark square caller commit toggle",
+      "passed": true
+    },
+    {
+      "name": "dark square selected stripe shown",
+      "passed": true
+    },
+    {
+      "name": "dark square busy blocks action and hides stripe",
+      "passed": true
+    },
+    {
+      "name": "dark square busy visibly indicated",
+      "passed": true
+    },
+    {
+      "name": "dark square disabled blocks action",
+      "passed": true
+    },
+    {
+      "name": "dark square malformed patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark square label and state restored",
+      "passed": true
+    },
+    {
+      "name": "dark square other instance unchanged",
+      "passed": true
+    },
+    {
+      "name": "dark square disposal",
+      "passed": true
+    },
+    {
+      "name": "invalid icon rejected",
+      "passed": true
+    },
+    {
+      "name": "plain action cannot become toggle",
+      "passed": true
+    },
+    {
+      "name": "automatic detached cleanup",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

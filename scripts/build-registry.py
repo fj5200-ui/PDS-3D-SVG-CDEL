@@ -28,6 +28,7 @@ def build():
         'layout-picker':'cardtabs','android-bottom':'icon','android-onboarding':'pill'
     }
     supported={'tabs-underline','tabs-pill','tabs-card','tabs-scroll','tabs-vertical','segmented'}
+    button_family={'button-primary':'primary','button-secondary':'secondary','button-outline':'outline','button-text':'ghost','button-icon':'square','button-loading':'primary','button-danger':'danger'}
     for x in read('ui-manifest.json'):
         note='本機互動示範；正式資料、事件、權限與狀態由 MAIN 接入。'
         if x['cat']=='Android 介面樣式':
@@ -49,6 +50,17 @@ def build():
                 result[-1]['entrypoint']='PDSComponents.mountTabs'
                 result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
                 result[-1]['recipe']='PDSComponents.mountTabs(host, { items, selectedId, variant: '+json.dumps(tab_family[x['id']])+', onSelect })'
+
+        if x['id'] in button_family:
+            variant=button_family[x['id']]
+            extra=', icon: "search"' if variant=='square' else ', busy' if x['id']=='button-loading' else ''
+            result[-1]['reuse']={'family':'button','variant':variant,'template':'buttonMarkup() in pds-components.js','entrypoint':'PDSComponents.mountButton','status':'controlled-primitive' if x['id']=='button-danger' else 'controlled-variant'}
+            result[-1]['demoRecipe']=result[-1]['recipe']
+            result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+            result[-1]['entrypoint']='PDSComponents.mountButton'
+            result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+            result[-1]['recipe']='PDSComponents.mountButton(host, { label, variant: '+json.dumps(variant)+extra+', onAction })'
+            result[-1]['note']+='；載入／停用／選取由應用層控制；危險動作確認及授權由業務層負責。'
 
 
     for x in read('ui-motion-manifest.json'):

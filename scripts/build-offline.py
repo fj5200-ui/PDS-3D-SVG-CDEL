@@ -38,5 +38,5 @@ with zipfile.ZipFile(out) as z:
     assert z.testzip() is None
     for name,data in files.items(): assert z.read(name)==data
 receipt={'version':version,'file':str(out.relative_to(root)),'bytes':out.stat().st_size,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'entries':[{'path':n,'bytes':len(v),'sha256':hashlib.sha256(v).hexdigest()} for n,v in sorted(files.items())]}
-(root/'test-results/offline-v215-build.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+(root/'test-results/offline-v216-build.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(receipt,ensure_ascii=False))

@@ -133,7 +133,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=(d)=>`<svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const diamond=`<svg viewBox="0 0 20 20" class="ui-icon" aria-hidden="true"><path d="M10 1 19 10 10 19 1 10Z" fill="#BC3338"/><path d="M10 4 16 10 10 16 4 10Z" fill="#F2BD46"/><path d="M10 7 13 10 10 13 7 10Z" fill="#3C59BE"/></svg>`;
 const check=ico('M4 12l5 5L20 6'),plus=ico('M12 4v16M4 12h16'),search=ico('M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14 M15 15l6 6');
-const btn=(label,cls='',action='feedback')=>`<button type="button" class="u-btn ${cls}" data-act="${action}">${label}</button>`;
+const buttonMarkup=(content,cls='',attrs='')=>`<button type="button" class="u-btn ${cls}" ${attrs}>${content}</button>`;
+const btn=(label,cls='',action='feedback')=>buttonMarkup(label,cls,`data-act="${action}"`);
 const tabs=(names=['文化','祭儀','歌謠'],variant='underline')=>`<div class="tab-demo ${variant}" data-tab-demo><div role="tablist" class="u-tabs">${names.map((n,i)=>`<button role="tab" type="button" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-tab="${i}">${variant==='icon'?ico(['M3 11 12 3l9 8v10H3Z','M4 5h16v14H4Z M10 9l5 3-5 3Z','M5 5h5v5H5z M14 5h5v5h-5z M5 14h5v5H5z M14 14h5v5h-5z'][i%3]):''}${esc(n)}</button>`).join('')}</div><div class="u-tabpanel" role="tabpanel">${esc(names[0])} · 內容預覽</div></div>`;
 const rows=(names=['文化資料 A','文化資料 B','文化資料 C'])=>`<div class="u-rows">${names.map((n,i)=>`<div class="u-row"><span class="mini-avatar">${diamond}</span><span>${esc(n)}<small>示範資料 ${i+1}</small></span>${btn('查看','ghost')}</div>`).join('')}</div>`;
 const chart=(kind='bars')=>kind==='line'?`<svg class="u-chart" viewBox="0 0 240 80" role="img" aria-label="合成資料走勢"><path d="M10 70H230 M10 40H230 M10 10H230" stroke="var(--line)" fill="none"/><path class="trace" pathLength="1" d="M10 62 45 48 80 56 116 30 150 39 185 20 230 12" fill="none" stroke="#3C59BE" stroke-width="3" stroke-linejoin="round"/></svg>`:kind==='ring'?`<div class="u-ring" style="--p:68%"><span>68%</span></div>`:`<div class="u-bars">${[36,66,49,82,60,94,73].map((h,i)=>`<span style="--h:${h}%;--delay:${i*45}ms" title="示範值 ${h}"></span>`).join('')}</div>`;
@@ -154,7 +155,7 @@ add(A,'button-primary','主按鈕','Primary button','預設乾淨底色；按下
 add(A,'button-secondary','次按鈕','Secondary button','使用次級容器色與按壓回饋。',()=>btn('查看典藏','secondary'));
 add(A,'button-outline','外框按鈕','Outline button','外框筆線描繪，滑過時文化紅填入。',()=>btn('查看更多','outline'));
 add(A,'button-text','文字按鈕','Text button','底線沿按鈕下緣展開，文字區保持清楚。',()=>btn('了解更多 →','ghost'));
-add(A,'button-icon','圖示按鈕','Icon button','圖示單獨操作，提供可讀標籤。',()=>`<button class="u-btn square" type="button" aria-label="搜尋" data-act="feedback">${search}</button>`);
+add(A,'button-icon','圖示按鈕','Icon button','圖示單獨操作，提供可讀標籤。',()=>buttonMarkup(search,'square','aria-label="搜尋" data-act="feedback"'));
 add(A,'button-fab','浮動按鈕','Floating action button','操作選單逐項展開，支援收合。',()=>`<details class="fab-demo"><summary aria-label="新增操作">${plus}</summary>${btn('新增內容','primary')}${btn('上傳檔案','secondary')}</details>`,'fan');
 add(A,'button-hold','長按確認','Hold to confirm','連續長按達 900 毫秒才完成，提前放開歸零。',()=>`<button class="u-btn primary hold" data-hold>長按確認<span></span></button>${stage()}`,'fill');
 add(A,'button-loading','載入按鈕','Loading button','送出後顯示載入指示，鎖定按鈕，完成後勾記。',()=>btn('儲存變更','primary','loading')+stage(),'pulse');
@@ -582,7 +583,51 @@ function mountTabs(host,options){
     dispose(){if(!dead)dispose(root);}
   };
 }
-window.PDSComponents={items,bind,enhance,dispose,mountTabs,markup:(id)=>items.find(x=>x.id===id)?.render()};
+// Shared native button: application owns all asynchronous and toggle state.
+const sharedButtonVariants=new Set(['primary','secondary','outline','ghost','danger','square']);
+const sharedButtonIcons={search,plus,check};
+function mountButton(host,options){
+  if(!host||host.nodeType!==1||!host.isConnected)throw new TypeError('A connected mount element is required');
+  const {variant='primary',icon,onAction}=options||{};
+  if(!sharedButtonVariants.has(variant)||typeof onAction!=='function'||(variant==='square'?!Object.hasOwn(sharedButtonIcons,icon):icon!==undefined))throw new TypeError('Invalid button options');
+  const toggled=options.pressed!==undefined;
+  const fields=new Set(['label','disabled','busy',...(toggled?['pressed']:[])]);
+  function validate(state){
+    if(typeof state.label!=='string'||!state.label.trim()||typeof state.disabled!=='boolean'||typeof state.busy!=='boolean'||(toggled&&typeof state.pressed!=='boolean'))throw new TypeError('Invalid button state');
+    return state;
+  }
+  let state=validate({label:options.label,disabled:options.disabled===undefined?false:options.disabled,busy:options.busy===undefined?false:options.busy,...(toggled?{pressed:options.pressed}:{})}),dead=false;
+  const root=document.createElement('span');root.className='pds-shared-button';root.dataset.pdsScope='';
+  root.innerHTML=buttonMarkup(variant==='square'?sharedButtonIcons[icon]:'',variant);
+  const button=root.firstElementChild;
+  function refresh(){
+    button.setAttribute('aria-label',state.label);
+    if(variant==='square')button.innerHTML=state.busy?'<span aria-hidden="true">…</span>':sharedButtonIcons[icon];
+    else button.textContent=state.label+(state.busy?' …':'');
+    button.disabled=state.disabled||state.busy;
+    button.setAttribute('aria-busy',String(state.busy));
+    if(toggled)button.setAttribute('aria-pressed',String(state.pressed));
+    if(button.disabled)button.removeAttribute('data-pds-key-pressed');
+  }
+  refresh();host.append(root);
+  try{
+    registerRoot(root);lifetimes.get(root).bound=true;
+    const clear=()=>button.removeAttribute('data-pds-key-pressed');
+    listenOn(root,button,'click',e=>{if(!dead&&!button.matches(':disabled'))onAction(e);});
+    listenOn(root,button,'keydown',e=>{if((e.key===' '||e.key==='Enter')&&!button.matches(':disabled'))button.setAttribute('data-pds-key-pressed','true');});
+    listenOn(root,button,'keyup',clear);listenOn(root,button,'blur',clear);listenOn(root,window,'blur',clear);
+    onDispose(root,()=>{dead=true;clear();root.remove();});
+  }catch(error){dispose(root);root.remove();throw error;}
+  return {element:root,button,get state(){return {...state};},get disposed(){return dead;},
+    setState(patch){
+      if(dead)return false;
+      if(!patch||typeof patch!=='object'||Array.isArray(patch)||Object.keys(patch).some(k=>!fields.has(k)))throw new TypeError('Invalid button patch');
+      state=validate({...state,...patch});refresh();return true;
+    },
+    dispose(){if(!dead)dispose(root);}
+  };
+}
+window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,markup:(id)=>items.find(x=>x.id===id)?.render()};
 const entryTypes={"timeline": "sequence", "bento": "panel", "masonry": "panel", "quote": "panel", "badge": "panel", "avatar-group": "sequence", "kpi": "panel", "bar-chart": "chart", "line-chart": "chart", "ring-chart": "chart", "empty-state": "panel", "hero": "panel", "curation": "panel", "citation": "panel", "album": "panel", "mini-player": "panel", "word-card": "panel", "sentence-player": "panel", "registration": "panel", "news-card": "panel", "post-editor": "panel", "conversation-list": "sequence", "attachment-preview": "panel", "profile": "panel", "passkey": "panel", "device-approval": "panel", "session-expired": "panel", "system-status": "panel", "dashboard": "chart", "rich-text": "panel", "media-picker": "panel", "crop": "panel", "review-queue": "sequence", "publish-flow": "sequence", "version-diff": "panel", "rbac": "panel", "batch": "sequence", "import": "panel", "export": "panel", "duplicate": "panel", "audio-text": "panel", "jobs": "sequence", "resource-monitor": "chart", "service-health": "panel", "quota": "chart", "deployment": "sequence", "logs": "sequence", "audit": "sequence", "conflict": "panel", "android-top": "panel", "android-permission": "panel", "android-settings": "panel", "android-onboarding": "panel", "android-offline": "panel", "android-splash": "panel"};
 function frameTracks(root,speed=1){const result=[];const nodes=[...root.querySelectorAll('.pds-corner,.pds-avatar-bead')];for(let i=0;i<nodes.length;i++){const n=nodes[i];let frames=n.matches('.pds-corner')?[{opacity:.15,scale:'.55'},{opacity:1,scale:'1.08',offset:.68},{opacity:1,scale:'1'}]:[{opacity:.35,scale:'.55'},{opacity:1,scale:'1.22',offset:.62},{opacity:1,scale:'1'}];const a=n.animate(frames,{duration:Math.round((n.matches('.pds-corner')?420:320)/speed),delay:Math.min(i,18)*30/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a);}return result;}
 function previewDepth(root,id,speed=1){if(!root||!Number.isFinite(speed)||speed<=0)return [];root._pdsPreviewHandle?.cancel();root._pdsPreviewHandle=null;const previous=root.getAnimations({subtree:true}).filter(a=>a.id==='pds-depth-preview');new Set(previous.map(a=>a.pdsHandle).filter(Boolean)).forEach(h=>h.cancel());previous.forEach(a=>{capturedAnimations.delete(a);a.finished.catch(()=>{});a.cancel()});if(reduced(root))return [];const frames=frameTracks(root,speed);if(frames.length){if(window.PDSMotionClock){frames.pdsHandle=PDSMotionClock.trackAnimations(frames,{element:root});root._pdsPreviewHandle=frames.pdsHandle;frames.forEach(a=>a.pdsHandle=frames.pdsHandle);}return frames;}let nodes=[];const t=entryTypes[id];if(t==='chart'){nodes=[...root.querySelectorAll('.u-bars span,.u-ring,.u-chart path.trace')];}else if(t==='sequence'){nodes=[...root.querySelectorAll('.u-row,.timeline > *,tr,.u-content-card,.stepper > *, .mini-avatar')].filter(x=>x.getBoundingClientRect().height).slice(0,10);}else if(t==='panel'){nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);}if(!nodes.length)nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);const result=[];for(let i=0;i<nodes.length;i++){const n=nodes[i];if(!n.getBoundingClientRect().height)continue;let frames=n.matches('.u-bars span')?[{transform:'scaleY(.08)'},{transform:'scaleY(1)'}]:n.matches('.trace')?[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}]:[{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'translateY(-1px)'},{opacity:1,transform:'none'}];const a=n.animate(frames,{duration:Math.round(420/speed),delay:Math.min(i,6)*35/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a)}if(window.PDSMotionClock&&result.length){result.pdsHandle=PDSMotionClock.trackAnimations(result,{element:root});root._pdsPreviewHandle=result.pdsHandle;result.forEach(a=>a.pdsHandle=result.pdsHandle);}return result;}

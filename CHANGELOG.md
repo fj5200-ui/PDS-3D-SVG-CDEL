@@ -1,3 +1,9 @@
+# V2.16.0 RC1 — 2026-12-06
+
+- 共用原生受控 Button primitive：六變體、受控 busy/disabled/pressed、鍵盤斜紋與卸載；7 個既有展示 ID 提供領用方式，不新增展示。
+- 離線互動圖冊可操作 Button 六變體與三種狀態，保留原 Tabs、PAI、CMS 及完整 459 項。
+- 196 Button、134 Tabs、51 離線發行、38 Node 測試通過；strict TypeScript、adapter 一致性及建置通過。SVG/Logo 原件無差異；正式接線及實體 paint FPS 未驗收。
+
 # V2.15.0 RC1 — 2026-12-06
 
 - Shared controlled Tabs implementation: six variants, application-owned state, common keyboard and indicator geometry.

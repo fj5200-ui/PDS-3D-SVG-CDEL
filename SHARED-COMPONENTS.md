@@ -36,4 +36,23 @@ renderProductPanel(handle.panel, selectedId);
 
 variant: underline | pill | cardtabs | scrolltabs | vertical | segmented。
 
-領用 JSON 以 kind:id 為唯一鍵。Android 既有 Web 樣式只作設計契約參考，不假稱 Compose 已實作。後續優先整理 Button、Card、Input、Overlay、DataTable 等家族；先核對既有實作，不能僅新增名稱或 metadata。
+領用 JSON 以 kind:id 為唯一鍵。Android 既有 Web 樣式只作設計契約參考，不假稱 Compose 已實作。後續優先整理 Card、Input、Overlay、DataTable 等家族；先核對既有實作，不能僅新增名稱或 metadata。
+
+## 已實作：共用 Button primitive（V2.16）
+
+六變體 primary、secondary、outline、ghost、danger、square（圖示僅內建 search／plus／check）。共用既有 buttonMarkup() 與 u-btn 樣式及狀態斜紋。7 個圖冊 ID 提供領用方式；danger 只提供按鈕 primitive，原示範的確認流程不等同正式授權或刪除。長按、分割及浮動選單不混入普通 action。
+
+載入 pds.css、pds-components.js；應用層持有 label、busy、disabled，以及可選 pressed。只在真正操作事件送出意圖，不使用 demo 的 timeout、自動成功、假 API 或自動切換選取。原生 type=button，非表單提交控制。icon 不接受外部 HTML/SVG。文字以純文字呈現。busy 或 disabled 使用原生 disabled；busy 有可見省略號及 aria-busy。若初始提供 pressed 布林值，按鈕成為 toggle；不提供即一般 action，掛載期間不可改變語意。
+
+```js
+const h = PDSComponents.mountButton(host, {
+  label: '儲存變更', variant: 'primary',
+  onAction() { requestSave(); } // 由應用層做權限、驗證及真實請求
+});
+h.setState({ busy: true }); // 等待真實結果
+h.setState({ busy: false }); // 依真實結果更新
+// route unmount:
+h.dispose();
+```
+
+不替危險動作執行確認或 RBAC。variant/icon 固定於掛載時；調整先 dispose，再以原狀態重掛。types/shared-tabs.d.ts 維持舊匯入路徑相容，新增 Button 型別。正式資料契約不變。

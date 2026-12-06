@@ -30,7 +30,7 @@ function initialiseIntake(){
     if(!current)return;
     selected.hidden=false;
     $('intake-name').textContent=current.name+' · '+current.id;
-    $('intake-note').textContent=(statusLabels[current.status]||current.status)+'｜'+current.note+(current.reuse?'｜共用 Tabs 家族：'+current.reuse.variant+' / '+(current.reuse.entrypoint||'共用示範模板；正式語意需另核對'):'');
+    $('intake-note').textContent=(statusLabels[current.status]||current.status)+'｜'+current.note+(current.reuse?'｜共用 '+current.reuse.family+' 家族：'+current.reuse.variant+' / '+(current.reuse.entrypoint||'共用示範模板；正式語意需另核對'):'');
     $('intake-recipe').textContent=current.recipe;
     $('intake-paths').textContent=Object.entries(current.paths).map(([key,value])=>key+': '+value).join('\n');
   }
@@ -62,5 +62,19 @@ function initialiseSharedTabs(){
   variant.addEventListener('change',()=>{if(section.open)mount();});
   $('shared-tabs-external').onclick=()=>select('language');
   addEventListener('pagehide',()=>{handle?.dispose();handle=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}
+
+function initialiseSharedButtons(){
+  const section=$('shared-button-preview'),host=$('shared-button-host');
+  if(!section)return;
+  const variant=$('shared-button-variant'),busy=$('shared-button-busy'),disabled=$('shared-button-disabled'),toggle=$('shared-button-pressed'),status=$('shared-button-state');
+  let h=null,count=0;
+  const update=()=>{if(h)h.setState({busy:busy.checked,disabled:disabled.checked,pressed:toggle.checked});};
+  const mount=()=>{h?.dispose();h=PDSComponents.mountButton(host,{label:variant.value==='square'?'搜尋':'執行示範操作',variant:variant.value,...(variant.value==='square'?{icon:'search'}:{}),busy:busy.checked,disabled:disabled.checked,pressed:toggle.checked,onAction:()=>{count++;status.textContent='操作意圖 '+count+' 次（未執行正式寫入）';}});};
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  variant.addEventListener('change',()=>{if(section.open)mount();});
+  for(const input of [busy,disabled,toggle])input.addEventListener('change',update);
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }

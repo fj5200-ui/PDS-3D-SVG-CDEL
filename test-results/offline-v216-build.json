@@ -1,0 +1,43 @@
+{
+  "version": "2.16.0-rc.1",
+  "file": "offline/PDS-3D-SVG-CDEL-V2.16.0-RC1-offline.zip",
+  "bytes": 2773626,
+  "sha256": "1983724c85fadd99c1f4d313b3aceb419bd4e025ab49d2227653d448e2fe51ca",
+  "entries": [
+    {
+      "path": "README.txt",
+      "bytes": 311,
+      "sha256": "2b476c2f9ba1c20c8b201c24b0821088b635cdb986cd71e0af5ba099a5e25574"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 544,
+      "sha256": "84aeb199071306b13fa2694c43d3f1c1e2926c03b1b3cbca8109b82e3507f62f"
+    },
+    {
+      "path": "component-registry.json",
+      "bytes": 268618,
+      "sha256": "769d059fd7843dfab328d713e7d4b9d90185433f85e6112800bee4ca1022f3d7"
+    },
+    {
+      "path": "examples/cms-server-page.html",
+      "bytes": 384049,
+      "sha256": "bbe84a4a656eeb66468554606a5e6d1ccd1fd016f04c7a908e9efa22a90b903b"
+    },
+    {
+      "path": "examples/controlled-answer-session.html",
+      "bytes": 118579,
+      "sha256": "ea296499f07a7fc2da66ad63361bd1549a3e14cbdc3b95a1cbb2acb2df71c72f"
+    },
+    {
+      "path": "examples/controlled-answer.html",
+      "bytes": 101945,
+      "sha256": "e97853ecfe6cbb5aff00e1155e733c2b9ec551248d4ec8953e0158f070a946ad"
+    },
+    {
+      "path": "index.html",
+      "bytes": 7829186,
+      "sha256": "372b95fa6d6652e0753e40a33ecd7b1696d95a2dd58cdb10649a4c6d2ee1b391"
+    }
+  ]
+}
