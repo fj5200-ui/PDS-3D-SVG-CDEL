@@ -21,7 +21,7 @@
   const output=node(d,'article','pds-answer-output');output.setAttribute('aria-label','回答');output.setAttribute('aria-live','off');output.tabIndex=0;
   const body=node(d,'p','pds-answer-text'),sourceHeading=node(d,'h3','','來源'),sources=node(d,'ul','pds-answer-sources');output.append(body,sourceHeading,sources);
   root.append(heading,notice,form,status,output);host.append(root);
-  let alive=true, enabled=options.enabled===true&&typeof options.onRequest==='function',phase='idle',active=null,closing=false,last=null,text='',refs=[],message='',frame=null;
+  let alive=true, enabled=options.enabled===true&&typeof options.onRequest==='function',phase='idle',active=null,submissionBlocked=false,closing=false,last=null,text='',refs=[],message='',frame=null;
   const listeners=new AbortController();
   const listen=(target,name,fn)=>target.addEventListener(name,fn,{signal:listeners.signal});
   const hasSearch=typeof options.onSearch==='function',hasSource=typeof options.onSource==='function';
@@ -35,8 +35,8 @@
   }
   function render(){
    const running=!!active;root.dataset.phase=phase;output.setAttribute('aria-busy',String(running));
-   if(status.textContent!==message)status.textContent=message;input.disabled=running;send.disabled=running||!enabled||!input.value.trim()||input.value.length>MAX_PROMPT;
-   stop.hidden=!running;retry.hidden=!enabled||running||!last||!['failed','cancelled','unavailable'].includes(phase);
+   if(status.textContent!==message)status.textContent=message;input.disabled=running||submissionBlocked;send.disabled=running||submissionBlocked||!enabled||!input.value.trim()||input.value.length>MAX_PROMPT;
+   stop.hidden=!running;retry.hidden=!enabled||running||submissionBlocked||!last||!['failed','cancelled','unavailable'].includes(phase);
    search.hidden=!hasSearch;search.disabled=running||!(input.value.trim()||last?.prompt);
    output.hidden=!text&&!running&&refs.length===0;renderSources();
   }
@@ -53,7 +53,7 @@
   }
   function fail(id){if(!alive||active?.id!==id)return;cancelActive('reset');if(!alive)return;terminal('failed','回答中斷，未完成內容已清除。可重試或使用站內搜尋。')}
   function begin(prompt,retryOf){
-   if(!alive||!enabled||active||closing||!nonempty(prompt,MAX_PROMPT))return false;
+   if(!alive||!enabled||active||submissionBlocked||closing||!nonempty(prompt,MAX_PROMPT))return false;
    prompt=prompt.trim();clearOutput();
    const id=(global.crypto?.randomUUID?.()||('pds-answer-'+Date.now()+'-'+(++serial))),controller=new AbortController();
    last={prompt,id};active={id,controller,seq:0};phase='streaming';message='正在等待回答；尚未完成來源核驗。';input.value=prompt;render();
@@ -67,7 +67,7 @@
     active.seq=e.seq;text+=e.text;output.hidden=false;schedule();return true;
    }
    if(e.type==='complete'){
-    if(!nonempty(e.text,MAX_TEXT)||!Array.isArray(e.sources)||e.sources.length>MAX_SOURCES||!e.sources.every(validSource)||new Set(e.sources.map(s=>s.id)).size!==e.sources.length)return false;
+    if(!nonempty(e.text,MAX_TEXT)||!Array.isArray(e.sources)||e.sources.length>MAX_SOURCES||![...e.sources].every(validSource)||new Set(e.sources.map(s=>s.id)).size!==e.sources.length)return false;
     if(!e.sources.length){terminal('unavailable','沒有可核驗來源，未完成內容已清除。請使用站內搜尋。');return true}
     const hadFocus=d.activeElement===stop;active=null;phase='complete';message='回答已完成；來源由應用層提供。';text=e.text;refs=e.sources.map(s=>({id:s.id,title:s.title,version:s.version}));flush();render();if(hadFocus)output.focus();return true;
    }
@@ -80,7 +80,7 @@
   }
   function reset(){
    if(!alive||closing)return false;
-   cancelActive('reset');if(!alive)return false;last=null;phase='idle';message='';input.value='';clearOutput();render();return true;
+   cancelActive('reset');if(!alive)return false;last=null;submissionBlocked=false;phase='idle';message='';input.value='';clearOutput();render();return true;
   }
   function setEnabled(value){
    if(!alive||closing)return false;
@@ -92,7 +92,7 @@
   listen(stop,'click',stopTurn);
   listen(retry,'click',()=>{if(last&&['failed','cancelled','unavailable'].includes(phase))begin(last.prompt,last.id)});
   listen(search,'click',()=>{const q=(input.value.trim()||last?.prompt||'').slice(0,MAX_PROMPT);if(!active&&q&&hasSearch){try{Promise.resolve(options.onSearch(q)).catch(()=>{})}catch{}}});
-  const api={element:root,request:prompt=>begin(prompt),apply,stop:stopTurn,reset,setEnabled,getState:()=>({phase,enabled,requestId:active?.id||null,text,sources:refs.map(s=>({...s})),sequence:active?.seq||0}),dispose(){if(!alive)return;alive=false;cancelActive('dispose');cancelFrame();listeners.abort();text='';refs=[];last=null;phase='idle';enabled=false;input.value='';root.remove();if(mounted.get(host)===api)mounted.delete(host)}};
+  const api={element:root,request:prompt=>begin(prompt),setSubmissionBlocked(value){if(!alive||closing)return false;submissionBlocked=value===true;render();return true},setDraft(prompt){if(!alive||active||submissionBlocked||closing||!isText(prompt,MAX_PROMPT))return false;input.value=prompt;render();input.focus();return true},apply,stop:stopTurn,reset,setEnabled,getState:()=>({phase,enabled,submissionBlocked,requestId:active?.id||null,text,sources:refs.map(s=>({...s})),sequence:active?.seq||0}),dispose(){if(!alive)return;alive=false;cancelActive('dispose');cancelFrame();listeners.abort();text='';refs=[];last=null;phase='idle';enabled=false;submissionBlocked=false;input.value='';root.remove();if(mounted.get(host)===api)mounted.delete(host)}};
   mounted.set(host,api);
   message=enabled?'可開始提問。':'目前未開放生成；可使用站內搜尋。';render();return api;
  }

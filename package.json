@@ -25,7 +25,8 @@
     "CHANGELOG.md",
     "brand",
     "media/practice-cues.json",
-    "ANSWER-INTEGRATION.md"
+    "ANSWER-INTEGRATION.md",
+    "ANSWER-SESSION-INTEGRATION.md"
   ],
   "scripts": {
     "build": "python3 scripts/build.py",
@@ -37,7 +38,7 @@
     "build:adapter": "node scripts/build-integration.cjs",
     "check:adapter": "node scripts/build-integration.cjs --check",
     "pack:runtime": "python3 scripts/package-runtime.py",
-    "test:types": "tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts types/motion-clock.d.ts types/answer.d.ts",
+    "test:types": "tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts types/motion-clock.d.ts types/answer.d.ts types/answer-session.d.ts",
     "test:integration-browser": "python3 tests/svg-integration-browser.py",
     "test:comparison-browser": "python3 tests/comparison-browser.py",
     "test:playback": "python3 tests/playback-browser.py",
@@ -53,7 +54,7 @@
     "test:motion-density": "node tests/motion-density.browser.cjs",
     "test:cms-receipts": "node --test tests/cms-receipts.browser.cjs",
     "test:cms-page": "node --test tests/cms-page.browser.cjs",
-    "test:answer": "node --test tests/answer-stream.browser.cjs tests/answer-preview.browser.cjs"
+    "test:answer": "node --test --test-concurrency=1 tests/answer-stream.browser.cjs tests/answer-preview.browser.cjs tests/answer-session.browser.cjs tests/answer-session-preview.browser.cjs"
   },
   "engines": {
     "node": ">=20"

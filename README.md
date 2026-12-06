@@ -61,3 +61,7 @@
 ### 受控串流回答呈現元件（V2.13 基線擴充候選）
 
 領用及契約見 [ANSWER-INTEGRATION.md](ANSWER-INTEGRATION.md)，本機互動預覽見 [examples/controlled-answer.html](examples/controlled-answer.html)。不建立 AI API，不計入既有 459 項 catalog，正式整合另驗。
+
+### 多輪問答會話呈現（V2.14 第二批候選）
+
+[領用契約](ANSWER-SESSION-INTEGRATION.md) · [本機互動預覽](examples/controlled-answer-session.html)。沿用 PDSAnswer，權威會話、回饋、來源與配額由應用層提供；不是正式 API 或新增帳務系統。

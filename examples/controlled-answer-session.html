@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDS 多輪問答｜本機互動驗證</title><link rel="stylesheet" href="../pds.css"><link rel="stylesheet" href="../styles/pds-answer.css"><link rel="stylesheet" href="../styles/pds-answer-session.css"></head>
+<body><main style="max-width:760px;margin:auto;padding:12px;display:grid;gap:14px"><h1>PDS 多輪問答</h1><p>本機合成測試資料，非正式文化知識、實際帳戶額度或 AI 回答。不會連網。</p><div class="u-inline"><button class="u-btn secondary" id="theme">深淺模式</button><button class="u-btn secondary" id="motion">動效開關</button><button class="u-btn secondary" id="switch">切換測試會話</button><button class="u-btn secondary" id="limit">模擬配額受限</button><button class="u-btn secondary" id="revoke">撤銷會話</button></div><div id="session"></div><p id="event" role="status"></p></main>
+<script src="../pds-answer.js"></script><script src="../pds-answer-session.js"></script><script>
+const doc=document.documentElement,notice=document.querySelector('#event');let index=0,revision=0,turns=[],scopeToken=null,remainingTurns=3,generation='allowed';
+const source={id:'fixture',title:'本機測試來源（非文化資料）',version:'fixture-v1'};
+const make=(id,prompt,answer,requestId=null)=>({id,version:'fixture-v1',prompt,answer,sources:[source],feedback:null,canFeedback:true,requestId});
+function snapshot(){if(scopeToken)handle.update({scopeToken,revision:revision++,generation,remainingTurns,turns,suggestions:['查看會話測試','查看來源呈現測試']})}
+const handle=PDSAnswerSession.mount(document.querySelector('#session'),{
+ onRequest:r=>{let seq=0,timer;const pieces=['這是本機合成回答。',' 未呼叫 AI 或正式 API。',' 來源也只是測試資料。'];const tick=()=>{if(r.signal.aborted||scopeToken!==r.scopeToken)return;
+  if(seq<pieces.length){handle.apply({...r,type:'delta',seq:seq+1,text:pieces[seq++]});timer=setTimeout(tick,180);return}
+  if(!handle.apply({...r,type:'complete',seq:seq+1,text:pieces.join(''),sources:[source]}))return;
+  timer=setTimeout(()=>{if(r.signal.aborted||scopeToken!==r.scopeToken)return;turns=[...turns,make('fixture-'+index+'-'+revision,r.prompt,pieces.join(''),r.requestId)];remainingTurns=Math.max(0,remainingTurns-1);if(!remainingTurns)generation='limited';snapshot()},500);
+ };timer=setTimeout(tick,100);r.signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})},
+ onCancel:r=>notice.textContent='本機停止事件已接收。',
+ onSource:r=>notice.textContent='來源導覽事件：'+r.source.id+' / '+r.source.version,
+ onSearch:r=>notice.textContent='站內搜尋事件：'+r.query,
+ onFeedback:r=>{const timer=setTimeout(()=>{if(r.signal.aborted||scopeToken!==r.scopeToken)return;if(!handle.resolveFeedback({...r,ok:true}))return;turns=turns.map(t=>t.id===r.turnId?{...t,feedback:r.value}:t);snapshot()},400);r.signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})}
+});
+function activate(){scopeToken=handle.activate('fixture-session-'+(++index));revision=0;remainingTurns=3;generation='allowed';turns=[make('initial-'+index,'測試會話 '+index,'這是已核驗狀態的本機合成 fixture，並非真實文化資料。')];snapshot();notice.textContent='已切換本機測試會話。'}
+document.querySelector('#theme').onclick=()=>doc.dataset.theme=doc.dataset.theme==='dark'?'light':'dark';document.querySelector('#motion').onclick=()=>doc.dataset.pdsMotion=doc.dataset.pdsMotion==='off'?'full':'off';document.querySelector('#switch').onclick=activate;document.querySelector('#limit').onclick=()=>{if(scopeToken){generation='limited';remainingTurns=0;snapshot()}};document.querySelector('#revoke').onclick=()=>{handle.revoke();scopeToken=null;turns=[];notice.textContent='已清除本機會話。'};activate();
+</script></body></html>

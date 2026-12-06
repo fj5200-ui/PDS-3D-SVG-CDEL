@@ -1,0 +1,67 @@
+{
+  "suite": "answer-session-file-preview",
+  "checks": [
+    {
+      "name": "initial fixture one history turn",
+      "passed": true
+    },
+    {
+      "name": "suggestion only fills draft",
+      "passed": true
+    },
+    {
+      "name": "complete answer awaits authoritative history",
+      "passed": true
+    },
+    {
+      "name": "next turn reconciled once and quota refreshed",
+      "passed": true
+    },
+    {
+      "name": "fixture feedback authoritative",
+      "passed": true
+    },
+    {
+      "name": "touch theme",
+      "passed": true
+    },
+    {
+      "name": "touch motion mode",
+      "passed": true
+    },
+    {
+      "name": "quota limited history retained",
+      "passed": true
+    },
+    {
+      "name": "fallback search event",
+      "passed": true
+    },
+    {
+      "name": "switch removes previous content",
+      "passed": true
+    },
+    {
+      "name": "revoke no visible history",
+      "passed": true
+    },
+    {
+      "name": "mobile layout fits",
+      "passed": true
+    },
+    {
+      "name": "zero HTTP requests",
+      "passed": true
+    },
+    {
+      "name": "zero JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

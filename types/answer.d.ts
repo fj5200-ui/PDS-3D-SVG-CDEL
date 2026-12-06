@@ -12,8 +12,8 @@ export interface PDSAnswerOptions {
  onSearch?:(query:string)=>void|Promise<void>;
 }
 export interface PDSAnswerHandle {
- element:HTMLElement; request(prompt:string):string|false;apply(event:PDSAnswerEvent):boolean;stop():boolean;reset():boolean;setEnabled(value:boolean):boolean;
- getState():{phase:'idle'|'streaming'|'complete'|'failed'|'cancelled'|'unavailable';enabled:boolean;requestId:string|null;text:string;sources:PDSAnswerSource[];sequence:number};
+ element:HTMLElement; request(prompt:string):string|false;setDraft(prompt:string):boolean;setSubmissionBlocked(value:boolean):boolean;apply(event:PDSAnswerEvent):boolean;stop():boolean;reset():boolean;setEnabled(value:boolean):boolean;
+ getState():{phase:'idle'|'streaming'|'complete'|'failed'|'cancelled'|'unavailable';enabled:boolean;submissionBlocked:boolean;requestId:string|null;text:string;sources:PDSAnswerSource[];sequence:number};
  dispose():void;
 }
 declare global {interface Window {PDSAnswer:{mount(host:HTMLElement,options?:PDSAnswerOptions):PDSAnswerHandle}}}

@@ -1,0 +1,65 @@
+{
+  "baseline": "3fbe0bced82f937c030b71cf685fe1a029fd20df",
+  "packageVersion": "2.13.0-rc.1",
+  "candidate": "V2.14 second batch",
+  "browserSuites": {
+    "answer-session": {
+      "checks": 216,
+      "passed": 216,
+      "browser": "159.0.8154.6",
+      "pageErrors": 0,
+      "externalRequests": 0
+    },
+    "answer-session-preview": {
+      "checks": 14,
+      "passed": 14,
+      "browser": "159.0.8154.6",
+      "pageErrors": 0,
+      "externalRequests": 0
+    },
+    "answer-stream": {
+      "checks": 122,
+      "passed": 122,
+      "browser": "159.0.8154.6",
+      "pageErrors": 0,
+      "externalRequests": 0
+    },
+    "answer-preview": {
+      "checks": 11,
+      "passed": 11,
+      "browser": "159.0.8154.6",
+      "pageErrors": 0,
+      "externalRequests": 0
+    }
+  },
+  "nodeTests": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 1
+  },
+  "typeScriptStrict": "passed",
+  "adapterCheck": "passed",
+  "build": {
+    "passed": true,
+    "existingCatalog": 459,
+    "ui": 175,
+    "svgItems": 250,
+    "motion": 32,
+    "media": 2,
+    "htmlBytes": 7533309
+  },
+  "assetPreservation": {
+    "trackedSvgFiles": 2105,
+    "gitBlobHashesEqualToBaseline": true,
+    "sha256InventoryDigest": "665c601882e37d8eecfe0f71b80316b3e9d4533e4b1bdfcf6b900d46f6a2087b"
+  },
+  "blockedTests": {
+    "test_assets.py": "lxml missing in available validation container; host also lacks lxml",
+    "test_buttons.py": "not executed after test_assets.py stopped; requires lxml"
+  },
+  "limitations": [
+    "No actual paint FPS, real API/rights/identity or billing, cross-browser or full integration acceptance.",
+    "New adapter not counted in catalog, no production or Beta deployment.",
+    "Host build initially failed because Node absent; rebuilt successfully using isolated existing container."
+  ]
+}
