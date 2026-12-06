@@ -1,0 +1,125 @@
+
+> @pds/3d-svg-motion@2.9.1-rc.1 build:adapter
+> node scripts/build-integration.cjs
+
+Built pds-integrate.js from src/integration.ts; JavaScript syntax passed. No tsc type check was performed.
+(node:20) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @pds/3d-svg-motion@2.9.1-rc.1 test:depth-interaction
+> node --test tests/depth-interaction.browser.cjs
+
+mouse entrance starts two decorative tracks true
+focus transfer does not stack frame tracks true
+explicit preview cancels the previous frame owner and owns exactly two new tracks true
+touch entrance cannot restart decorative preview true
+card disposal releases all motion groups true
+light card focus indicator remains inside clipping bounds true
+dark card focus indicator remains inside clipping bounds true
+avatar preview animates trim only true
+outer off wins across closed shadow and portaled picker true
+picker initially matches scoped dark theme true
+open picker follows theme changes without closing or losing selection true
+removing ancestor restriction restores scoped full policy true
+dynamic ancestor reduced policy reaches open portal true
+reduced dialog closes with focus restored inside closed shadow true
+shadow removal automatically disposes mount and portal true
+light 320 drawer entry uses native motion true
+light 320 drawer fits viewport true
+light 320 drawer restores trigger focus true
+light 1200 drawer entry uses native motion true
+light 1200 drawer fits viewport true
+light 1200 drawer restores trigger focus true
+dark 320 drawer entry uses native motion true
+dark 320 drawer fits viewport true
+dark 320 drawer restores trigger focus true
+dark 1200 drawer entry uses native motion true
+dark 1200 drawer fits viewport true
+dark 1200 drawer restores trigger focus true
+light card-image narrow long labels clear scaled corner true
+light card-horizontal narrow long labels clear scaled corner true
+light button-primary idle stripe hidden and non-intercepting true
+light button-primary keyboard press stripe true
+light button-primary key release clears stripe true
+light button-secondary idle stripe hidden and non-intercepting true
+light button-secondary keyboard press stripe true
+light button-secondary key release clears stripe true
+light button-outline idle stripe hidden and non-intercepting true
+light button-outline keyboard press stripe true
+light button-outline key release clears stripe true
+light button-danger idle stripe hidden and non-intercepting true
+light button-danger keyboard press stripe true
+light button-danger key release clears stripe true
+light tabs-underline initial selected stripe only true
+light tabs-underline keyboard selection and roving focus true
+light tabs-underline real touch selection no stale stripe true
+light tabs-underline Home returns first tab true
+light tabs-pill initial selected stripe only true
+light tabs-pill keyboard selection and roving focus true
+light tabs-pill real touch selection no stale stripe true
+light tabs-pill Home returns first tab true
+light tabs-card initial selected stripe only true
+light tabs-card keyboard selection and roving focus true
+light tabs-card real touch selection no stale stripe true
+light tabs-card Home returns first tab true
+light tabs-icon initial selected stripe only true
+light tabs-icon keyboard selection and roving focus true
+light tabs-icon real touch selection no stale stripe true
+light tabs-icon Home returns first tab true
+light tabs-scroll initial selected stripe only true
+light tabs-scroll keyboard selection and roving focus true
+light tabs-scroll real touch selection no stale stripe true
+light tabs-scroll Home returns first tab true
+light tabs-vertical initial selected stripe only true
+light tabs-vertical keyboard selection and roving focus true
+light tabs-vertical real touch selection no stale stripe true
+light tabs-vertical Home returns first tab true
+dark card-image narrow long labels clear scaled corner true
+dark card-horizontal narrow long labels clear scaled corner true
+dark button-primary idle stripe hidden and non-intercepting true
+dark button-primary keyboard press stripe true
+dark button-primary key release clears stripe true
+dark button-secondary idle stripe hidden and non-intercepting true
+dark button-secondary keyboard press stripe true
+dark button-secondary key release clears stripe true
+dark button-outline idle stripe hidden and non-intercepting true
+dark button-outline keyboard press stripe true
+dark button-outline key release clears stripe true
+dark button-danger idle stripe hidden and non-intercepting true
+dark button-danger keyboard press stripe true
+dark button-danger key release clears stripe true
+dark tabs-underline initial selected stripe only true
+dark tabs-underline keyboard selection and roving focus true
+dark tabs-underline real touch selection no stale stripe true
+dark tabs-underline Home returns first tab true
+dark tabs-pill initial selected stripe only true
+dark tabs-pill keyboard selection and roving focus true
+dark tabs-pill real touch selection no stale stripe true
+dark tabs-pill Home returns first tab true
+dark tabs-card initial selected stripe only true
+dark tabs-card keyboard selection and roving focus true
+dark tabs-card real touch selection no stale stripe true
+dark tabs-card Home returns first tab true
+dark tabs-icon initial selected stripe only true
+dark tabs-icon keyboard selection and roving focus true
+dark tabs-icon real touch selection no stale stripe true
+dark tabs-icon Home returns first tab true
+dark tabs-scroll initial selected stripe only true
+dark tabs-scroll keyboard selection and roving focus true
+dark tabs-scroll real touch selection no stale stripe true
+dark tabs-scroll Home returns first tab true
+dark tabs-vertical initial selected stripe only true
+dark tabs-vertical keyboard selection and roving focus true
+dark tabs-vertical real touch selection no stale stripe true
+dark tabs-vertical Home returns first tab true
+reduced mode retains tab state without depth animation true
+no browser errors true
+✔ scoped depth, dialog and touch lifecycle (7585.727905ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8268.335

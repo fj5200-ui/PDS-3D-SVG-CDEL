@@ -106,6 +106,12 @@ for (const handle of [light,dark]) handle.resume();
 
 `getStats().lifecycleRoots` 為目前共用的 DOM 生命週期 observer root 數。純文字更新不造成拓撲重掃；有元素移動、刪除或插槽異動時重新核對。有 owner 的頁面必須在框架卸載時仍明確呼叫 dispose()/cancel()/stop()，不能只依賴自動清理。
 
+### V2.9.1 RC1 3D 裝飾與 portal 範圍
+
+Integration adapter 2.9.1 保留 mountComponent/mountMotion/mountSVG 及 handle 呼叫介面，祖先的 off/reduced 不可被內層 full 放寬。已知掛載元素的 physical/composed ancestry 納入監聽，卸載後清理；直接呼叫低階 `PDSComponents.bind` 仍應明確呼叫 dispose。ShadowRoot 內由宿主採用既有 PDS CSS（樣式不會自動穿透 shadow boundary）。
+
+卡片的 hover/focus 裝飾不搶占執行中或已暫停的手動預覽；明確預覽先取消舊裝飾 owner。中心頭像不動畫。portal picker 開啟後同步原控制項的 theme/motion scope，正常關閉還原觸發器焦點；移除掛載時同步清理，避免已移除控制項被聚焦。開啟中跨根移動、多 portal 疊加及 closed shadow 外部無參照的 slot 尚未全面驗證。
+
 增量整合可視需求載入 `styles/pds-theme-comparison.css`（完整 `pds.css` 已含）；詳情的並列展示由 catalog 提供，不會將其自動接入正式路由。
 
 ## 4. 共用動效 clock

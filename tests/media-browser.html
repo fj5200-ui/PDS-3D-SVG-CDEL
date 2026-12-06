@@ -405,6 +405,16 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-business-practice [hidden],.pds-business-chat [hidden]{display:none!important}
 @media(max-width:600px){.pds-brand-mark{width:36px;height:36px}.pds-practice-reference,.pds-record-panel,.pds-chat-voice{padding:8px}.pds-cue{font-size:13px}.pds-notify-row{padding:8px}.pds-notify-row button{padding-left:6px;padding-right:6px}}
 
+/* V2.9.1: keep the 3D trim in its own visual layer. Reserve the full
+   scaled corner footprint and do not lift cards on touch/reduced motion. */
+.pds-cultural-card .copy{isolation:isolate;padding-inline-end:44px;overflow-wrap:anywhere}
+.pds-cultural-card .copy>:not(.pds-corner){position:relative;z-index:1;min-width:0}
+.pds-cultural-card:hover{transform:none}
+.pds-cultural-card:focus-within{outline:1px solid var(--pds-focus);outline-offset:-1px}
+@media(hover:hover) and (pointer:fine){.pds-cultural-card:hover{transform:translateY(-2px)}}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-cultural-card:hover{transform:none!important}
+@media(prefers-reduced-motion:reduce){.pds-cultural-card:hover{transform:none!important}}
+
 body{font:16px/1.55 system-ui;margin:24px auto;padding:0 16px;max-width:860px}main{max-width:480px}#run{padding:12px 18px;min-height:44px;margin-bottom:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px}pds-audio-player,pds-video-player{margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px;border-radius:10px}h1{font-size:24px}</style></head><body><h1>PDS 2.1 媒體瀏覽器實測</h1><p>測試將實際播放隨附的測試音訊與抽象影片。音訊不是族語；結果依此瀏覽器實際行為產生。</p><button id="run" disabled>載入媒體中…</button><main><pds-audio-player id="audio"></pds-audio-player><pds-video-player id="video" muted></pds-video-player></main><pre id="result" role="status">尚未執行。</pre><script>/* PDS Motion Clock 2.6.0 — dependency-free, opt-in 60 Hz animation ownership.
  * Measures JavaScript callbacks/updates, NOT compositor or painted-frame FPS.
  * Native Animation objects are never patched. Use the returned handle for

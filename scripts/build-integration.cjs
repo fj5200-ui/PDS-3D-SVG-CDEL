@@ -16,7 +16,7 @@ const { stripTypeScriptTypes } = require('node:module');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'src', 'integration.ts'), 'utf8');
 const stripped = stripTypeScriptTypes(source, { mode: 'strip' }).replace(/^export /gm, '').replace(/[ \t]+$/gm, '');
-const output = '/* PDS integration adapter 2.8.0. Generated from src/integration.ts using Node stripTypeScriptTypes. */\n' +
+const output = '/* PDS integration adapter 2.9.1. Generated from src/integration.ts using Node stripTypeScriptTypes. */\n' +
   '(function(root){\n"use strict";\n' + stripped +
   '\nif(typeof module==="object"&&module.exports){module.exports={createIntegration,mountComponent,mountMotion,mountSVG};}' +
   'else if(!root.PDSIntegrate){root.PDSIntegrate=createIntegration(root);}\n' +

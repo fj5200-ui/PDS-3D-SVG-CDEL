@@ -1,4 +1,4 @@
-/** PDS 3D SVG V2.8 integration adapter. No framework/runtime dependency.
+/** PDS 3D SVG V2.9.1 integration adapter. No framework/runtime dependency.
  * Use createIntegration(window), or the browser UMD global PDSIntegrate.
  * SVG input is SVG text from the bundled package, never a URL to fetch.
  */
@@ -52,7 +52,7 @@ export interface RuntimeEnvironment {
   PDSMotionClock?: ClockRuntime;
 }
 export interface IntegrationAPI {
-  readonly version: '2.8.0';
+  readonly version: '2.9.1';
   mountComponent(host: HTMLElement, id: string, options?: MountOptions): ComponentHandle;
   mountMotion(host: HTMLElement, id: string, options?: MotionOptions): MotionHandle;
   mountSVG(host: HTMLElement, svgSource: string, options?: SVGOptions): MotionHandle;
@@ -81,24 +81,65 @@ function escapeRE(value: string): string { return value.replace(/[.*+?^${}()|[\]
 export function createIntegration(env: RuntimeEnvironment): IntegrationAPI {
   if (!env?.document) throw new TypeError('A browser document is required.');
   const doc = env.document;
-  const mounted = new Map<HTMLElement, { seenConnected: boolean; dispose: () => void }>();
-  let detachObserver: MutationObserver | undefined;
-  function watch(element: HTMLElement, dispose: () => void) {
+  // A document observer cannot see a mount removed inside a shadow root.
+  // Share one topology observer per relevant root, independent of animation state.
+  type MountRecord = { seenConnected: boolean; dispose: () => void; update: () => void; roots: Set<Node> };
+  const mounted = new Map<HTMLElement, MountRecord>();
+  const rootObservers = new Map<Node, { observer: MutationObserver; count: number }>();
+  const parent = (node: Node): Node | null =>
+    (node as Element).assignedSlot || node.parentNode || (node as ShadowRoot).host || null;
+  function ancestry(start: Node | null): Element[] {
+    const result: Element[] = [];
+    for (let node = start; node; node = parent(node)) if (node.nodeType === 1) result.push(node as Element);
+    return result;
+  }
+  function rootsFor(element: HTMLElement): Set<Node> {
+    const roots = new Set<Node>([doc.documentElement]);
+    for (let node: Node | null = element; node; node = parent(node)) {
+      let root = node.getRootNode?.() as ShadowRoot | undefined;
+      while (root?.host && !roots.has(root)) { roots.add(root); root = root.host.getRootNode?.() as ShadowRoot; }
+    }
+    return roots;
+  }
+  function releaseRoot(root: Node) {
+    const item = rootObservers.get(root);
+    if (item && --item.count === 0) { item.observer.disconnect(); root.removeEventListener?.('slotchange', topologyChanged); rootObservers.delete(root); }
+  }
+  function refreshRoots(element: HTMLElement, record: MountRecord) {
     if (!env.MutationObserver) return;
-    mounted.set(element, { seenConnected: element.isConnected, dispose });
-    if (!detachObserver) {
-      detachObserver = new env.MutationObserver(() => {
-        for (const [node, record] of mounted) {
-          if (node.isConnected) record.seenConnected = true;
-          else if (record.seenConnected) record.dispose();
-        }
-      });
-      detachObserver.observe(doc.documentElement, { childList: true, subtree: true });
+    const roots = rootsFor(element);
+    for (const root of roots) {
+      if (record.roots.has(root)) continue;
+      let item = rootObservers.get(root);
+      if (!item) {
+        const observer = new env.MutationObserver(topologyChanged);
+        observer.observe(root, {childList:true,subtree:true,attributes:true,attributeFilter:['slot','name']});
+        root.addEventListener?.('slotchange', topologyChanged);
+        item = {observer,count:0}; rootObservers.set(root,item);
+      }
+      item.count++;
+    }
+    for (const root of record.roots) if (!roots.has(root)) releaseRoot(root);
+    record.roots = roots;
+  }
+  function topologyChanged(records: MutationRecord[] | Event) {
+    if (Array.isArray(records) && records.length && !records.some(record =>
+      record.type === 'attributes' || [...Array.from(record.addedNodes),...Array.from(record.removedNodes)].some(node => node.nodeType === 1 || node.nodeType === 11))) return;
+    for (const [node, record] of Array.from(mounted)) {
+      if (node.isConnected) { record.seenConnected = true; refreshRoots(node,record); record.update(); }
+      else if (record.seenConnected) record.dispose();
     }
   }
+  function watch(element: HTMLElement, dispose: () => void, update: () => void) {
+    if (!env.MutationObserver) return;
+    const record: MountRecord = { seenConnected: element.isConnected, dispose, update, roots: new Set() };
+    mounted.set(element, record); refreshRoots(element,record);
+  }
   function unwatch(element: HTMLElement) {
+    const record = mounted.get(element);
+    if (!record) return;
     mounted.delete(element);
-    if (!mounted.size) { detachObserver?.disconnect(); detachObserver = undefined; }
+    for (const root of record.roots) releaseRoot(root);
   }
 
   const clock = () => {
@@ -133,15 +174,42 @@ export function createIntegration(env: RuntimeEnvironment): IntegrationAPI {
     function effectiveMode(): 'full' | 'reduced' | 'off' {
       const globalMode = env.PDSMotionClock?.getStats().effectiveMode ?? 'full';
       if (globalMode === 'off' || mode === 'off') return 'off';
-      if (globalMode === 'reduced' || mode === 'reduced' || (mode === 'system' && motionMedia?.matches)) return 'reduced';
-      return 'full';
+      let effective: 'full' | 'reduced' = globalMode === 'reduced' || mode === 'reduced' || (mode === 'system' && motionMedia?.matches) ? 'reduced' : 'full';
+      for (const ancestor of ancestry(parent(element) || host)) {
+        const value = ancestor.getAttribute('data-pds-motion');
+        if (value === 'off') return 'off';
+        if (value === 'reduced' || ancestor.classList?.contains?.('reduced')) effective = 'reduced';
+      }
+      return effective;
     }
+    let lastMode: 'full' | 'reduced' | 'off' | undefined;
     function applyMode() {
       const effective = effectiveMode();
+      if (lastMode === effective) return;
+      lastMode = effective;
       element.dataset.pdsMotion = effective;
       element.classList.toggle('reduced', effective !== 'full');
       onMode.forEach(fn => fn());
+      // Component preview/hover effects are decorative. Do not clean up
+      // essential media subscriptions merely because motion is reduced.
+      if (effective !== 'full') for (const animation of element.getAnimations?.({subtree:true}) || []) {
+        if (animation.id !== 'pds-depth-preview') continue;
+        (animation as Animation & {pdsHandle?: ClockHandle}).pdsHandle?.cancel();
+        animation.finished.catch(() => {}); animation.cancel();
+      }
     }
+    let ancestorObserver: MutationObserver | undefined, observedAncestors: Element[] = [];
+    function updateAncestors() {
+      const next = ancestry(parent(element) || host);
+      if (env.MutationObserver && (next.length !== observedAncestors.length || next.some((node,i) => node !== observedAncestors[i]))) {
+        ancestorObserver?.disconnect();
+        ancestorObserver = new env.MutationObserver(applyMode);
+        for (const node of next) ancestorObserver.observe(node,{attributes:true,attributeFilter:['class','data-pds-motion']});
+        observedAncestors = next;
+      }
+      applyMode();
+    }
+    cleanups.push(() => { ancestorObserver?.disconnect(); observedAncestors=[]; });
     function listenMedia(media: MediaQueryList | undefined, callback: () => void) {
       if (!media) return;
       if (media.addEventListener) {
@@ -160,7 +228,7 @@ export function createIntegration(env: RuntimeEnvironment): IntegrationAPI {
     const scope = {
       element, prefix, active, applyTheme, effectiveMode, onMode, cleanups,
       get disposed() { return disposed; },
-      attach() { host.appendChild(element); applyTheme(); watch(element, scope.dispose); },
+      attach() { host.appendChild(element); applyTheme(); updateAncestors(); watch(element, scope.dispose, updateAncestors); },
       setTheme(value: Theme) { active(); theme = validTheme(value); applyTheme(); },
       dispose() {
         if (disposed) return;
@@ -437,7 +505,7 @@ export function createIntegration(env: RuntimeEnvironment): IntegrationAPI {
       return handle;
     } catch (error) { scope.dispose(); throw error; }
   }
-  return { version: '2.8.0', mountComponent, mountMotion, mountSVG };
+  return { version: '2.9.1', mountComponent, mountMotion, mountSVG };
 }
 
 let defaultAPI: IntegrationAPI | undefined;

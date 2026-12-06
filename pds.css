@@ -404,3 +404,13 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-notify-row{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 2px 0 var(--pds-lo)}.pds-notify-row[data-read=false]{border-left:3px solid var(--pds-focus)}.pds-notify-row>div{min-width:0;flex:1;overflow-wrap:anywhere}.pds-notify-row p{margin:4px 0;font-size:13px}.pds-notify-row button{flex:none;white-space:normal;max-width:45%;font-size:12px}
 .pds-business-practice [hidden],.pds-business-chat [hidden]{display:none!important}
 @media(max-width:600px){.pds-brand-mark{width:36px;height:36px}.pds-practice-reference,.pds-record-panel,.pds-chat-voice{padding:8px}.pds-cue{font-size:13px}.pds-notify-row{padding:8px}.pds-notify-row button{padding-left:6px;padding-right:6px}}
+
+/* V2.9.1: keep the 3D trim in its own visual layer. Reserve the full
+   scaled corner footprint and do not lift cards on touch/reduced motion. */
+.pds-cultural-card .copy{isolation:isolate;padding-inline-end:44px;overflow-wrap:anywhere}
+.pds-cultural-card .copy>:not(.pds-corner){position:relative;z-index:1;min-width:0}
+.pds-cultural-card:hover{transform:none}
+.pds-cultural-card:focus-within{outline:1px solid var(--pds-focus);outline-offset:-1px}
+@media(hover:hover) and (pointer:fine){.pds-cultural-card:hover{transform:translateY(-2px)}}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-cultural-card:hover{transform:none!important}
+@media(prefers-reduced-motion:reduce){.pds-cultural-card:hover{transform:none!important}}
