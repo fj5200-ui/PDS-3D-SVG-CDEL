@@ -37,7 +37,15 @@ export interface SharedInputHandle{
   readonly state:SharedInputState;readonly disposed:boolean;
   setState(patch:Partial<SharedInputState>):boolean;dispose():void;
 }
-export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle};
+export type SharedCardVariant='image'|'horizontal'|'feature'|'person'|'media'|'event';
+export interface SharedCardState{title:string;description:string;actionLabel?:string;busy?:boolean;disabled?:boolean}
+export type SharedCardOptions={title:string;description?:string;variant?:SharedCardVariant}&({onAction(event:MouseEvent):void;actionLabel:string;busy?:boolean;disabled?:boolean}|{onAction?:never;actionLabel?:never;busy?:never;disabled?:never});
+export interface SharedCardHandle{
+  readonly element:HTMLElement;readonly media:HTMLElement;readonly button:HTMLButtonElement|null;
+  readonly state:SharedCardState;readonly disposed:boolean;
+  setState(patch:Partial<SharedCardState>):boolean;dispose():void;
+}
+export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle};
 declare global{
   const PDSComponents:SharedComponentsRuntime;
   interface Window{PDSComponents:SharedComponentsRuntime}

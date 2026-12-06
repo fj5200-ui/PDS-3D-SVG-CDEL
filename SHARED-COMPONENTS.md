@@ -68,3 +68,19 @@ h.dispose();
     // route unmount: h.dispose()
 
 固定 variant、name、autocomplete、maxLength 變更時以原值卸載重掛；不提供假 API、模擬驗證成功或自動提交。
+
+## 共用 Card primitive（V2.18）
+
+六個既有圖冊 ID（card-image、card-horizontal、card-feature、card-person、card-media、card-event）共用 cardFrame() 與既有 edgeCorner()；不增展示 ID、不改 SVG 或文化核定標記。variant 分別為 image、horizontal、feature、person、media、event。卡片為 article，標題以 aria-labelledby 關聯；標題與描述永遠以純文字渲染，不接受 HTML。立體底緣、高光、陰影、對角框與動效由共用 CSS 控制；對角框與文字保留安全間距，觸控及 reduced/off 動效不抬升。
+
+    const h = PDSComponents.mountCard(host, {
+      variant: 'horizontal', title: '文化資料', description: '已授權內容',
+      actionLabel: '查看內容',
+      onAction() { openVerifiedRecord(); }
+    });
+    h.media.append(approvedImageElement);
+    h.setState({busy:true});
+    h.setState({busy:false});
+    // route unmount: h.dispose()
+
+media slot 由應用層放入經授權且可信的 DOM（圖片 alt 等由應用層提供），不得直接注入未清理 HTML；slot 主要用於展示媒體，不預設整卡可點擊。純展示卡省略 onAction 及 actionLabel/busy/disabled，action 欄位只在可操作卡有效。由應用層自行持有授權、導航、權威資料、非同步結果；元件不自動切換 busy、不假造 API 成功。variant 或有無 action 固定於掛載時，改變時保存資料後 dispose/remount。卸載前由應用層先回收自行掛入的複雜子元件。型別見 types/shared-tabs.d.ts。

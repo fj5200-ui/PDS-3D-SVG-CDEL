@@ -85,7 +85,7 @@ test('complete catalogue intake smoke regression', async () => {
   finally {
     await browser?.close();
     fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
-    fs.writeFileSync(path.join(root,'test-results/catalog-intake.json'),JSON.stringify(report,null,2)+'\n');
+    fs.writeFileSync(path.join(root,'test-results/catalog-intake-v'+report.version.split('.').slice(0,2).join('')+'.json'),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify({status:report.status,counts:report.counts,checks:report.checks.length,passed:report.checks.filter(x=>x.passed).length,errors:report.errors,requests:report.requests,failures:report.checks.filter(x=>!x.passed).slice(0,20)}));
   }
 });

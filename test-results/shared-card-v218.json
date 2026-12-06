@@ -1,0 +1,816 @@
+{
+  "version": "2.18.0-rc.1",
+  "base": "e063074255bb6fa275227178654214a4959d424e",
+  "suite": "shared-controlled-card",
+  "checks": [
+    {
+      "name": "light image safe content and media",
+      "passed": true
+    },
+    {
+      "name": "light image semantic association",
+      "passed": true
+    },
+    {
+      "name": "light image independent passive card",
+      "passed": true
+    },
+    {
+      "name": "light image reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "light image narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "light image layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "light image reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light image passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "light image touch intent once",
+      "passed": true
+    },
+    {
+      "name": "light image keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "light image controlled loading",
+      "passed": true
+    },
+    {
+      "name": "light image busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "light image external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "light image invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light image restores action",
+      "passed": true
+    },
+    {
+      "name": "light image disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light horizontal safe content and media",
+      "passed": true
+    },
+    {
+      "name": "light horizontal semantic association",
+      "passed": true
+    },
+    {
+      "name": "light horizontal independent passive card",
+      "passed": true
+    },
+    {
+      "name": "light horizontal reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "light horizontal narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "light horizontal layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "light horizontal reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light horizontal passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "light horizontal touch intent once",
+      "passed": true
+    },
+    {
+      "name": "light horizontal keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "light horizontal controlled loading",
+      "passed": true
+    },
+    {
+      "name": "light horizontal busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "light horizontal external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "light horizontal invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light horizontal restores action",
+      "passed": true
+    },
+    {
+      "name": "light horizontal disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light feature safe content and media",
+      "passed": true
+    },
+    {
+      "name": "light feature semantic association",
+      "passed": true
+    },
+    {
+      "name": "light feature independent passive card",
+      "passed": true
+    },
+    {
+      "name": "light feature reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "light feature narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "light feature layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "light feature reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light feature passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "light feature touch intent once",
+      "passed": true
+    },
+    {
+      "name": "light feature keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "light feature controlled loading",
+      "passed": true
+    },
+    {
+      "name": "light feature busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "light feature external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "light feature invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light feature restores action",
+      "passed": true
+    },
+    {
+      "name": "light feature disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light person safe content and media",
+      "passed": true
+    },
+    {
+      "name": "light person semantic association",
+      "passed": true
+    },
+    {
+      "name": "light person independent passive card",
+      "passed": true
+    },
+    {
+      "name": "light person reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "light person narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "light person layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "light person reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light person passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "light person touch intent once",
+      "passed": true
+    },
+    {
+      "name": "light person keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "light person controlled loading",
+      "passed": true
+    },
+    {
+      "name": "light person busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "light person external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "light person invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light person restores action",
+      "passed": true
+    },
+    {
+      "name": "light person disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light media safe content and media",
+      "passed": true
+    },
+    {
+      "name": "light media semantic association",
+      "passed": true
+    },
+    {
+      "name": "light media independent passive card",
+      "passed": true
+    },
+    {
+      "name": "light media reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "light media narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "light media layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "light media reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light media passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "light media touch intent once",
+      "passed": true
+    },
+    {
+      "name": "light media keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "light media controlled loading",
+      "passed": true
+    },
+    {
+      "name": "light media busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "light media external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "light media invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light media restores action",
+      "passed": true
+    },
+    {
+      "name": "light media disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light event safe content and media",
+      "passed": true
+    },
+    {
+      "name": "light event semantic association",
+      "passed": true
+    },
+    {
+      "name": "light event independent passive card",
+      "passed": true
+    },
+    {
+      "name": "light event reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "light event narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "light event layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "light event reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light event passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "light event touch intent once",
+      "passed": true
+    },
+    {
+      "name": "light event keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "light event controlled loading",
+      "passed": true
+    },
+    {
+      "name": "light event busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "light event external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "light event invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light event restores action",
+      "passed": true
+    },
+    {
+      "name": "light event disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark image safe content and media",
+      "passed": true
+    },
+    {
+      "name": "dark image semantic association",
+      "passed": true
+    },
+    {
+      "name": "dark image independent passive card",
+      "passed": true
+    },
+    {
+      "name": "dark image reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "dark image narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "dark image layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "dark image reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark image passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "dark image touch intent once",
+      "passed": true
+    },
+    {
+      "name": "dark image keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "dark image controlled loading",
+      "passed": true
+    },
+    {
+      "name": "dark image busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "dark image external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "dark image invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark image restores action",
+      "passed": true
+    },
+    {
+      "name": "dark image disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal safe content and media",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal semantic association",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal independent passive card",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal touch intent once",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal controlled loading",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal restores action",
+      "passed": true
+    },
+    {
+      "name": "dark horizontal disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark feature safe content and media",
+      "passed": true
+    },
+    {
+      "name": "dark feature semantic association",
+      "passed": true
+    },
+    {
+      "name": "dark feature independent passive card",
+      "passed": true
+    },
+    {
+      "name": "dark feature reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "dark feature narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "dark feature layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "dark feature reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark feature passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "dark feature touch intent once",
+      "passed": true
+    },
+    {
+      "name": "dark feature keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "dark feature controlled loading",
+      "passed": true
+    },
+    {
+      "name": "dark feature busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "dark feature external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "dark feature invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark feature restores action",
+      "passed": true
+    },
+    {
+      "name": "dark feature disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark person safe content and media",
+      "passed": true
+    },
+    {
+      "name": "dark person semantic association",
+      "passed": true
+    },
+    {
+      "name": "dark person independent passive card",
+      "passed": true
+    },
+    {
+      "name": "dark person reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "dark person narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "dark person layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "dark person reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark person passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "dark person touch intent once",
+      "passed": true
+    },
+    {
+      "name": "dark person keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "dark person controlled loading",
+      "passed": true
+    },
+    {
+      "name": "dark person busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "dark person external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "dark person invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark person restores action",
+      "passed": true
+    },
+    {
+      "name": "dark person disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark media safe content and media",
+      "passed": true
+    },
+    {
+      "name": "dark media semantic association",
+      "passed": true
+    },
+    {
+      "name": "dark media independent passive card",
+      "passed": true
+    },
+    {
+      "name": "dark media reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "dark media narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "dark media layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "dark media reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark media passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "dark media touch intent once",
+      "passed": true
+    },
+    {
+      "name": "dark media keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "dark media controlled loading",
+      "passed": true
+    },
+    {
+      "name": "dark media busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "dark media external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "dark media invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark media restores action",
+      "passed": true
+    },
+    {
+      "name": "dark media disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark event safe content and media",
+      "passed": true
+    },
+    {
+      "name": "dark event semantic association",
+      "passed": true
+    },
+    {
+      "name": "dark event independent passive card",
+      "passed": true
+    },
+    {
+      "name": "dark event reserved corner trim",
+      "passed": true
+    },
+    {
+      "name": "dark event narrow layout and touch target",
+      "passed": true
+    },
+    {
+      "name": "dark event layered visual depth",
+      "passed": true
+    },
+    {
+      "name": "dark event reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark event passive surface has no action",
+      "passed": true
+    },
+    {
+      "name": "dark event touch intent once",
+      "passed": true
+    },
+    {
+      "name": "dark event keyboard intent once",
+      "passed": true
+    },
+    {
+      "name": "dark event controlled loading",
+      "passed": true
+    },
+    {
+      "name": "dark event busy prevents action",
+      "passed": true
+    },
+    {
+      "name": "dark event external update and disabled",
+      "passed": true
+    },
+    {
+      "name": "dark event invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark event restores action",
+      "passed": true
+    },
+    {
+      "name": "dark event disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark and light material distinct",
+      "passed": true
+    },
+    {
+      "name": "detached lifecycle cleanup",
+      "passed": true
+    },
+    {
+      "name": "no runtime errors",
+      "passed": true
+    },
+    {
+      "name": "offline preview mounted",
+      "passed": true
+    },
+    {
+      "name": "offline action",
+      "passed": true
+    },
+    {
+      "name": "offline variant keeps busy",
+      "passed": true
+    },
+    {
+      "name": "offline controlled disabled",
+      "passed": true
+    },
+    {
+      "name": "offline preview disposal",
+      "passed": true
+    },
+    {
+      "name": "offline zero HTTP and errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

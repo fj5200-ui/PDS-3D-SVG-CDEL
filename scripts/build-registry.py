@@ -30,6 +30,7 @@ def build():
     supported={'tabs-underline','tabs-pill','tabs-card','tabs-scroll','tabs-vertical','segmented'}
     button_family={'button-primary':'primary','button-secondary':'secondary','button-outline':'outline','button-text':'ghost','button-icon':'square','button-loading':'primary','button-danger':'danger'}
     input_family={'input-text':'text','search-box':'search','textarea':'textarea'}
+    card_family={'card-image':'image','card-horizontal':'horizontal','card-feature':'feature','card-person':'person','card-media':'media','card-event':'event'}
     for x in read('ui-manifest.json'):
         note='本機互動示範；正式資料、事件、權限與狀態由 MAIN 接入。'
         if x['cat']=='Android 介面樣式':
@@ -74,6 +75,15 @@ def build():
             result[-1]['recipe']='PDSComponents.mountInput(host, { label, value, variant: '+json.dumps(variant)+', onChange })'
             result[-1]['note']+='；應用層持有正式值、驗證錯誤及搜尋結果；不含 demo 過濾、字數計算或 API。'
 
+        if x['id'] in card_family:
+            variant=card_family[x['id']]
+            result[-1]['reuse']={'family':'card','variant':variant,'template':'cardFrame() in pds-components.js','entrypoint':'PDSComponents.mountCard','status':'controlled-primitive'}
+            result[-1]['demoRecipe']=result[-1]['recipe']
+            result[-1]['demoEntrypoint']=result[-1]['entrypoint']
+            result[-1]['entrypoint']='PDSComponents.mountCard'
+            result[-1]['paths'].update(types='types/shared-tabs.d.ts',contract='SHARED-COMPONENTS.md')
+            result[-1]['recipe']='PDSComponents.mountCard(host, { title, description, variant: '+json.dumps(variant)+', actionLabel, onAction })'
+            result[-1]['note']+='；media slot 由應用層提供；資料、導航、授權及操作狀態由應用層持有。'
     for x in read('ui-motion-manifest.json'):
         result.append(entry(x,'motion','動效原型','PDSIntegrate.mountMotion',
             dict(asset=x['file'],runtime=x['runtime'],clock=x['clock']),

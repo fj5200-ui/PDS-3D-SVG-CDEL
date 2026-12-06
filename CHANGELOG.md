@@ -1,3 +1,9 @@
+# V2.18.0 RC1 — 2026-12-06
+
+- 六個既有內容 Card ID 共用 cardFrame() 與受控 mountCard()；獨立媒體 slot、純文字資料、可選原生 action 與載入/停用、卸載管理。保留示範 ID、文化標記、原 Logo 與全部 2,105 SVG。
+- 強化立體層次：實體底緣、內嵌高光、環境陰影、雙對角框保留區；六變體、深淺色、觸控及降低動效。正式資料及業務行為由 MAIN 提供。
+- Chromium 201 Card、51 ZIP、427 Tabs/Button/Input、922 圖冊掛卸載、38 Node 測試通過；strict TypeScript、adapter、離線建置通過。未量測實體 FPS 或正式產品接線，詳見 V2.18-HANDOFF.md。
+
 # V2.17.0 RC1 — 2026-12-06
 
 - 共用受控 Input primitive：原生 text/search/textarea、標籤、提示、錯誤、IME 組字事件、唯讀/停用及生命週期。3 個既有 ID 提供領用方式，不新增展示。

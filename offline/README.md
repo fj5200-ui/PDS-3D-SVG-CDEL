@@ -1,4 +1,6 @@
-最新 V2.17.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.17.0-RC1-offline.zip)。解壓開啟 index.html，新增共用 Input 三版型互動，保留 Button、Tabs、PAI/CMS 補充互動與既有圖冊。歷史 ZIP 保留。
+最新 V2.18.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.18.0-RC1-offline.zip)。解壓開啟 index.html，新增共用 Card 六版型立體受控預覽，保留既有 459 項＋2 個 PAI、Input、Button、Tabs、CMS 補充互動。收據見 ../test-results/offline-v218-build.json。歷史 ZIP 保留。
+
+歷史 V2.17.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.17.0-RC1-offline.zip)。解壓開啟 index.html，新增共用 Input 三版型互動，保留 Button、Tabs、PAI/CMS 補充互動與既有圖冊。歷史 ZIP 保留。
 
 最新 V2.16.0 RC1：[完整離線圖冊](PDS-3D-SVG-CDEL-V2.16.0-RC1-offline.zip)。解壓開啟 index.html，含共用 Button 與 Tabs、PAI/CMS 補充互動。歷史 ZIP 保留。
 

@@ -1,0 +1,398 @@
+{
+  "version": "2.18.0-rc.1",
+  "base": "e063074255bb6fa275227178654214a4959d424e",
+  "suite": "shared-controlled-input",
+  "checks": [
+    {
+      "name": "light text visible label literal",
+      "passed": true
+    },
+    {
+      "name": "light text label association",
+      "passed": true
+    },
+    {
+      "name": "light text no overflow / touch",
+      "passed": true
+    },
+    {
+      "name": "light text native semantics",
+      "passed": true
+    },
+    {
+      "name": "light text accepted keyboard input",
+      "passed": true
+    },
+    {
+      "name": "light text rejected input restores value",
+      "passed": true
+    },
+    {
+      "name": "light text composing not interrupted",
+      "passed": true
+    },
+    {
+      "name": "light text composition commits once",
+      "passed": true
+    },
+    {
+      "name": "light text error described and literal",
+      "passed": true
+    },
+    {
+      "name": "light text invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light text native readonly",
+      "passed": true
+    },
+    {
+      "name": "light text native disabled",
+      "passed": true
+    },
+    {
+      "name": "light text external clear",
+      "passed": true
+    },
+    {
+      "name": "light text reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light text disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light search visible label literal",
+      "passed": true
+    },
+    {
+      "name": "light search label association",
+      "passed": true
+    },
+    {
+      "name": "light search no overflow / touch",
+      "passed": true
+    },
+    {
+      "name": "light search native semantics",
+      "passed": true
+    },
+    {
+      "name": "light search accepted keyboard input",
+      "passed": true
+    },
+    {
+      "name": "light search rejected input restores value",
+      "passed": true
+    },
+    {
+      "name": "light search composing not interrupted",
+      "passed": true
+    },
+    {
+      "name": "light search composition commits once",
+      "passed": true
+    },
+    {
+      "name": "light search error described and literal",
+      "passed": true
+    },
+    {
+      "name": "light search invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light search native readonly",
+      "passed": true
+    },
+    {
+      "name": "light search native disabled",
+      "passed": true
+    },
+    {
+      "name": "light search external clear",
+      "passed": true
+    },
+    {
+      "name": "light search reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light search disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "light textarea visible label literal",
+      "passed": true
+    },
+    {
+      "name": "light textarea label association",
+      "passed": true
+    },
+    {
+      "name": "light textarea no overflow / touch",
+      "passed": true
+    },
+    {
+      "name": "light textarea native semantics",
+      "passed": true
+    },
+    {
+      "name": "light textarea accepted keyboard input",
+      "passed": true
+    },
+    {
+      "name": "light textarea rejected input restores value",
+      "passed": true
+    },
+    {
+      "name": "light textarea composing not interrupted",
+      "passed": true
+    },
+    {
+      "name": "light textarea composition commits once",
+      "passed": true
+    },
+    {
+      "name": "light textarea error described and literal",
+      "passed": true
+    },
+    {
+      "name": "light textarea invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "light textarea native readonly",
+      "passed": true
+    },
+    {
+      "name": "light textarea native disabled",
+      "passed": true
+    },
+    {
+      "name": "light textarea external clear",
+      "passed": true
+    },
+    {
+      "name": "light textarea reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light textarea disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark text visible label literal",
+      "passed": true
+    },
+    {
+      "name": "dark text label association",
+      "passed": true
+    },
+    {
+      "name": "dark text no overflow / touch",
+      "passed": true
+    },
+    {
+      "name": "dark text native semantics",
+      "passed": true
+    },
+    {
+      "name": "dark text accepted keyboard input",
+      "passed": true
+    },
+    {
+      "name": "dark text rejected input restores value",
+      "passed": true
+    },
+    {
+      "name": "dark text composing not interrupted",
+      "passed": true
+    },
+    {
+      "name": "dark text composition commits once",
+      "passed": true
+    },
+    {
+      "name": "dark text error described and literal",
+      "passed": true
+    },
+    {
+      "name": "dark text invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark text native readonly",
+      "passed": true
+    },
+    {
+      "name": "dark text native disabled",
+      "passed": true
+    },
+    {
+      "name": "dark text external clear",
+      "passed": true
+    },
+    {
+      "name": "dark text reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark text disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark search visible label literal",
+      "passed": true
+    },
+    {
+      "name": "dark search label association",
+      "passed": true
+    },
+    {
+      "name": "dark search no overflow / touch",
+      "passed": true
+    },
+    {
+      "name": "dark search native semantics",
+      "passed": true
+    },
+    {
+      "name": "dark search accepted keyboard input",
+      "passed": true
+    },
+    {
+      "name": "dark search rejected input restores value",
+      "passed": true
+    },
+    {
+      "name": "dark search composing not interrupted",
+      "passed": true
+    },
+    {
+      "name": "dark search composition commits once",
+      "passed": true
+    },
+    {
+      "name": "dark search error described and literal",
+      "passed": true
+    },
+    {
+      "name": "dark search invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark search native readonly",
+      "passed": true
+    },
+    {
+      "name": "dark search native disabled",
+      "passed": true
+    },
+    {
+      "name": "dark search external clear",
+      "passed": true
+    },
+    {
+      "name": "dark search reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark search disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "dark textarea visible label literal",
+      "passed": true
+    },
+    {
+      "name": "dark textarea label association",
+      "passed": true
+    },
+    {
+      "name": "dark textarea no overflow / touch",
+      "passed": true
+    },
+    {
+      "name": "dark textarea native semantics",
+      "passed": true
+    },
+    {
+      "name": "dark textarea accepted keyboard input",
+      "passed": true
+    },
+    {
+      "name": "dark textarea rejected input restores value",
+      "passed": true
+    },
+    {
+      "name": "dark textarea composing not interrupted",
+      "passed": true
+    },
+    {
+      "name": "dark textarea composition commits once",
+      "passed": true
+    },
+    {
+      "name": "dark textarea error described and literal",
+      "passed": true
+    },
+    {
+      "name": "dark textarea invalid patch atomic",
+      "passed": true
+    },
+    {
+      "name": "dark textarea native readonly",
+      "passed": true
+    },
+    {
+      "name": "dark textarea native disabled",
+      "passed": true
+    },
+    {
+      "name": "dark textarea external clear",
+      "passed": true
+    },
+    {
+      "name": "dark textarea reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark textarea disposal and isolation",
+      "passed": true
+    },
+    {
+      "name": "detached lifecycle cleanup",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    },
+    {
+      "name": "offline preview accepts input",
+      "passed": true
+    },
+    {
+      "name": "offline multiline transition",
+      "passed": true
+    },
+    {
+      "name": "offline error state",
+      "passed": true
+    },
+    {
+      "name": "offline external reset",
+      "passed": true
+    },
+    {
+      "name": "offline zero HTTP and errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

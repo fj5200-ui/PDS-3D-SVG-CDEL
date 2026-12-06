@@ -141,7 +141,8 @@ const chart=(kind='bars')=>kind==='line'?`<svg class="u-chart" viewBox="0 0 240 
 const edgeCorner=(side)=>`<svg class="pds-corner pds-corner-${side}" viewBox="0 0 84 72" aria-hidden="true" focusable="false"><g class="pds-corner-body" transform="translate(-49 -48)"><path d="M50 52H131V59H57V119H50Z" fill="var(--pds-lo)"/><path d="M50 49H131V56H57V116H50Z" fill="var(--red)"/><path d="M57 56H113V65H91V81H74V99H65V65H57Z" fill="var(--pds-thread-dark)"/><path d="M53 52H127 M53 56V112" stroke="var(--pds-thread-light)" stroke-width="1.6" stroke-dasharray="2 3" fill="none"/><polygon points="72,61 81,70 72,79 63,70" fill="var(--pds-thread-light)"/><polygon points="72,64 78,70 72,76 66,70" fill="var(--red)"/><polygon points="72,67 75,70 72,73 69,70" fill="#F2BD46"/></g></svg>`;
 const avatarTrim=()=>`<svg class="pds-avatar-trim" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="52" r="43" fill="none" stroke="var(--pds-lo)" stroke-width="10"/><circle class="pds-avatar-ring" cx="50" cy="49" r="43" fill="none" stroke="var(--red)" stroke-width="9"/><circle cx="50" cy="49" r="44" fill="none" stroke="var(--pds-thread-light)" stroke-width="1.5" stroke-dasharray="2 4"/>${Array.from({length:8},(_,i)=>{let a=i*Math.PI/4,x=50+43*Math.cos(a),y=49+43*Math.sin(a);return `<g class="pds-avatar-bead" transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><path d="M0 -6 6 0 0 6 -6 0Z" fill="var(--pds-thread-dark)"/><path d="M0 -4 4 0 0 4 -4 0Z" fill="var(--pds-thread-light)"/><path d="M0 -2 2 0 0 2 -2 0Z" fill="${i%2?'#F2BD46':'#3C59BE'}"/></g>`}).join('')}</svg>`;
 const avatar=(label,cls='mini-avatar')=>`<span class="${cls} pds-framed-avatar"><span class="pds-avatar-face">${label}</span>${avatarTrim()}</span>`;
-const tile=(title='文化探索',sub='文化內容 · 示範',style='')=>`<div class="u-content-card pds-cultural-card ${style}"><div class="thumb">${edgeCorner('tl')}<span class="motif">${diamond}</span><span class="thumb-caption">PINUYUMAYAN</span></div><div class="copy"><strong>${title}</strong><small>${sub}</small>${btn('探索內容','ghost')}${edgeCorner('br')}</div></div>`;
+const cardFrame=(style,media,copy,tag='div')=>`<${tag} class="u-content-card pds-cultural-card ${style}"><div class="thumb">${edgeCorner('tl')}${media}</div><div class="copy">${copy}${edgeCorner('br')}</div></${tag}>`;
+const tile=(title='文化探索',sub='文化內容 · 示範',style='')=>cardFrame(style,`<span class="motif">${diamond}</span><span class="thumb-caption">PINUYUMAYAN</span>`,`<strong>${title}</strong><small>${sub}</small>${btn('探索內容','ghost')}`);
 const label=(t,c)=>`<label class="u-field"><span>${t}</span>${c}</label>`;
 const input=(type='text',placeholder='輸入文字')=>`<input class="u-input" type="${type}" placeholder="${placeholder}">`;
 const select=(opts=['全部','文化','族語'])=>`<select class="u-input">${opts.map(n=>`<option>${n}</option>`).join('')}</select>`;
@@ -684,7 +685,49 @@ function mountInput(host,options){
     dispose(){if(!dead)dispose(root);}
   };
 }
-window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,markup:(id)=>items.find(x=>x.id===id)?.render()};
+// Shared content card: application owns media, action, data, navigation and permissions.
+const sharedCardVariants={image:'',horizontal:'horizontal',feature:'feature',person:'person',media:'media-tile',event:'event-tile'};
+let sharedCardSerial=0;
+function mountCard(host,options){
+  if(!host||host.nodeType!==1||!host.isConnected)throw new TypeError('A connected mount element is required');
+  const {variant='image',onAction}=options||{}, actionable=onAction!==undefined;
+  if(!Object.hasOwn(sharedCardVariants,variant)||(actionable&&typeof onAction!=='function'))throw new TypeError('Invalid card options');
+  const fields=new Set(['title','description',...(actionable?['actionLabel','busy','disabled']:[])]);
+  function validate(x){
+    if(typeof x.title!=='string'||!x.title.trim()||typeof x.description!=='string'||(actionable&&(typeof x.actionLabel!=='string'||!x.actionLabel.trim()||typeof x.busy!=='boolean'||typeof x.disabled!=='boolean')))throw new TypeError('Invalid card state');
+    return x;
+  }
+  if(!actionable&&['actionLabel','busy','disabled'].some(k=>options[k]!==undefined))throw new TypeError('Action state requires onAction');
+  let state=validate({title:options.title,description:options.description??'',...(actionable?{actionLabel:options.actionLabel,busy:options.busy??false,disabled:options.disabled??false}:{})}),dead=false;
+  const template=document.createElement('template');
+  template.innerHTML=cardFrame(sharedCardVariants[variant],'<div class="pds-card-media"></div>','<strong class="pds-card-title"></strong><small class="pds-card-description"></small>'+(actionable?buttonMarkup('','ghost'):''),'article');
+  const root=template.content.firstElementChild;
+  root.classList.add('pds-shared-card');root.dataset.pdsScope='';root.dataset.cardVariant=variant;
+  const media=root.querySelector('.pds-card-media'),title=root.querySelector('.pds-card-title'),description=root.querySelector('.pds-card-description'),button=root.querySelector('button');
+  let id;do{id='pds-shared-card-'+(++sharedCardSerial);}while(document.getElementById(id));
+  title.id=id;root.setAttribute('aria-labelledby',id);
+  function refresh(){
+    title.textContent=state.title;description.textContent=state.description;description.hidden=!state.description;
+    if(button){button.textContent=state.actionLabel+(state.busy?' …':'');button.setAttribute('aria-label',state.actionLabel);button.setAttribute('aria-busy',String(state.busy));button.disabled=state.busy||state.disabled;}
+  }
+  refresh();host.append(root);
+  try{
+    registerRoot(root);lifetimes.get(root).bound=true;
+    if(button)listenOn(root,button,'click',event=>{if(!dead&&!button.disabled)onAction(event);});
+    // Finite visual transitions use the existing scope and respect reduced motion.
+    listenOn(root,root,'transitionrun',()=>captureMotion(root));
+    onDispose(root,()=>{dead=true;root.remove();});
+  }catch(error){dispose(root);root.remove();throw error;}
+  return {element:root,media,button,get state(){return {...state};},get disposed(){return dead;},
+    setState(patch){
+      if(dead)return false;
+      if(!patch||typeof patch!=='object'||Array.isArray(patch)||Object.keys(patch).some(k=>!fields.has(k)))throw new TypeError('Invalid card patch');
+      state=validate({...state,...patch});refresh();return true;
+    },
+    dispose(){if(!dead)dispose(root);}
+  };
+}
+window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,mountCard,markup:(id)=>items.find(x=>x.id===id)?.render()};
 const entryTypes={"timeline": "sequence", "bento": "panel", "masonry": "panel", "quote": "panel", "badge": "panel", "avatar-group": "sequence", "kpi": "panel", "bar-chart": "chart", "line-chart": "chart", "ring-chart": "chart", "empty-state": "panel", "hero": "panel", "curation": "panel", "citation": "panel", "album": "panel", "mini-player": "panel", "word-card": "panel", "sentence-player": "panel", "registration": "panel", "news-card": "panel", "post-editor": "panel", "conversation-list": "sequence", "attachment-preview": "panel", "profile": "panel", "passkey": "panel", "device-approval": "panel", "session-expired": "panel", "system-status": "panel", "dashboard": "chart", "rich-text": "panel", "media-picker": "panel", "crop": "panel", "review-queue": "sequence", "publish-flow": "sequence", "version-diff": "panel", "rbac": "panel", "batch": "sequence", "import": "panel", "export": "panel", "duplicate": "panel", "audio-text": "panel", "jobs": "sequence", "resource-monitor": "chart", "service-health": "panel", "quota": "chart", "deployment": "sequence", "logs": "sequence", "audit": "sequence", "conflict": "panel", "android-top": "panel", "android-permission": "panel", "android-settings": "panel", "android-onboarding": "panel", "android-offline": "panel", "android-splash": "panel"};
 function frameTracks(root,speed=1){const result=[];const nodes=[...root.querySelectorAll('.pds-corner,.pds-avatar-bead')];for(let i=0;i<nodes.length;i++){const n=nodes[i];let frames=n.matches('.pds-corner')?[{opacity:.15,scale:'.55'},{opacity:1,scale:'1.08',offset:.68},{opacity:1,scale:'1'}]:[{opacity:.35,scale:'.55'},{opacity:1,scale:'1.22',offset:.62},{opacity:1,scale:'1'}];const a=n.animate(frames,{duration:Math.round((n.matches('.pds-corner')?420:320)/speed),delay:Math.min(i,18)*30/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a);}return result;}
 function previewDepth(root,id,speed=1){if(!root||!Number.isFinite(speed)||speed<=0)return [];root._pdsPreviewHandle?.cancel();root._pdsPreviewHandle=null;const previous=root.getAnimations({subtree:true}).filter(a=>a.id==='pds-depth-preview');new Set(previous.map(a=>a.pdsHandle).filter(Boolean)).forEach(h=>h.cancel());previous.forEach(a=>{capturedAnimations.delete(a);a.finished.catch(()=>{});a.cancel()});if(reduced(root))return [];const frames=frameTracks(root,speed);if(frames.length){if(window.PDSMotionClock){frames.pdsHandle=PDSMotionClock.trackAnimations(frames,{element:root});root._pdsPreviewHandle=frames.pdsHandle;frames.forEach(a=>a.pdsHandle=frames.pdsHandle);}return frames;}let nodes=[];const t=entryTypes[id];if(t==='chart'){nodes=[...root.querySelectorAll('.u-bars span,.u-ring,.u-chart path.trace')];}else if(t==='sequence'){nodes=[...root.querySelectorAll('.u-row,.timeline > *,tr,.u-content-card,.stepper > *, .mini-avatar')].filter(x=>x.getBoundingClientRect().height).slice(0,10);}else if(t==='panel'){nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);}if(!nodes.length)nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);const result=[];for(let i=0;i<nodes.length;i++){const n=nodes[i];if(!n.getBoundingClientRect().height)continue;let frames=n.matches('.u-bars span')?[{transform:'scaleY(.08)'},{transform:'scaleY(1)'}]:n.matches('.trace')?[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}]:[{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'translateY(-1px)'},{opacity:1,transform:'none'}];const a=n.animate(frames,{duration:Math.round(420/speed),delay:Math.min(i,6)*35/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a)}if(window.PDSMotionClock&&result.length){result.pdsHandle=PDSMotionClock.trackAnimations(result,{element:root});root._pdsPreviewHandle=result.pdsHandle;result.forEach(a=>a.pdsHandle=result.pdsHandle);}return result;}

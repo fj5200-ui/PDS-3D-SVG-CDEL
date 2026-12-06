@@ -99,3 +99,20 @@ function initialiseSharedInputs(){
   addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }
+
+function initialiseSharedCards(){
+  const section=$('shared-card-preview'),host=$('shared-card-host');
+  if(!section)return;
+  const variant=$('shared-card-variant'),busy=$('shared-card-busy'),disabled=$('shared-card-disabled'),status=$('shared-card-state');
+  let h=null,count=0;
+  const update=()=>h?.setState({busy:busy.checked,disabled:disabled.checked});
+  const mount=()=>{
+    h?.dispose();h=PDSComponents.mountCard(host,{variant:variant.value,title:'文化平台 · 示範卡片',description:'資料、授權與導航由應用層控制。',actionLabel:'查看內容',busy:busy.checked,disabled:disabled.checked,onAction(){status.textContent='操作意圖 '+(++count)+' 次（本機）';}});
+    const caption=document.createElement('span');caption.textContent='PDS · '+variant.value;h.media.append(caption);
+  };
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  variant.addEventListener('change',()=>{if(section.open)mount();});
+  for(const x of [busy,disabled])x.addEventListener('change',update);
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

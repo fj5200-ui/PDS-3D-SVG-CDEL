@@ -340,3 +340,7 @@ handle = PDSCMS.mountTable(host, {
 ```
 
 `readAuthoritativePage` 與 `submitThroughExistingCMS` 為應用層示意名稱，非元件庫已實作的 API。正式結果必須由應用層依既有版本及 RBAC 取得。頁碼從 0 開始、`total` 為整個篩選結果，`rows` 必須完整符合該頁。成功收據後呼叫 `handle.requestPage()` 重新查詢；純失敗可依收據重試。沒有可驗證結果時不使用預設筆數。詳見 V2.13-HANDOFF.md。
+
+### V2.18 共用內容卡片
+
+使用 PDSComponents.mountCard(host, options) 領用六種受控卡片外觀。共享 cardFrame()、edgeCorner()、pds.css 與既有生命週期；應用層提供 media slot 的已授權 DOM、真實資料、操作與權限。正式路由不應綁整卡假動作，也不以示範配色判定文化身分。完整受控契約與卸載方式見 [SHARED-COMPONENTS.md](SHARED-COMPONENTS.md)，索引依 kind:id 領用。

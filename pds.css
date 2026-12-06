@@ -460,3 +460,28 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-shared-input .u-input:read-only{cursor:default}
 .pds-shared-input>small{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.pds-shared-input .u-input{transition:none!important}}
+
+/* V2.18 controlled Card: shared cultural corners, separated material and edge layers. */
+.pds-shared-card{min-inline-size:0;max-inline-size:100%;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,var(--pds-surface-top),var(--surface) 40%,var(--surface));box-shadow:inset 0 1px 0 var(--pds-hi),0 5px 0 var(--pds-lo),0 9px 18px var(--pds-drop);transition:transform .18s var(--ease),box-shadow .18s var(--ease);overflow:hidden}
+.pds-shared-card .thumb{height:auto;min-height:120px;align-items:stretch;background:linear-gradient(145deg,#24365f,#4564ad);box-shadow:inset 0 2px 0 #ffffff38,inset 0 -7px 12px #0003}
+.pds-shared-card[data-card-variant=feature] .thumb{min-height:172px}
+.pds-shared-card[data-card-variant=person] .thumb{background:linear-gradient(145deg,#343447,#5a527a)}
+.pds-shared-card[data-card-variant=media] .thumb{background:linear-gradient(145deg,#171b2a,#29428c)}
+.pds-shared-card[data-card-variant=event] .thumb{background:linear-gradient(145deg,#53272e,#a74750)}
+.pds-shared-card.horizontal{grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+.pds-shared-card .pds-card-media{display:grid;place-items:center;min-width:0;padding:40px 8px 10px;overflow:hidden;color:#fff;overflow-wrap:anywhere}
+.pds-shared-card .pds-card-media:empty{min-height:50px}
+.pds-shared-card .pds-card-media img,.pds-shared-card .pds-card-media svg{max-width:100%;height:auto;display:block}
+.pds-shared-card .thumb>.pds-corner{display:block;z-index:2}
+.pds-shared-card .copy{padding:14px 44px 16px 14px;gap:6px;align-content:start}
+.pds-shared-card .copy>.pds-corner{display:block}
+.pds-shared-card .pds-card-title{font-size:1rem;line-height:1.5;overflow-wrap:anywhere;color:var(--ink)}
+.pds-shared-card .pds-card-description{color:var(--muted);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.pds-shared-card .pds-card-description[hidden]{display:none}
+.pds-shared-card .copy>.u-btn{justify-self:start;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pds-shared-card:focus-within{border-color:var(--pds-focus);box-shadow:inset 0 1px 0 var(--pds-hi),0 5px 0 var(--pds-lo),0 10px 22px var(--pds-drop)}
+@media (hover:hover) and (pointer:fine){.pds-shared-card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--pds-hi),0 7px 0 var(--pds-lo),0 14px 24px var(--pds-drop)}}
+@media (hover:none),(pointer:coarse){.pds-shared-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.pds-shared-card{transition:none!important}.pds-shared-card:hover{transform:none!important}}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-shared-card{transition:none!important}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-shared-card:hover{transform:none!important}
