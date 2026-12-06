@@ -1,0 +1,296 @@
+{
+  "version": "2.23.0-rc.1",
+  "base": "9f3a80541954985d8098e105bec9815ccf42b501",
+  "suite": "controlled-multi-select",
+  "checks": [
+    {
+      "name": "320 light collapsed and count",
+      "passed": true
+    },
+    {
+      "name": "320 light native keyboard disclosure",
+      "passed": true
+    },
+    {
+      "name": "320 light literal label and disabled checked",
+      "passed": true
+    },
+    {
+      "name": "320 light fit and touch size",
+      "passed": true
+    },
+    {
+      "name": "320 light keyboard intent accepted",
+      "passed": true
+    },
+    {
+      "name": "320 light second intent accepted",
+      "passed": true
+    },
+    {
+      "name": "320 light rejected intent restores",
+      "passed": true
+    },
+    {
+      "name": "320 light disabled intent ignored",
+      "passed": true
+    },
+    {
+      "name": "320 light owner update defensive copy and error",
+      "passed": true
+    },
+    {
+      "name": "320 light atomic invalid update",
+      "passed": true
+    },
+    {
+      "name": "320 light clear preserves locked value",
+      "passed": true
+    },
+    {
+      "name": "320 light reset owner state and form data",
+      "passed": true
+    },
+    {
+      "name": "320 light mount isolation",
+      "passed": true
+    },
+    {
+      "name": "320 light disabled group",
+      "passed": true
+    },
+    {
+      "name": "320 light native focus",
+      "passed": true
+    },
+    {
+      "name": "320 light high contrast native",
+      "passed": true
+    },
+    {
+      "name": "320 light disposal and stale event",
+      "passed": true
+    },
+    {
+      "name": "320 dark collapsed and count",
+      "passed": true
+    },
+    {
+      "name": "320 dark native keyboard disclosure",
+      "passed": true
+    },
+    {
+      "name": "320 dark literal label and disabled checked",
+      "passed": true
+    },
+    {
+      "name": "320 dark fit and touch size",
+      "passed": true
+    },
+    {
+      "name": "320 dark keyboard intent accepted",
+      "passed": true
+    },
+    {
+      "name": "320 dark second intent accepted",
+      "passed": true
+    },
+    {
+      "name": "320 dark rejected intent restores",
+      "passed": true
+    },
+    {
+      "name": "320 dark disabled intent ignored",
+      "passed": true
+    },
+    {
+      "name": "320 dark owner update defensive copy and error",
+      "passed": true
+    },
+    {
+      "name": "320 dark atomic invalid update",
+      "passed": true
+    },
+    {
+      "name": "320 dark clear preserves locked value",
+      "passed": true
+    },
+    {
+      "name": "320 dark reset owner state and form data",
+      "passed": true
+    },
+    {
+      "name": "320 dark mount isolation",
+      "passed": true
+    },
+    {
+      "name": "320 dark disabled group",
+      "passed": true
+    },
+    {
+      "name": "320 dark native focus",
+      "passed": true
+    },
+    {
+      "name": "320 dark high contrast native",
+      "passed": true
+    },
+    {
+      "name": "320 dark disposal and stale event",
+      "passed": true
+    },
+    {
+      "name": "320 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "1280 light collapsed and count",
+      "passed": true
+    },
+    {
+      "name": "1280 light native keyboard disclosure",
+      "passed": true
+    },
+    {
+      "name": "1280 light literal label and disabled checked",
+      "passed": true
+    },
+    {
+      "name": "1280 light fit and touch size",
+      "passed": true
+    },
+    {
+      "name": "1280 light keyboard intent accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 light second intent accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 light rejected intent restores",
+      "passed": true
+    },
+    {
+      "name": "1280 light disabled intent ignored",
+      "passed": true
+    },
+    {
+      "name": "1280 light owner update defensive copy and error",
+      "passed": true
+    },
+    {
+      "name": "1280 light atomic invalid update",
+      "passed": true
+    },
+    {
+      "name": "1280 light clear preserves locked value",
+      "passed": true
+    },
+    {
+      "name": "1280 light reset owner state and form data",
+      "passed": true
+    },
+    {
+      "name": "1280 light mount isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 light disabled group",
+      "passed": true
+    },
+    {
+      "name": "1280 light native focus",
+      "passed": true
+    },
+    {
+      "name": "1280 light high contrast native",
+      "passed": true
+    },
+    {
+      "name": "1280 light disposal and stale event",
+      "passed": true
+    },
+    {
+      "name": "1280 dark collapsed and count",
+      "passed": true
+    },
+    {
+      "name": "1280 dark native keyboard disclosure",
+      "passed": true
+    },
+    {
+      "name": "1280 dark literal label and disabled checked",
+      "passed": true
+    },
+    {
+      "name": "1280 dark fit and touch size",
+      "passed": true
+    },
+    {
+      "name": "1280 dark keyboard intent accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 dark second intent accepted",
+      "passed": true
+    },
+    {
+      "name": "1280 dark rejected intent restores",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disabled intent ignored",
+      "passed": true
+    },
+    {
+      "name": "1280 dark owner update defensive copy and error",
+      "passed": true
+    },
+    {
+      "name": "1280 dark atomic invalid update",
+      "passed": true
+    },
+    {
+      "name": "1280 dark clear preserves locked value",
+      "passed": true
+    },
+    {
+      "name": "1280 dark reset owner state and form data",
+      "passed": true
+    },
+    {
+      "name": "1280 dark mount isolation",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disabled group",
+      "passed": true
+    },
+    {
+      "name": "1280 dark native focus",
+      "passed": true
+    },
+    {
+      "name": "1280 dark high contrast native",
+      "passed": true
+    },
+    {
+      "name": "1280 dark disposal and stale event",
+      "passed": true
+    },
+    {
+      "name": "1280 auto cleanup",
+      "passed": true
+    },
+    {
+      "name": "zero page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "status": "passed"
+}

@@ -124,3 +124,7 @@ const h = PDSComponents.mountSelect(host, {
 h.setState({error:'',hint:'請選擇範圍'});
 // route unmount: h.dispose()
 ```
+
+## V2.23 — 受控多選選單
+`PDSComponents.mountMultiSelect(host, { label, items, selectedIds, onChange, name?, disabled?, hint?, error? })`
+使用原生 details/summary 與 fieldset/checkbox，Enter/Space 展開及操作、Tab 導覽；不模擬複雜 ARIA listbox。items 為掛載時固定、唯一非空 ID 與文字標籤，可停用；資料集變更時 dispose 後重掛。selectedIds 為擁有者已接受的陣列，依 items 順序正規化，拒絕未知或重複 ID，回傳防禦性副本。onChange 同步提出意圖，呼叫 setState({selectedIds}) 接受，否則恢復；外部更新不回送事件。清除僅移除可選項目，停用的既選項須由擁有者明確更新。name 可供原生表單，停用欄位不提交；表單 reset 保留最新已接受值。群組 disabled 時仍可展開查閱，不可修改。hint/error 由應用層提供；不將任一核取方塊偽裝為群組必填。遠端查詢、權限、必選數量、非同步儲存及正式資料由 MAIN 持有。dispose 停止事件並卸載。

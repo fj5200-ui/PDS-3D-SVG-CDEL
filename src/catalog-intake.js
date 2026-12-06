@@ -162,3 +162,18 @@ function initialiseSharedSelect(){
   addEventListener('pagehide',()=>{h?.dispose();h=null;});
   addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
 }
+
+function initialiseSharedMultiSelect(){
+  const section=$('shared-multi-preview'),host=$('shared-multi-host');
+  if(!section)return;
+  const disabled=$('shared-multi-disabled'),reject=$('shared-multi-reject'),status=$('shared-multi-state');
+  const items=[{id:'culture',label:'文化'},{id:'media',label:'影音'},{id:'locked',label:'無權限',disabled:true}];
+  let h=null,selectedIds=[];
+  const report=()=>{status.textContent='目前：'+(items.filter(x=>selectedIds.includes(x.id)).map(x=>x.label).join('、')||'未選取');};
+  const mount=()=>{h?.dispose();h=PDSComponents.mountMultiSelect(host,{label:'分類',items,selectedIds,disabled:disabled.checked,onChange(ids){if(!reject.checked){selectedIds=ids;h.setState({selectedIds});report();}}});report();};
+  section.addEventListener('toggle',()=>{if(section.open)mount();else{h?.dispose();h=null;}});
+  disabled.addEventListener('change',()=>h?.setState({disabled:disabled.checked}));
+  $('shared-multi-reset').onclick=()=>{selectedIds=[];h?.setState({selectedIds});report();};
+  addEventListener('pagehide',()=>{h?.dispose();h=null;});
+  addEventListener('pageshow',e=>{if(e.persisted&&section.open)mount();});
+}

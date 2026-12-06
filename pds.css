@@ -526,3 +526,14 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-shared-select select.u-input{appearance:auto;box-sizing:border-box;color:var(--ink);background-color:var(--surface);min-height:44px;max-width:100%;font-size:16px;color-scheme:light}
 [data-theme=dark] .pds-shared-select select.u-input{color-scheme:dark}
 @media(forced-colors:active){.pds-shared-select select.u-input{color:FieldText;background:Field;border-color:ButtonText;forced-color-adjust:auto}}
+
+/* V2.23: accessible multi-select disclosure, native checkbox focus and 44px rows. */
+.pds-shared-multi{max-width:100%;min-width:0;box-sizing:border-box;color:var(--ink)}
+.pds-shared-multi>summary{min-height:44px;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-align:start}
+.pds-shared-multi>summary:focus-visible{outline:2px solid var(--pds-focus);outline-offset:2px}
+.pds-shared-multi>fieldset{margin-top:8px}
+.pds-shared-multi small:not([hidden]){display:block;overflow-wrap:anywhere;margin-block:4px}
+.pds-shared-multi [hidden]{display:none!important}
+.pds-shared-multi fieldset>button{min-height:44px;max-width:100%;white-space:normal}
+.pds-shared-multi[data-disabled=true] fieldset{opacity:.65}
+@media(forced-colors:active){.pds-shared-multi>summary:focus-visible{outline-color:Highlight}}

@@ -67,7 +67,13 @@ export interface SharedSelectHandle{
   readonly element:HTMLElement;readonly field:HTMLSelectElement;readonly state:SharedSelectState;readonly disposed:boolean;
   setState(patch:Partial<SharedSelectState>):boolean;dispose():void;
 }
-export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle;mountRadioGroup(host:HTMLElement,options:SharedRadioOptions):SharedRadioHandle;mountSelect(host:HTMLElement,options:SharedSelectOptions):SharedSelectHandle};
+export interface SharedMultiSelectState{label:string;selectedIds:string[];disabled:boolean;hint:string;error:string}
+export type SharedMultiSelectOptions=Pick<SharedMultiSelectState,'label'|'selectedIds'>&Partial<Omit<SharedMultiSelectState,'label'|'selectedIds'>>&{items:readonly SharedSelectItem[];name?:string;onChange(ids:string[]):void};
+export interface SharedMultiSelectHandle{
+  readonly element:HTMLDetailsElement;readonly state:SharedMultiSelectState;readonly disposed:boolean;
+  setState(patch:Partial<SharedMultiSelectState>):boolean;dispose():void;
+}
+export type SharedComponentsRuntime=NonNullable<RuntimeEnvironment['PDSComponents']>&{mountTabs(host:HTMLElement,options:SharedTabOptions):SharedTabHandle;mountButton(host:HTMLElement,options:SharedButtonOptions):SharedButtonHandle;mountInput(host:HTMLElement,options:SharedInputOptions):SharedInputHandle;mountCard(host:HTMLElement,options:SharedCardOptions):SharedCardHandle;mountSelection(host:HTMLElement,options:SharedSelectionOptions):SharedSelectionHandle;mountRadioGroup(host:HTMLElement,options:SharedRadioOptions):SharedRadioHandle;mountSelect(host:HTMLElement,options:SharedSelectOptions):SharedSelectHandle;mountMultiSelect(host:HTMLElement,options:SharedMultiSelectOptions):SharedMultiSelectHandle};
 declare global{
   const PDSComponents:SharedComponentsRuntime;
   interface Window{PDSComponents:SharedComponentsRuntime}

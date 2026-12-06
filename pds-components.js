@@ -878,7 +878,67 @@ function mountSelect(host,options){
     dispose(){if(!dead)dispose(root);}
   };
 }
-window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,mountCard,mountSelection,mountRadioGroup,mountSelect,markup:(id)=>items.find(x=>x.id===id)?.render()};
+// Controlled checkbox disclosure. Application owns accepted selection and validation.
+function mountMultiSelect(host,options){
+  if(!host||host.nodeType!==1||!host.isConnected)throw new TypeError('A connected mount element is required');
+  const {items,onChange,name}=options||{};
+  if(!Array.isArray(items)||!items.length||typeof onChange!=='function'||(name!==undefined&&typeof name!=='string'))throw new TypeError('Invalid multi-select options');
+  const ids=new Set(),choices=items.map(item=>{
+    if(!item||typeof item.id!=='string'||!item.id.trim()||ids.has(item.id)||typeof item.label!=='string'||!item.label.trim()||(item.disabled!==undefined&&typeof item.disabled!=='boolean'))throw new TypeError('Invalid multi-select item');
+    ids.add(item.id);return {id:item.id,label:item.label,disabled:item.disabled??false};
+  });
+  const keys=new Set(['label','selectedIds','disabled','hint','error']);
+  function validate(x){
+    if(typeof x.label!=='string'||!x.label.trim()||!Array.isArray(x.selectedIds)||new Set(x.selectedIds).size!==x.selectedIds.length||x.selectedIds.some(id=>!ids.has(id))||typeof x.disabled!=='boolean'||typeof x.hint!=='string'||typeof x.error!=='string')throw new TypeError('Invalid multi-select state');
+    return {...x,selectedIds:choices.filter(c=>x.selectedIds.includes(c.id)).map(c=>c.id)};
+  }
+  let state=validate({label:options.label,selectedIds:options.selectedIds,disabled:options.disabled??false,hint:options.hint??'',error:options.error??''}),dead=false;
+  const root=document.createElement('details'),summary=document.createElement('summary'),group=document.createElement('fieldset'),legend=document.createElement('legend'),hint=document.createElement('small'),error=document.createElement('small'),clear=document.createElement('button');
+  root.className='pds-shared-multi';root.dataset.pdsScope='';
+  let id;do{id='pds-shared-multi-'+(++sharedSelectSerial);}while(document.getElementById(id+'-hint')||document.getElementById(id+'-error'));
+  summary.className='u-btn outline';group.className='pds-shared-radio';group.append(legend);
+  hint.id=id+'-hint';hint.className='u-muted';error.id=id+'-error';error.className='pds-shared-input-error';
+  clear.type='button';clear.className='u-btn ghost';clear.textContent='清除可選項目';
+  const inputs=new Map();
+  for(const item of choices){
+    const row=document.createElement('label'),field=document.createElement('input'),text=document.createElement('span');
+    row.className='pds-shared-selection';row.dataset.selectionVariant='checkbox';
+    field.type='checkbox';field.value=item.id;field.disabled=item.disabled;if(name!==undefined)field.name=name;
+    text.textContent=item.label;row.append(field,text);group.append(row);inputs.set(item.id,field);
+  }
+  group.append(clear);root.append(summary,hint,error,group);
+  function refresh(){
+    summary.textContent=state.label+' · '+state.selectedIds.length+' 項';legend.textContent=state.label;group.disabled=state.disabled;
+    root.dataset.disabled=String(state.disabled);
+    hint.textContent=state.hint;hint.hidden=!state.hint;error.textContent=state.error;error.hidden=!state.error;
+    const described=[state.hint&&hint.id,state.error&&error.id].filter(Boolean).join(' ');
+    if(described){summary.setAttribute('aria-describedby',described);group.setAttribute('aria-describedby',described);}else{summary.removeAttribute('aria-describedby');group.removeAttribute('aria-describedby');}
+    group.setAttribute('aria-invalid',String(!!state.error));
+    for(const [id,field] of inputs){field.defaultChecked=state.selectedIds.includes(id);field.checked=field.defaultChecked;}
+    clear.disabled=state.disabled||!choices.some(c=>!c.disabled&&state.selectedIds.includes(c.id));
+  }
+  function intent(next){try{if(!state.disabled&&!dead&&(next.length!==state.selectedIds.length||next.some((id,i)=>id!==state.selectedIds[i])))onChange([...next]);}finally{if(!dead)refresh();}}
+  refresh();host.append(root);
+  try{
+    registerRoot(root);lifetimes.get(root).bound=true;
+    for(const [id,field] of inputs)listenOn(root,field,'change',()=>{
+      if(dead)return;
+      if(field.matches(':disabled')){refresh();return;}
+      const next=choices.filter(c=>c.id===id?field.checked:state.selectedIds.includes(c.id)).map(c=>c.id);
+      intent(next);
+    });
+    listenOn(root,clear,'click',()=>{if(!clear.disabled)intent(choices.filter(c=>c.disabled&&state.selectedIds.includes(c.id)).map(c=>c.id));});
+    onDispose(root,()=>{dead=true;root.remove();});
+  }catch(error){dispose(root);root.remove();throw error;}
+  return {element:root,get state(){return {...state,selectedIds:[...state.selectedIds]};},get disposed(){return dead;},
+    setState(patch){
+      if(dead)return false;
+      if(!patch||typeof patch!=='object'||Array.isArray(patch)||Object.keys(patch).some(k=>!keys.has(k)))throw new TypeError('Invalid multi-select patch');
+      state=validate({...state,...patch});refresh();return true;
+    },dispose(){if(!dead)dispose(root);}
+  };
+}
+window.PDSComponents={items,bind,enhance,dispose,mountTabs,mountButton,mountInput,mountCard,mountSelection,mountRadioGroup,mountSelect,mountMultiSelect,markup:(id)=>items.find(x=>x.id===id)?.render()};
 const entryTypes={"timeline": "sequence", "bento": "panel", "masonry": "panel", "quote": "panel", "badge": "panel", "avatar-group": "sequence", "kpi": "panel", "bar-chart": "chart", "line-chart": "chart", "ring-chart": "chart", "empty-state": "panel", "hero": "panel", "curation": "panel", "citation": "panel", "album": "panel", "mini-player": "panel", "word-card": "panel", "sentence-player": "panel", "registration": "panel", "news-card": "panel", "post-editor": "panel", "conversation-list": "sequence", "attachment-preview": "panel", "profile": "panel", "passkey": "panel", "device-approval": "panel", "session-expired": "panel", "system-status": "panel", "dashboard": "chart", "rich-text": "panel", "media-picker": "panel", "crop": "panel", "review-queue": "sequence", "publish-flow": "sequence", "version-diff": "panel", "rbac": "panel", "batch": "sequence", "import": "panel", "export": "panel", "duplicate": "panel", "audio-text": "panel", "jobs": "sequence", "resource-monitor": "chart", "service-health": "panel", "quota": "chart", "deployment": "sequence", "logs": "sequence", "audit": "sequence", "conflict": "panel", "android-top": "panel", "android-permission": "panel", "android-settings": "panel", "android-onboarding": "panel", "android-offline": "panel", "android-splash": "panel"};
 function frameTracks(root,speed=1){const result=[];const nodes=[...root.querySelectorAll('.pds-corner,.pds-avatar-bead')];for(let i=0;i<nodes.length;i++){const n=nodes[i];let frames=n.matches('.pds-corner')?[{opacity:.15,scale:'.55'},{opacity:1,scale:'1.08',offset:.68},{opacity:1,scale:'1'}]:[{opacity:.35,scale:'.55'},{opacity:1,scale:'1.22',offset:.62},{opacity:1,scale:'1'}];const a=n.animate(frames,{duration:Math.round((n.matches('.pds-corner')?420:320)/speed),delay:Math.min(i,18)*30/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a);}return result;}
 function previewDepth(root,id,speed=1){if(!root||!Number.isFinite(speed)||speed<=0)return [];root._pdsPreviewHandle?.cancel();root._pdsPreviewHandle=null;const previous=root.getAnimations({subtree:true}).filter(a=>a.id==='pds-depth-preview');new Set(previous.map(a=>a.pdsHandle).filter(Boolean)).forEach(h=>h.cancel());previous.forEach(a=>{capturedAnimations.delete(a);a.finished.catch(()=>{});a.cancel()});if(reduced(root))return [];const frames=frameTracks(root,speed);if(frames.length){if(window.PDSMotionClock){frames.pdsHandle=PDSMotionClock.trackAnimations(frames,{element:root});root._pdsPreviewHandle=frames.pdsHandle;frames.forEach(a=>a.pdsHandle=frames.pdsHandle);}return frames;}let nodes=[];const t=entryTypes[id];if(t==='chart'){nodes=[...root.querySelectorAll('.u-bars span,.u-ring,.u-chart path.trace')];}else if(t==='sequence'){nodes=[...root.querySelectorAll('.u-row,.timeline > *,tr,.u-content-card,.stepper > *, .mini-avatar')].filter(x=>x.getBoundingClientRect().height).slice(0,10);}else if(t==='panel'){nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);}if(!nodes.length)nodes=[...root.children].filter(x=>!x.matches('script,style,dialog,[hidden]')).slice(0,6);const result=[];for(let i=0;i<nodes.length;i++){const n=nodes[i];if(!n.getBoundingClientRect().height)continue;let frames=n.matches('.u-bars span')?[{transform:'scaleY(.08)'},{transform:'scaleY(1)'}]:n.matches('.trace')?[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}]:[{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'translateY(-1px)'},{opacity:1,transform:'none'}];const a=n.animate(frames,{duration:Math.round(420/speed),delay:Math.min(i,6)*35/speed,easing:'cubic-bezier(.22,.8,.25,1)'});a.id='pds-depth-preview';capturedAnimations.add(a);result.push(a)}if(window.PDSMotionClock&&result.length){result.pdsHandle=PDSMotionClock.trackAnimations(result,{element:root});root._pdsPreviewHandle=result.pdsHandle;result.forEach(a=>a.pdsHandle=result.pdsHandle);}return result;}

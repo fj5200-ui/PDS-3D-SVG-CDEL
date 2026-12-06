@@ -1,5 +1,10 @@
 ## V2.22.0 RC1
 
+## V2.23.0 RC1 — 2026-12-06
+- 既有 multi-select ID 改為受控 native checkbox disclosure；保留原展示。
+- 應用層接受或拒絕選取、停用項保留、外部清除、原生表單與錯誤描述；新增離線互動預覽、型別及測試。
+- 不增圖冊 ID，不改 SVG、Logo、文化狀態及正式 API。
+
 - 既有 select ID 新增受控原生單選、必填、空值、hint/error、無障礙與離線操作入口。
 - 保留 459 展示及 SVG 資產；不變更正式 API。
 

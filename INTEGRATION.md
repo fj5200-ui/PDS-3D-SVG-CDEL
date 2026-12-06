@@ -360,3 +360,6 @@ handle = PDSCMS.mountTable(host, {
 ### V2.18 共用內容卡片
 
 使用 PDSComponents.mountCard(host, options) 領用六種受控卡片外觀。共享 cardFrame()、edgeCorner()、pds.css 與既有生命週期；應用層提供 media slot 的已授權 DOM、真實資料、操作與權限。正式路由不應綁整卡假動作，也不以示範配色判定文化身分。完整受控契約與卸載方式見 [SHARED-COMPONENTS.md](SHARED-COMPONENTS.md)，索引依 kind:id 領用。
+
+### V2.23 受控多選
+沿用既有 multi-select ID；新產品領用 `PDSComponents.mountMultiSelect`，參考 SHARED-COMPONENTS.md、types/shared-tabs.d.ts 及 component-registry.json。正式 API 與 RBAC 契約不變。
