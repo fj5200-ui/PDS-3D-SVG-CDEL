@@ -1,0 +1,19 @@
+{
+  "version": "2.11.0-rc.1",
+  "html": {
+    "name": "PDS-3D-SVG-CDEL-V2.11.0-RC1.html",
+    "bytes": 7512557,
+    "sha256": "50b652eb75de7c23bc63ec8b5b1bb7fe184fd06b6f0956df80bfe8b2d613478c"
+  },
+  "zip": {
+    "name": "PDS-3D-SVG-CDEL-V2.11.0-RC1-offline.zip",
+    "bytes": 2556303,
+    "sha256": "8e0e2ab9b6e556b3d96a4ff021884040107142b2e06cf531e91f176f50ab4f19"
+  },
+  "catalogItems": 459,
+  "svgFilesInSource": 2105,
+  "fileUrlBrowserTested": true,
+  "httpRequests": 0,
+  "standaloneComponentExportTested": true,
+  "zipReadbackVerified": true
+}

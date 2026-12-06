@@ -1,3 +1,9 @@
+## 2.11.0-rc.1 (2026-12-06)
+
+- Track captured CSS animations by individual target and coalesce scan bursts.
+- Preserve initial microtask capture, existing controls and SVG assets.
+- Ship verified full offline catalog; see V2.11-HANDOFF.md.
+
 ## 2.10.2-rc.1 (2026-12-06)
 
 - Fix scoped dialog targeting, stacked overlay teardown, focus restoration, reopen races and motion interruption.

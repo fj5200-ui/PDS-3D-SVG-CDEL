@@ -43,12 +43,13 @@ function captureMotion(root) {
   const groups=new Map(),result=[];
   for(const animation of root.getAnimations({subtree:true})){
     if(capturedAnimations.has(animation)||animation.playState==='idle'||animation.playState==='finished')continue;
-    const target=animation.effect?.target||root;
+    const raw=animation.effect?.target;
+    const target=raw?.nodeType===1?raw:raw?.element?.nodeType===1?raw.element:root;
     if(!groups.has(target))groups.set(target,[]);
     groups.get(target).push(animation);capturedAnimations.add(animation);
   }
   for(const [target,animations] of groups){
-    const handle=PDSMotionClock.trackAnimations(animations,{element:root});
+    const handle=PDSMotionClock.trackAnimations(animations,{element:target});
     animations.forEach(a=>a.pdsHandle=handle);
     if(target.closest?.('.paused'))handle.pause();
     handle.finished.then(()=>animations.forEach(a=>capturedAnimations.delete(a)));
@@ -295,7 +296,8 @@ root.querySelectorAll('.dropzone').forEach(z=>{z.ondragover=e=>{e.preventDefault
 root.querySelectorAll('[data-read]').forEach(x=>x.onscroll=()=>{let p=x.scrollTop/Math.max(1,x.scrollHeight-x.clientHeight)*100;root.querySelector('.u-progress i').style.setProperty('--p',p+'%');root.querySelector('.u-progress + small').textContent=Math.round(p)+'% · 閱讀進度'});
 root.querySelectorAll('[data-hold]').forEach(b=>{let timer;const start=()=>{if(timer)return;b.classList.add('holding');timer=later(root,()=>{status('長按確認完成');b.classList.remove('holding');timer=null},900)};const end=()=>{if(timer){clearTimeout(timer);lifetimes.get(root)?.timers.delete(timer)}timer=null;b.classList.remove('holding')};b.onpointerdown=start;b.onpointerup=end;b.onpointerleave=end;b.onpointercancel=end;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();start()}};b.onkeyup=end});
 bindBusiness(root);bindCMS(root);bindCommunication(root);wireMotion(root);root.querySelectorAll('[data-pull]').forEach(x=>{let y;x.onpointerdown=e=>y=e.clientY;x.onpointerup=e=>{if(e.clientY-y>30)status('本機刷新完成')}});
-listen(root,'animationstart',()=>queueMicrotask(()=>captureMotion(root)),true);listen(root,'transitionrun',()=>queueMicrotask(()=>captureMotion(root)),true);queueMicrotask(()=>captureMotion(root));return ()=>dispose(root);
+const scheduleCapture=()=>{if(!life.active||life.captureQueued)return;life.captureQueued=true;queueFrame(root,()=>{life.captureQueued=false;captureMotion(root)});};
+listen(root,'animationstart',scheduleCapture,true);listen(root,'transitionrun',scheduleCapture,true);queueMicrotask(()=>{if(life.active&&root.isConnected)captureMotion(root)});return ()=>dispose(root);
 }
 // PDS 3.1 custom fields: visible controls never delegate selection to native pickers.
 function composedElements(el){const list=[];for(let node=el;node;node=node.assignedSlot||node.parentNode||node.host||null)if(node.nodeType===1)list.push(node);return list;}

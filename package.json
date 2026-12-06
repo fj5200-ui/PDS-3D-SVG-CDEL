@@ -1,6 +1,6 @@
 {
   "name": "@pds/3d-svg-motion",
-  "version": "2.10.2-rc.1",
+  "version": "2.11.0-rc.1",
   "private": true,
   "description": "PDS 3D SVG, 60 Hz motion, controlled learning, communication, CMS, map and media presentation adapters",
   "main": "pds-integrate.js",
@@ -48,7 +48,8 @@
     "test:depth-interaction": "node --test tests/depth-interaction.browser.cjs",
     "test:cms-filter": "node --test tests/cms-composite-filter.browser.cjs",
     "test:picker-safety": "node tests/picker-safety.browser.cjs",
-    "test:overlay-stack": "node tests/overlay-stack.browser.cjs"
+    "test:overlay-stack": "node tests/overlay-stack.browser.cjs",
+    "test:motion-density": "node tests/motion-density.browser.cjs"
   },
   "engines": {
     "node": ">=20"
