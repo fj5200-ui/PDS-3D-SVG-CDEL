@@ -217,7 +217,7 @@ const sequence = window.PDSPlayback.mount(host, authorizedEntries, {
 
 `layout` 可為 `sentence`、`word`、`tracks`、`queue`、`album`、`mini`、`chapters`；`chapters` 使用影片播放器及 `start` 跳轉。`setItems()` 會重置目前選取與媒體；`move(id, -1 | 1)` 不會重置目前播放。`setContinuous` 與 `setRepeat` 互斥，`setExpanded` 控制迷你播放器，`reload()` 重新載入目前項目但不自動播放。卸載請移除元件；如呼叫 `dispose()`，亦應將已處置的節點移除後再重新掛載。事件 `pds-sequence-selection`、`pds-sequence-state`、`pds-sequence-order` 可供應用層同步畫面狀態。型別見 `types/playback.d.ts`。
 
-預載必須明確 `preloadNext: true`，只在連播及播放時取同源 HTTP(S) 的下一個音訊、最多 2 MiB，省流量、慢速網路與背景不執行；暫停、切換或卸載取消。HTTP 網路驗收本輪未完成。跨域 CDN、授權 URL 更新、Range/串流、斷線恢復與真實 API 由正式整合測試補驗。資料 `src: null` 不可播放。示範使用合成華語與抽象影片，禁止當正式語料。實際跨路由及應用層資料未接入。
+預載必須明確 `preloadNext: true`，只在連播及播放時取同源 HTTP(S) 的下一個音訊、最多 2 MiB，省流量、慢速網路與背景不執行；暫停、切換或卸載取消。V2.8.1 RC1 已以本機 HTTP + Chromium 合成音訊驗證：只接受完整 HTTP 200 音訊型別（audio/*、application/ogg），不追隨轉址、不預載 no-store、部分回應或超限資料；10 秒取消、原始 URL 回退。預載暫存只在目前選取版本內有效；正式 API/CDN 尚未驗收。跨域 CDN、授權 URL 更新、Range/串流、斷線恢復與真實 API 由正式整合測試補驗。資料 `src: null` 不可播放。示範使用合成華語與抽象影片，禁止當正式語料。實際跨路由及應用層資料未接入。
 
 ## V2.6 地圖／社群受控介面
 

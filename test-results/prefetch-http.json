@@ -1,0 +1,75 @@
+{
+  "version": "2.8.1-candidate",
+  "checks": [
+    {
+      "name": "no eager request before play",
+      "passed": true
+    },
+    {
+      "name": "valid HTTP audio prefetched into memory",
+      "passed": true
+    },
+    {
+      "name": "continuous playback consumes Blob, no second HTTP request",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /html",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /partial",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /private",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /large",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /stream-large",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /redirect",
+      "passed": true
+    },
+    {
+      "name": "redirect target not fetched",
+      "passed": true
+    },
+    {
+      "name": "pause aborts outstanding request and clears cache",
+      "passed": true
+    },
+    {
+      "name": "replacement invalidates in-flight prefetch",
+      "passed": true
+    },
+    {
+      "name": "preload is opt-in",
+      "passed": true
+    },
+    {
+      "name": "stale ended event cannot advance new selection",
+      "passed": true
+    },
+    {
+      "name": "unmount clears memory and abort handle",
+      "passed": true
+    },
+    {
+      "name": "no browser JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "syntheticMedia": true,
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

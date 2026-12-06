@@ -65,8 +65,8 @@
     async select(id,{play=false,force=false}={}){
       if(!this.ready)return false;const item=this.entries.find(x=>x.id===String(id));if(!item||item.src===null)return false;
       const same=item.id===this.currentId, sharedChapter=this.layout==='chapters'&&this.loadedSource===item.src&&!force;
-      if(same&&!force&&!sharedChapter){if(play)await this.player.play();return true;}
-      const prefetched=this.cache?.id===item.id?this.cache.blob:null;this.cancelPrefetch();this.revision++;const revision=this.revision;
+      if(same&&!force&&!sharedChapter){const revision=this.revision;if(play)await this.player.play();return this.ready&&revision===this.revision&&this.currentId===item.id;}
+      const prefetched=this.cache?.id===item.id&&this.cache.src===item.src&&this.cache.revision===this.revision?this.cache.blob:null;this.cancelPrefetch();this.revision++;const revision=this.revision;
       this.currentId=item.id;this.updateSelection();this.setExpanded(this.expanded);this.animateNode([...this.list.querySelectorAll('.row')].find(r=>r.dataset.id===item.id)?.querySelector('.choose'),[{opacity:.65,transform:'translateX(-5px)'},{opacity:1,transform:'none'}],{duration:140});
       if(!sharedChapter){this.loadedSource=item.src;this.pendingSeek=this.layout==='chapters'?{revision,time:item.start}:null;const source=prefetched||item.src;this.player.setAttribute('overview',source instanceof Blob||String(source).startsWith('data:')?'pcm':'live');this.player.setMedia(source,item.title);this.$('.current-progress i').style.width='0%';this.setStatus('載入中 · '+item.title);}
       else{this.player.setAttribute('label',item.title);this.pendingSeek={revision,time:item.start};this.applySeek();}
@@ -76,7 +76,7 @@
     applySeek(){const p=this.pendingSeek,a=this.player?.media;if(p&&p.revision===this.revision&&a?.readyState>=1&&Number.isFinite(a.duration)){a.currentTime=Math.min(a.duration,p.time);this.pendingSeek=null;this.player.sync();this.setStatus('已定位 '+fmt(a.currentTime));}}
     onState({state}){if(!this.ready||!this.currentId)return;const item=this.entries.find(x=>x.id===this.currentId);if(!item)return;const labels={loading:'載入中',ready:'已就緒，點擊波紋或畫面播放',playing:'播放中',paused:'已暫停',buffering:'緩衝中',ended:'播放完畢',error:'無法播放，請確認來源後重試',empty:'尚無媒體'};this.setStatus(`${labels[state]||state} · ${item.title}`,state==='error');if(state==='playing')this.preload();else if(['error','empty'].includes(state)||(state==='paused'&&!this.player.media.ended))this.cancelPrefetch();this.dispatchEvent(new CustomEvent('pds-sequence-state',{bubbles:true,composed:true,detail:{id:item.id,state}}));}
     onTime({currentTime,duration}){if(!this.currentId)return;this.$('.current-progress i').style.width=`${duration>0?Math.min(100,100*currentTime/duration):0}%`;if(this.layout==='chapters'&&!this.pendingSeek){const item=[...this.entries].filter(x=>x.src===this.loadedSource&&x.start<=currentTime+.01).sort((a,b)=>b.start-a.start)[0];if(item&&item.id!==this.currentId){this.currentId=item.id;this.player.setAttribute('label',item.title);this.updateSelection();}}}
-    onEnded(){if(!this.ready||this.layout==='chapters')return;if(this.repeat){this.player.media.currentTime=0;this.player.play();return;}if(this.continuous){const index=this.entries.findIndex(x=>x.id===this.currentId),next=this.entries.slice(index+1).find(x=>x.src!==null);if(next)this.select(next.id,{play:true});}}
+    onEnded(){if(!this.ready||this.layout==='chapters'||!this.currentId||!this.player.media.ended)return;if(this.repeat){this.player.media.currentTime=0;this.player.play();return;}if(this.continuous){const index=this.entries.findIndex(x=>x.id===this.currentId),next=this.entries.slice(index+1).find(x=>x.src!==null);if(next)this.select(next.id,{play:true});}}
     setContinuous(value){this.continuous=!!value;if(this.continuous)this.repeat=false;this.syncOptions();if(this.continuous&&this.player?.state==='playing')this.preload();else this.cancelPrefetch();}
     setRepeat(value){this.repeat=!!value;if(this.repeat)this.continuous=false;this.syncOptions();this.cancelPrefetch();}
     syncOptions(){this.$?.('[data-action=continuous]')?.setAttribute('aria-pressed',String(this.continuous));this.$?.('[data-action=repeat]')?.setAttribute('aria-pressed',String(this.repeat));}
@@ -84,11 +84,24 @@
     move(id,delta){const i=this.entries.findIndex(x=>x.id===id),j=i+delta;if(i<0||j<0||j>=this.entries.length||Math.abs(delta)!==1)return false;const before=new Map([...this.list.querySelectorAll('.row,.player-wrap')].map(n=>[n,n.getBoundingClientRect()]));[this.entries[i],this.entries[j]]=[this.entries[j],this.entries[i]];this.cancelPrefetch();this.render();for(const [node,r]of before){const next=node.getBoundingClientRect();if(next.top!==r.top&&next.height)this.animateNode(node,[{transform:`translateY(${r.top-next.top}px)`},{transform:'none'}],{duration:260});}if(this.player.state==='playing')this.preload();this.dispatchEvent(new CustomEvent('pds-sequence-order',{bubbles:true,composed:true,detail:{ids:this.entries.map(x=>x.id)}}));return true;}
     cancelPrefetch(){this.prefetchAbort?.abort();this.prefetchAbort=null;this.cache=null;}
     async preload(){
-      if(!this.options.preloadNext||!this.continuous||this.repeat||document.hidden||!this.ready||navigator.connection?.saveData||['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType))return;
+      if(!this.options.preloadNext||!this.continuous||this.repeat||document.hidden||!this.ready||!this.currentId||this.player.state!=='playing'||this.player.media.paused||navigator.connection?.saveData||['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType))return;
       const index=this.entries.findIndex(x=>x.id===this.currentId),item=this.entries.slice(index+1).find(x=>x.src!==null);if(!item||item.src instanceof Blob||this.cache?.id===item.id||this.prefetchAbort)return;
-      const url=new URL(item.src,document.baseURI);if(!['https:','http:'].includes(url.protocol)||url.origin!==location.origin)return; // remote/CDN prefetch remains opt-in at application layer
+      const url=new URL(item.src,document.baseURI);if(!['https:','http:'].includes(url.protocol)||url.origin!==location.origin||url.username||url.password)return; // remote/CDN prefetch remains opt-in at application layer
       const limit=2*1024*1024,controller=new AbortController();this.prefetchAbort=controller;const revision=this.revision;
-      try{const response=await fetch(url,{signal:controller.signal,credentials:'same-origin'});if(!response.ok||Number(response.headers.get('content-length'))>limit||!response.body){await response.body?.cancel();return;}const reader=response.body.getReader(),chunks=[];let size=0;while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();return;}chunks.push(value);}if(this.ready&&!controller.signal.aborted&&revision===this.revision&&this.continuous)this.cache={id:item.id,blob:new Blob(chunks,{type:response.headers.get('content-type')||'audio/wav'})};}catch{}finally{if(this.prefetchAbort===controller)this.prefetchAbort=null;}
+      // Prefetch is speculative: fail closed on redirects, partial bodies, login/error HTML
+      // and explicit no-store responses. Native playback of the original URL remains available.
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      try{
+        const response=await fetch(url,{signal:controller.signal,credentials:'same-origin',redirect:'error',cache:'no-store'});
+        const mime=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+        const cacheControl=response.headers.get('cache-control')||'';
+        const length=Number(response.headers.get('content-length'));
+        if(response.status!==200||response.redirected||!/^audio\//.test(mime)&&mime!=='application/ogg'||/(?:^|,)\s*no-store(?:\s*(?:,|$))/i.test(cacheControl)||length>limit||!response.body){await response.body?.cancel();return;}
+        const reader=response.body.getReader(),chunks=[];let size=0;
+        while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();return;}chunks.push(value);}
+        if(size>0&&this.ready&&!controller.signal.aborted&&revision===this.revision&&this.continuous&&!this.repeat&&!document.hidden&&this.player.state==='playing'&&!this.player.media.paused)this.cache={id:item.id,src:item.src,revision,blob:new Blob(chunks,{type:mime})};
+      }catch{/* Native media playback is the fallback; speculative failures are not user-facing errors. */}
+      finally{clearTimeout(timeout);if(this.prefetchAbort===controller)this.prefetchAbort=null;}
     }
     dispose(){this.disconnectedCallback();}
     disconnectedCallback(){if(!this.ready)return;this.ready=false;this.revision++;this.cancelPrefetch();this.events.abort();this.player?.pause();window.PDSMotionClock?.cleanup(this);for(const n of this.shadowRoot.querySelectorAll('*')){n._sequenceMotion?.cancel();}this.shadowRoot.replaceChildren();this.currentId=null;this.loadedSource=null;this.pendingSeek=null;}

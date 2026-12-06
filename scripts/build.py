@@ -49,7 +49,7 @@ def build():
     # Export the actual current UI markup, rather than leaving V2.0 fragments.
     subprocess.run(["node", str(ROOT / "scripts/export-components.cjs")], check=True, cwd=ROOT)
     subprocess.run(["python3", str(ROOT / "scripts/build-media-test.py")], check=True, cwd=ROOT)
-    print(json.dumps({"version": "2.8.0", "html_bytes": len(output.encode("utf-8")), "svg": len(items), "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": len(items) + 175 + 32 + 2}, ensure_ascii=False))
+    print(json.dumps({"version": "2.8.1-rc.1", "html_bytes": len(output.encode("utf-8")), "svg": len(items), "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": len(items) + 175 + 32 + 2}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "name": "@pds/3d-svg-motion",
-  "version": "2.8.0",
+  "version": "2.8.1-rc.1",
   "private": true,
   "description": "PDS 3D SVG, 60 Hz motion, controlled learning, communication, CMS, map and media presentation adapters",
   "main": "pds-integrate.js",
@@ -42,7 +42,8 @@
     "test:playback": "python3 tests/playback-browser.py",
     "test:business": "python3 tests/business-browser.py",
     "test:cms": "python3 tests/cms-browser.py",
-    "test:communication": "python3 tests/communication-browser.py"
+    "test:communication": "python3 tests/communication-browser.py",
+    "test:prefetch-http": "node --test tests/prefetch-http.browser.cjs"
   },
   "engines": {
     "node": ">=20"
