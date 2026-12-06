@@ -57,3 +57,7 @@
 ## 驗收
 
 本輪 Chromium 新增 60/60 項檢查通過；實際原生 MediaRecorder 處理合成音訊、音紋、回聽、草稿保留、權威回覆及資源清理。5 秒排程約 60.00 FPS、P95 16.7 ms，並非實體繪製 FPS。2,105 SVG 雜湊保留、TypeScript Strict、資產結構檢查通過。未接正式 API、未完成實體麥克風權限及實體裝置、跨瀏覽器驗收。未部署正式網站。
+
+### 受控串流回答呈現元件（V2.13 基線擴充候選）
+
+領用及契約見 [ANSWER-INTEGRATION.md](ANSWER-INTEGRATION.md)，本機互動預覽見 [examples/controlled-answer.html](examples/controlled-answer.html)。不建立 AI API，不計入既有 459 項 catalog，正式整合另驗。
