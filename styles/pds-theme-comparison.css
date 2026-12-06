@@ -1,0 +1,26 @@
+
+/* V2.3 independent theme previews. */
+:root,[data-pds-scope][data-theme="light"]{--pds-link:#3c59be;--pds-map-surface:#dbe9e4;--pds-thumb:linear-gradient(145deg,#e8ebf2,#cdd9f5);--pds-motion-shadow:drop-shadow(0 2px 0 #34446430)}
+:root[data-theme="dark"],[data-pds-scope][data-theme="dark"]{--pds-link:#9dace2;--pds-map-surface:#233a36;--pds-thumb:linear-gradient(145deg,#243453,#3c59be);--pds-motion-shadow:drop-shadow(0 2px 0 #0008) drop-shadow(0 -1px 0 #ffffff12)}
+#intro-art .pds-integration{background:transparent}
+.detail{width:min(1000px,calc(100vw - 24px));box-sizing:border-box;max-height:90dvh;overflow:auto}
+#detail-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+#detail-stage.compare-mode{grid-template-columns:repeat(2,minmax(0,1fr))}
+.detail-pane{min-width:0;border-radius:12px;border:1px solid var(--line);padding:10px;box-sizing:border-box}
+.detail-pane-label{font-size:12px;color:var(--muted);font-weight:600;padding:2px 2px 10px}
+.detail-mount{min-width:0;max-width:100%}
+.detail-mount-art{display:grid;place-items:center;min-height:190px;background:var(--surface);border-radius:9px}
+.detail-mount-art>.pds-integration{display:grid;place-items:center;min-width:0;width:100%;height:200px;background:transparent;padding:12px;overflow:hidden;box-sizing:border-box}
+.detail-mount-art svg{width:100%;height:100%;max-height:180px;overflow:visible}
+.detail-mount-ui>.pds-integration{min-height:180px;width:100%;padding:14px;border-radius:9px;overflow:auto;box-sizing:border-box}
+.detail-timeline{display:flex;flex:1 1 180px;flex-direction:column;gap:4px;min-width:0}
+.detail-timeline label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#detail-controls .detail-timeline input{width:100%;max-width:none}
+.detail-speed-label{display:flex;align-items:center;gap:6px;font-size:12px}
+#detail-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){#detail-stage.compare-mode{grid-template-columns:minmax(0,1fr)}.detail{padding:12px}.detail-mount-art>.pds-integration{height:140px}.detail-mount-art{min-height:140px}.detail-mount-ui>.pds-integration{padding:10px}}
+
+/* V2.3 modal animation isolation: avoid full-page blur repaint during dual playback. */
+.detail::backdrop{background:#10131ac4;backdrop-filter:none}
+.detail-speed-label{white-space:nowrap;flex-shrink:0}
+.detail-speed-label>.pds-picker-wrap{min-width:70px}

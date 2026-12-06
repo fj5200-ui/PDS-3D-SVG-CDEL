@@ -1,0 +1,10 @@
+
+> @pds/3d-svg-motion@2.8.0 build
+> python3 scripts/build.py
+
+Built pds-integrate.js from src/integration.ts; JavaScript syntax passed. No tsc type check was performed.
+(node:5935) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exported 175 UI fragments.
+/mnt/data/pds28-work/PDS-3D-SVG-V2.7/tests/media-browser.html: 820886 bytes
+{"version": "2.8.0", "html_bytes": 7586387, "svg": 250, "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": 459}

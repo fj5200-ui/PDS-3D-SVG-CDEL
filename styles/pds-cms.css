@@ -1,0 +1,34 @@
+/* V2.7 CMS / state components. Use the existing PDS tokens, not a second design system. */
+.pds-cms-search{display:grid;gap:4px;font-size:12px;min-width:0;color:var(--muted)}
+.pds-cms-search .u-input{width:100%;min-width:0;max-width:100%;font-size:13px}
+.pds-cms-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;font-size:12px}
+.pds-cms-toolbar>span{flex:1 1 100px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pds-cms-table-wrap{min-width:0;max-width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 3px 0 var(--pds-lo);overflow:hidden}
+.pds-business .pds-cms-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;margin:0;min-width:0}
+.pds-cms-table thead{background:var(--surface2)}.pds-cms-table th:first-child,.pds-cms-table td:first-child{width:32px;text-align:center;padding:6px 2px}
+.pds-cms-table th:nth-child(3){width:53px}.pds-cms-table th:nth-child(4){width:68px}
+.pds-cms-table th,.pds-cms-table td{padding:8px 4px;vertical-align:middle;overflow-wrap:anywhere;word-break:normal;white-space:normal}
+.pds-cms-table th .u-btn{padding:5px 3px;min-height:30px;font-size:11px;max-width:100%;white-space:normal}
+.pds-cms-table td small{display:block;font-size:10px;color:var(--muted)}.pds-cms-table td [data-cms-name]{display:block;line-height:1.4}
+.pds-cms-table td .u-badge{font-size:10px;padding:3px 5px;white-space:normal;display:inline-block;line-height:1.35}
+.pds-cms-table tr[data-selected=true]{background:color-mix(in srgb,var(--blue) 12%,var(--surface));box-shadow:inset 3px 0 var(--blue)}
+.pds-cms-table input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);margin:0}
+.pds-cms-confirm,.pds-review-card{min-width:0;display:grid;gap:8px;padding:12px;background:linear-gradient(145deg,var(--pds-surface-top),var(--pds-surface-bottom));border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--pds-lo),inset 0 1px 0 var(--pds-hi);font-size:12px}
+.pds-cms-confirm[hidden]{display:none}.pds-cms-confirm p{margin:0;color:var(--muted)}
+.pds-review-items{display:flex;flex-wrap:wrap;gap:5px;min-width:0}.pds-review-items button{white-space:normal;font-size:11px;max-width:100%;min-width:0;overflow-wrap:anywhere;padding:7px 9px}
+.pds-review-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}.pds-review-top strong{font-size:14px;overflow-wrap:anywhere}.pds-review-card>small{color:var(--muted)}
+.pds-review-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:6px 0;gap:4px}.pds-review-steps li{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;min-width:0;text-align:center;color:var(--muted)}
+.pds-review-steps li span{display:grid;place-items:center;position:relative;z-index:1;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--pds-surface-top),var(--pds-surface-bottom));border:1px solid var(--line);box-shadow:0 3px 0 var(--pds-lo),inset 0 1px 0 var(--pds-hi);font-variant-numeric:tabular-nums}
+.pds-review-steps li:not(:last-child)::after{content:'';position:absolute;top:14px;height:2px;left:50%;width:calc(100% + 4px);background:var(--line);z-index:0}
+.pds-review-steps li[data-step=done]::after{background:#37835a}.pds-review-steps li[data-step=done] span{background:#286a49;color:white;border-color:#286a49}
+.pds-review-steps li[data-step=current] span{color:white;background:linear-gradient(145deg,var(--pds-brand-top),var(--pds-brand-bottom));box-shadow:0 3px 0 var(--pds-brand-edge);border-color:var(--pds-brand-edge)}.pds-review-steps li[data-step=current] small{font-weight:700;color:var(--ink)}
+.pds-review-steps li small{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.pds-review-actions{display:flex;flex-wrap:wrap;gap:6px}.pds-review-actions button[hidden]{display:none}
+.pds-state-stage{min-height:186px;display:grid;align-content:center;justify-items:center;gap:7px;text-align:center;padding:12px 9px;background:linear-gradient(145deg,var(--pds-surface-top),var(--pds-surface-bottom));border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--pds-lo),inset 0 1px 0 var(--pds-hi);min-width:0}
+.pds-state-stage strong{font-size:14px;line-height:1.4}.pds-state-stage small{color:var(--muted);font-size:11px;line-height:1.5}.pds-state-art{width:100px;height:76px;overflow:visible}.pds-state-accent{transform-box:fill-box;transform-origin:center}
+.pds-state-skeleton{width:100%;display:grid;gap:8px;grid-template-columns:64px minmax(0,1fr);align-items:center;padding:5px}.pds-skel-face{height:58px;border-radius:9px;position:relative;overflow:hidden;background:var(--surface2);border:1px solid var(--line);box-shadow:0 2px 0 var(--pds-lo)}.pds-skel-face i{position:absolute;inset:0;background:linear-gradient(105deg,transparent,var(--pds-hi),transparent);pointer-events:none;transform:translateX(-110%)}
+.pds-skel-lines{display:grid;gap:8px}.pds-skel-lines b{height:8px;border-radius:3px;background:var(--surface2);box-shadow:inset 0 1px 0 var(--pds-hi),0 1px 0 var(--pds-lo)}.pds-skel-lines b:nth-child(2){width:86%}.pds-skel-lines b:nth-child(3){width:63%}
+.pds-state-items{width:100%;min-width:0;display:grid;gap:5px;text-align:left}.pds-state-items:empty{display:none}.pds-state-row{padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;background:var(--surface);overflow-wrap:anywhere}
+.pds-state-demo-controls{justify-content:center}.pds-state-demo-controls button{flex:1 1 50px;min-width:0!important;white-space:normal!important}
+@media(forced-colors:active){.pds-review-steps li[data-step=current] span,.pds-cms-table tr[data-selected=true]{outline:2px solid Highlight}.pds-state-skeleton{border:1px solid CanvasText}}
+
+.pds-business .pds-cms-table th:nth-child(3){width:58px}.pds-business .pds-cms-table th .u-btn{padding:7px 3px;min-width:0;min-height:36px;width:100%;white-space:nowrap!important;font-size:10.5px;line-height:1.25}.pds-cms-table th:nth-child(2) .u-btn{width:auto;max-width:100%}.pds-review-items button,.pds-review-actions .pds-biz-action,.pds-cms-toolbar .pds-biz-action{min-height:44px}

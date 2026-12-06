@@ -1,0 +1,114 @@
+{
+  "tests": [
+    {
+      "name": "real-source-load",
+      "audioPeaks": 96,
+      "videoDuration": 4
+    },
+    {
+      "name": "wave-click-play",
+      "currentTime": 0.214785
+    },
+    {
+      "name": "keyboard-pause",
+      "passed": true
+    },
+    {
+      "name": "speed-inside-player",
+      "playbackRate": 1.5
+    },
+    {
+      "name": "off-keeps-media-playing",
+      "passed": true
+    },
+    {
+      "name": "detach-reconnect",
+      "passed": true,
+      "height": 103
+    },
+    {
+      "name": "rapid-toggle-cancels-pending-play",
+      "passed": true
+    },
+    {
+      "name": "video-auto-hide",
+      "passed": true
+    },
+    {
+      "name": "touch-reveal-does-not-pause",
+      "passed": true
+    },
+    {
+      "name": "video-focused-controls-stay-visible",
+      "passed": true
+    },
+    {
+      "name": "video-keyboard-pause",
+      "passed": true
+    },
+    {
+      "name": "webvtt-caption-toggle",
+      "passed": true
+    },
+    {
+      "name": "theme-surfaces",
+      "values": {
+        "light": "rgb(255, 255, 255)",
+        "dark": "rgb(36, 36, 46)"
+      }
+    },
+    {
+      "name": "responsive-no-horizontal-overflow",
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "audio": 103,
+          "video": 288
+        },
+        {
+          "width": 360,
+          "scroll": 360,
+          "audio": 103,
+          "video": 328
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "audio": 103,
+          "video": 358
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "audio": 103,
+          "video": 480
+        },
+        {
+          "width": 1024,
+          "scroll": 1024,
+          "audio": 103,
+          "video": 480
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "audio": 103,
+          "video": 480
+        }
+      ]
+    },
+    {
+      "name": "source-attribute-and-error-state",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "browser": "144.0.7559.96",
+    "headless": true,
+    "viewport": "1000x900",
+    "painted_fps_claim": false
+  },
+  "passed": true
+}

@@ -1,0 +1,3 @@
+
+> @pds/3d-svg-motion@2.8.0 test:types
+> tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts

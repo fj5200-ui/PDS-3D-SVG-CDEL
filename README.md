@@ -1,3 +1,23 @@
-# PDS 3D SVG CDEL
+# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.8
 
-來源庫初始化。完整 V2.8 原始碼尚未完成遠端寫入，請以完整來源樹校驗與正式領用通知為準。
+2026-12-06（Asia/Taipei）。獨立設計系統與前端元件庫；非正式產品或部署。維持 459 項（250 SVG、175 UI、32 動效、2 播放器）、2,105 個既有 SVG 檔。原始 Logo 由使用者提供，PNG 不重繪、不計入向量資產。其來源與 SHA256 見 `brand/manifest.json`。
+
+## V2.8 新增
+
+原地升級 `recording`（跟讀／錄音與音文同步）、`conversation-list`、`attachment-preview`、`chat`、`notification-center`。原生 MediaRecorder 搭配本機音訊波形、音段跳轉與回聽；取消／卸載釋放串流；60 秒、5 MB 錄音上限。附件最多 3 件合計 10 MB，SVG 不直接預覽；私訊語音必須明確加入附件。私訊、通知由呼叫端回填正式結果，不自動連網、傳送、儲存伺服器資料；維持深淺色、按下／選取斜紋（無菱形）、60 ± 5 FPS 目標及降低動態。
+
+## 使用方式
+
+- 直接開啟 `index.html`，在搜尋列搜尋上述元件名稱，或用「平台業務元件」分類。
+- `npm run build` 重建 HTML、元件片段與 adapter。需 Node 22.13+（或支援 stripTypeScriptTypes 的更新版本）、Python 3；`npm run test:types` 需 TypeScript。
+- `npm run test:communication` 需 Python Playwright 與 Chromium；原生錄音管線以本機合成 WebAudio 測試串流驗證，並非實體麥克風／真實權限授權測試。`QA.json` 與 `test-results/communication-browser.json` 為本輪證據。
+- `PDSCommunication` 提供受控掛載，詳細契約見 `INTEGRATION.md`、`types/communication.d.ts`。`demo` 預設 false；正式模式授權、資料傳輸、內容權利、版本／冪等及回覆順序由既有 MAIN API Client 實作，並非新增後端或正式 API 版本。
+- 私有設計視圖索引 `page-index.csv` 為可選本機輸入，不納入公開 GitHub 原始碼交付；省略時仍可使用全部 459 個元件展示。
+
+## 文化與權利
+
+本庫設計 SVG 依原資產的 `status`、`note` 保存待文化核定狀態。使用者提供的品牌 Logo 保持原始位元組；此版包含使用者指定交付的設計元件、合成華語測試音訊與文化圖形測試影片，不包含私有真人／族語錄音、未公開研究原圖、正式資料、憑證或金鑰。公開原始碼交付不代表文化定稿、正式產品發布或授權第三方任意再利用。原套件 `UNLICENSED` 保留，沒有新增開源授權。
+
+## 驗收
+
+本輪 Chromium 新增 60/60 項檢查通過；實際原生 MediaRecorder 處理合成音訊、音紋、回聽、草稿保留、權威回覆及資源清理。5 秒排程約 60.00 FPS、P95 16.7 ms，並非實體繪製 FPS。2,105 SVG 雜湊保留、TypeScript Strict、資產結構檢查通過。未接正式 API、未完成實體麥克風權限及實體裝置、跨瀏覽器驗收。未部署正式網站。

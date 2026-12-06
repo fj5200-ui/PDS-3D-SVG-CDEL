@@ -1,0 +1,181 @@
+/* PDS V2.2: bottom-edge hatch is a press/current-state indicator, never hover decoration.
+   The centre remains clear; label layout, native semantics and hit testing stay live HTML.
+   Decorative hatch never conveys disabled, loading or selection by itself. */
+:root {
+  --pds-button-stripe: #65769b;
+  --pds-button-stripe-on-brand: #ffffffa6;
+  --pds-button-hover-ms: 140ms;
+  --pds-button-press-ms: 100ms;
+  --pds-button-release-ms: 140ms;
+}
+:root[data-theme="dark"] {
+  --pds-button-stripe: #a2adc8;
+  --pds-button-stripe-on-brand: #ffffffad;
+}
+.u-btn, .tool, .fab-demo summary {
+  --pds-edge-ink: var(--pds-button-stripe);
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  min-width: 44px;
+  padding-bottom: 11px;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition: transform var(--pds-button-release-ms) var(--ease),
+    box-shadow var(--pds-button-release-ms) var(--ease),
+    background-color var(--pds-button-hover-ms) ease,
+    color var(--pds-button-hover-ms) ease,
+    border-color var(--pds-button-hover-ms) ease;
+}
+.u-btn::before, .u-btn.primary:not(.hold):not(.square)::before {
+  content: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  background: none !important;
+}
+.u-btn::after, .tool::after, .fab-demo summary::after {
+  content: "" !important;
+  position: absolute;
+  inset: auto 9px 2px;
+  height: 4px;
+  width: auto;
+  border: 0;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(135deg,
+    transparent 0 3px, var(--pds-edge-ink) 3px 4.5px,
+    transparent 4.5px 7.5px) !important;
+  clip-path: none !important;
+  transform: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: none;
+}
+.u-btn.primary, .u-btn.square, .u-btn.danger,
+.tool.active, .fab-demo summary {
+  --pds-edge-ink: var(--pds-button-stripe-on-brand);
+}
+.u-btn.outline { --pds-edge-ink: var(--red); }
+.u-btn.ghost {
+  --pds-edge-ink: currentColor;
+  padding-bottom: 10px;
+}
+.u-btn.ghost::after {
+  inset: auto 8px 3px;
+  height: 2px;
+  opacity: 0;
+}
+.u-btn.square, .fab-demo summary { padding: 9px 8px 11px; }
+.u-btn.square::after, .fab-demo summary::after {
+  left: 11px;
+  right: 11px;
+  height: 3px;
+}
+.u-btn.hold::after { bottom: 7px; height: 3px; }
+.u-btn.hold > span {
+  z-index: 1;
+  height: 4px;
+  pointer-events: none;
+}
+
+.u-btn:active:not(:disabled):not([aria-disabled="true"]),
+.tool:active:not(:disabled):not([aria-disabled="true"]),
+.fab-demo summary:active {
+  transform: translateY(2px);
+  transition-duration: var(--pds-button-press-ms);
+  box-shadow: inset 0 1px 2px var(--pds-inset), 0 1px 0 var(--pds-lo);
+}
+.u-btn:focus-visible, .tool:focus-visible, .fab-demo summary:focus-visible {
+  outline: 2px solid var(--pds-focus);
+  outline-offset: 3px;
+}
+.u-btn:disabled, .u-btn[aria-disabled="true"],
+.tool:disabled, .tool[aria-disabled="true"] {
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.u-btn:disabled::after, .u-btn[aria-disabled="true"]::after,
+.tool:disabled::after, .tool[aria-disabled="true"]::after { opacity: 0; }
+.u-btn[aria-busy="true"] { cursor: progress; }
+/* Selected date is already distinguished by text, filled face and bottom border.
+   Remove the inherited rotated-square decoration from actual buttons. */
+.calendar-grid button[aria-pressed="true"]::after { content: none !important; }
+.u-tabs button, .picker-tabs button {
+  min-height: 44px;
+  transition-duration: 180ms;
+}
+.card-tools .tool { padding-bottom: 9px; }
+@media (pointer: coarse) {
+  .u-row .u-btn, .map-tools .u-btn, .u-tabs button, .u-btn, .tool,
+  .picker-tabs button, .calendar-grid button, .time-scroll button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-btn, .tool, .fab-demo summary, .u-btn::after, .tool::after,
+  .fab-demo summary::after { transition: none !important; }
+}
+.reduced .u-btn, .reduced .tool, .reduced .fab-demo summary,
+.reduced .u-btn::after, .reduced .tool::after,
+[data-pds-motion="off"] .u-btn, [data-pds-motion="off"] .tool,
+[data-pds-motion="off"] .fab-demo summary {
+  transition: none !important;
+}
+@media (forced-colors: active) {
+  .u-btn::after, .tool::after, .fab-demo summary::after { display: none; }
+  .u-btn, .tool, .fab-demo summary { border: 1px solid ButtonText; }
+}
+
+/* State-driven diagonal bottom band. No pseudo-element may intercept input.
+   Native :active is momentary. Persisted selection belongs to application state. */
+.u-btn, .tool, .fab-demo summary, .u-tabs > button, .picker-tabs > button, .rail button {
+  --pds-stripe-base: var(--pds-brand-edge, #263b89);
+  --pds-stripe-mark: var(--pds-button-stripe-on-brand, #ffffffad);
+}
+.u-tabs > button, .picker-tabs > button, .rail button {
+  position: relative; isolation: isolate; padding-bottom: 14px; min-height: 44px;
+  touch-action: manipulation;
+}
+.u-btn::after, .tool::after, .fab-demo summary::after,
+.u-tabs > button::after, .picker-tabs > button::after, .rail button::after {
+  content: "" !important; display: block !important; position: absolute;
+  inset: auto 8px 3px !important; width: auto !important; height: 5px;
+  border: 0; border-radius: 2px; clip-path: none !important; transform: none;
+  background: repeating-linear-gradient(135deg, var(--pds-stripe-mark) 0 1.5px,
+    var(--pds-stripe-base) 1.5px 5.5px) !important;
+  opacity: 0; pointer-events: none; z-index: 1; transition: none;
+}
+.u-btn.danger { --pds-stripe-base: var(--pds-culture-edge, #8e2430); }
+.u-btn.outline { --pds-stripe-base: var(--red); }
+.u-btn.ghost::after { height: 3px; }
+.u-btn.hold::after { bottom: 6px !important; height: 3px; }
+.u-btn.hold { padding-bottom: 15px; }
+.u-btn:active::after, .tool:active::after, .fab-demo summary:active::after,
+.u-tabs > button:active::after, .picker-tabs > button:active::after, .rail button:active::after,
+:is(.u-btn,.tool,.fab-demo summary,.u-tabs > button,.picker-tabs > button,.rail button)[data-pds-key-pressed="true"]::after,
+:is(.u-btn,.tool,.fab-demo summary,.u-tabs > button,.picker-tabs > button,.rail button)[aria-current]:not([aria-current="false"])::after,
+:is(.u-btn,.tool,.fab-demo summary,.u-tabs > button,.picker-tabs > button,.rail button)[aria-selected="true"]::after,
+:is(.u-btn,.tool,.fab-demo summary,.u-tabs > button,.picker-tabs > button,.rail button)[aria-pressed="true"]::after,
+.tool.active::after, .fab-demo[open] > summary::after, details[open] > summary.u-btn::after {
+  opacity: 1;
+}
+:is(.u-btn,.tool,.fab-demo summary,.u-tabs > button,.picker-tabs > button,.rail button):is(:disabled,[aria-disabled="true"],[aria-busy="true"])::after {opacity:0 !important;}
+/* The moving indicator stays separate from the stripe state. No stale stripe
+   remains on the old tab; its moving indicator is plain, not a second hatch. */
+.pds-tab-indicator::after,.pds-tab-indicator::before {content:none !important;display:none !important;}
+.pds-tab-indicator {z-index:0;}
+.u-tabs > button {z-index:2;}
+.u-tabs > button:active,.picker-tabs > button:active,.rail button:active {transform:translateY(1px);}
+.u-tabs > button:focus-visible,.picker-tabs > button:focus-visible,.rail button:focus-visible {outline:2px solid var(--pds-focus);outline-offset:-2px;}
+.rail button {padding-bottom:12px;}
+/* keep 44px target and reserve enough space below labels even in compact rows */
+.u-row .u-btn,.map-tools .u-btn,.u-nav .u-btn,.copy .u-btn,.card-tools .tool {padding-bottom:11px;min-height:44px;}
+@media (prefers-reduced-motion:reduce) {
+ .u-tabs > button,.picker-tabs > button,.rail button {transition:none !important;}
+}
+@media (forced-colors:active) {
+ :is(.u-btn,.tool,.fab-demo summary,.u-tabs > button,.picker-tabs > button,.rail button)::after {display:none !important;}
+ .u-tabs button[aria-selected="true"],.picker-tabs button[aria-pressed="true"],.rail button[aria-current="true"]{border-bottom:3px solid Highlight;}
+}

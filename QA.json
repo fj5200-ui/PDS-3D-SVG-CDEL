@@ -1,0 +1,301 @@
+{
+  "version": "2.8.0",
+  "baselineSha256": "efdd729c057ce180a7d89c35b63a3aaf3e0a2eefd8b89d6f6328329455d43803",
+  "structure": {
+    "svgFiles": 2105,
+    "svgUnchanged": 2105,
+    "items": 459,
+    "typeScriptStrict": "passed",
+    "svgStructure": "passed"
+  },
+  "communication": {
+    "version": "2.8.0",
+    "checks": [
+      {
+        "name": "original brand bytes",
+        "passed": true
+      },
+      {
+        "name": "light/320/recording",
+        "passed": true
+      },
+      {
+        "name": "light/320/conversation-list",
+        "passed": true
+      },
+      {
+        "name": "light/320/attachment-preview",
+        "passed": true
+      },
+      {
+        "name": "light/320/chat",
+        "passed": true
+      },
+      {
+        "name": "light/320/notification-center",
+        "passed": true
+      },
+      {
+        "name": "light/390/recording",
+        "passed": true
+      },
+      {
+        "name": "light/390/conversation-list",
+        "passed": true
+      },
+      {
+        "name": "light/390/attachment-preview",
+        "passed": true
+      },
+      {
+        "name": "light/390/chat",
+        "passed": true
+      },
+      {
+        "name": "light/390/notification-center",
+        "passed": true
+      },
+      {
+        "name": "light/1024/recording",
+        "passed": true
+      },
+      {
+        "name": "light/1024/conversation-list",
+        "passed": true
+      },
+      {
+        "name": "light/1024/attachment-preview",
+        "passed": true
+      },
+      {
+        "name": "light/1024/chat",
+        "passed": true
+      },
+      {
+        "name": "light/1024/notification-center",
+        "passed": true
+      },
+      {
+        "name": "dark/320/recording",
+        "passed": true
+      },
+      {
+        "name": "dark/320/conversation-list",
+        "passed": true
+      },
+      {
+        "name": "dark/320/attachment-preview",
+        "passed": true
+      },
+      {
+        "name": "dark/320/chat",
+        "passed": true
+      },
+      {
+        "name": "dark/320/notification-center",
+        "passed": true
+      },
+      {
+        "name": "dark/390/recording",
+        "passed": true
+      },
+      {
+        "name": "dark/390/conversation-list",
+        "passed": true
+      },
+      {
+        "name": "dark/390/attachment-preview",
+        "passed": true
+      },
+      {
+        "name": "dark/390/chat",
+        "passed": true
+      },
+      {
+        "name": "dark/390/notification-center",
+        "passed": true
+      },
+      {
+        "name": "dark/1024/recording",
+        "passed": true
+      },
+      {
+        "name": "dark/1024/conversation-list",
+        "passed": true
+      },
+      {
+        "name": "dark/1024/attachment-preview",
+        "passed": true
+      },
+      {
+        "name": "dark/1024/chat",
+        "passed": true
+      },
+      {
+        "name": "dark/1024/notification-center",
+        "passed": true
+      },
+      {
+        "name": "3 labelled reference cues",
+        "passed": true
+      },
+      {
+        "name": "cue seeks media",
+        "passed": true
+      },
+      {
+        "name": "cue follows playback position",
+        "passed": true
+      },
+      {
+        "name": "native MediaRecorder + actual waveform",
+        "passed": true
+      },
+      {
+        "name": "stop releases track",
+        "passed": true
+      },
+      {
+        "name": "review visible",
+        "passed": true
+      },
+      {
+        "name": "real captured audio plays",
+        "passed": true
+      },
+      {
+        "name": "clear",
+        "passed": true
+      },
+      {
+        "name": "permission denial shown",
+        "passed": true
+      },
+      {
+        "name": "pending permission cancel",
+        "passed": true
+      },
+      {
+        "name": "scheduler measurement",
+        "passed": true
+      },
+      {
+        "name": "unmount release",
+        "passed": true
+      },
+      {
+        "name": "controlled selection",
+        "passed": true
+      },
+      {
+        "name": "caller selection",
+        "passed": true
+      },
+      {
+        "name": "attachments no SVG render, native audio player",
+        "passed": true
+      },
+      {
+        "name": "attachment max 3",
+        "passed": true
+      },
+      {
+        "name": "literal message content",
+        "passed": true
+      },
+      {
+        "name": "draft switch guard",
+        "passed": true
+      },
+      {
+        "name": "explicit voice attachment",
+        "passed": true
+      },
+      {
+        "name": "controlled send",
+        "passed": true
+      },
+      {
+        "name": "stale receipt",
+        "passed": true
+      },
+      {
+        "name": "failure preserves draft and voice",
+        "passed": true
+      },
+      {
+        "name": "new data protected",
+        "passed": true
+      },
+      {
+        "name": "notification waits for receipt",
+        "passed": true
+      },
+      {
+        "name": "failed read retains unread",
+        "passed": true
+      },
+      {
+        "name": "read count and filter",
+        "passed": true
+      },
+      {
+        "name": "off mode",
+        "passed": true
+      },
+      {
+        "name": "all capture tracks released",
+        "passed": true
+      },
+      {
+        "name": "no JS errors",
+        "passed": true
+      }
+    ],
+    "errors": [],
+    "input": "synthetic WebAudio stream, mocked permission; native MediaRecorder",
+    "realMicrophoneTested": false,
+    "productionApiTested": false,
+    "physicalPaintFpsMeasured": false,
+    "browser": "144.0.7559.96",
+    "schedulerMeasurement": {
+      "requestedDurationMs": 5000,
+      "durationMs": 5000.600000000093,
+      "completed": true,
+      "interruptedBy": null,
+      "targetFps": 60,
+      "acceptableRange": [
+        55,
+        65
+      ],
+      "withinTarget": true,
+      "samples": {
+        "raf": 300,
+        "updates": 300
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 0,
+        "totalDurationMs": 0,
+        "maxDurationMs": 0
+      },
+      "limitation": "Measures rAF callback and scheduler update cadence, not painted/compositor FPS. Hardware, browser load and display refresh rate can prevent 55–65 FPS.",
+      "rafCallbackFps": 60.002809496096816,
+      "schedulerUpdateFps": 60.002809496096816,
+      "p95FrameIntervalMs": 16.700000000000728,
+      "p95UpdateIntervalMs": 16.700000000000728,
+      "schedulerCost": {
+        "meanMs": 0.3319999999584009,
+        "p95Ms": 0.5,
+        "maxMs": 1.7999999998137355
+      }
+    },
+    "passed": true
+  },
+  "regression": "Prior V2.7 results are not current test results; only newly executed tests listed here.",
+  "limits": [
+    "Synthetic capture stream; real microphone permission not tested.",
+    "No actual physical FPS or production API test.",
+    "No MAIN integration."
+  ]
+}

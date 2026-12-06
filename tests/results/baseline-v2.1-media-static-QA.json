@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "name": "node syntax",
+      "file": "media-players.js",
+      "passed": true,
+      "output": ""
+    },
+    {
+      "name": "node syntax",
+      "file": "tests/media-browser-tests.js",
+      "passed": true,
+      "output": ""
+    },
+    {
+      "name": "python test syntax",
+      "file": "tests/media-players.test.py",
+      "passed": true,
+      "output": ""
+    }
+  ],
+  "browser_test_status": "not_run",
+  "browser_test_reason": "Chromium unavailable; install rejected by environment with HTTP 403. Not retried.",
+  "source_sha256": "3554cfcd38c197ada39e53075a6486edd48b4f0d6319f8db30f849e142850990",
+  "limitations": [
+    "No rendered layout, native playback, touch, FPS, or a11y results claimed by these syntax checks."
+  ],
+  "policy_tests": {
+    "file": "tests/media-policy.test.cjs",
+    "passed": 6,
+    "failed": 0,
+    "kind": "Node policy units with DOM doubles; not rendering or media playback"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "2.8.0",
+  "date": "2026-12-06",
+  "timezone": "Asia/Taipei",
+  "baseline": {
+    "filename": "PDS-3D-SVG-V2.7.zip",
+    "sha256": "efdd729c057ce180a7d89c35b63a3aaf3e0a2eefd8b89d6f6328329455d43803"
+  },
+  "catalog": {
+    "svg": 250,
+    "ui": 175,
+    "motion": 32,
+    "media": 2,
+    "unique": 459,
+    "svgFiles": 2105
+  },
+  "changedUI": [
+    "recording",
+    "conversation-list",
+    "attachment-preview",
+    "chat",
+    "notification-center"
+  ],
+  "originalLogoSha256": "57ecaecd02c205b813221b62d76ba3295bb2e535b40d200b08d2b5aa2af0bac2",
+  "unchangedSVG": 2105,
+  "newBrowserChecks": 60,
+  "browserChecksPassed": true,
+  "physicalPaintFpsMeasured": false,
+  "mainIntegrated": false,
+  "productionChanged": false,
+  "officialApiContractVersionVerified": false,
+  "publicRepoScope": "PDS source, user-supplied brand, existing design SVG concepts with review flags, synthetic demo media; excludes private product page index and historical internal handoffs"
+}
