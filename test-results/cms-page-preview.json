@@ -1,0 +1,54 @@
+{
+  "version": "2.13.0-rc.1",
+  "checks": [
+    {
+      "name": "first page has four rows and 24 total",
+      "passed": true
+    },
+    {
+      "name": "touch next page",
+      "passed": true
+    },
+    {
+      "name": "dark mode",
+      "passed": true
+    },
+    {
+      "name": "reduced motion",
+      "passed": true
+    },
+    {
+      "name": "explicit failed response",
+      "passed": true
+    },
+    {
+      "name": "retry restores same page",
+      "passed": true
+    },
+    {
+      "name": "fixture mutation requires refresh",
+      "passed": true
+    },
+    {
+      "name": "fixture revision authoritative on refresh",
+      "passed": true
+    },
+    {
+      "name": "mobile layout fits",
+      "passed": true
+    },
+    {
+      "name": "zero HTTP requests",
+      "passed": true
+    },
+    {
+      "name": "no JS errors",
+      "passed": true
+    }
+  ],
+  "httpRequests": [],
+  "errors": [],
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

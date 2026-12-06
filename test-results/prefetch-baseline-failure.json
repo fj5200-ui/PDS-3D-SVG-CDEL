@@ -1,0 +1,27 @@
+{
+  "version": "2.8.1-candidate",
+  "checks": [
+    {
+      "name": "no eager request before play",
+      "passed": true
+    },
+    {
+      "name": "valid HTTP audio prefetched into memory",
+      "passed": true
+    },
+    {
+      "name": "continuous playback consumes Blob, no second HTTP request",
+      "passed": true
+    },
+    {
+      "name": "reject prefetch /html",
+      "passed": false
+    }
+  ],
+  "errors": [],
+  "syntheticMedia": true,
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": false
+}

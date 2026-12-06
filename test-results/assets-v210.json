@@ -1,0 +1,12 @@
+{
+  "kind": "source-and-structure",
+  "version": "2.10.0-rc.1",
+  "errors": [],
+  "svg_files": 2105,
+  "assets": 250,
+  "ui_fragments": 175,
+  "motions": 32,
+  "unique_catalog_items": 459,
+  "inline_scripts_checked": 7,
+  "browser_validation": "not performed by this test"
+}

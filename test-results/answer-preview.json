@@ -1,0 +1,55 @@
+{
+  "suite": "controlled-answer-file-preview",
+  "checks": [
+    {
+      "name": "offline fixture reaches completion",
+      "passed": true
+    },
+    {
+      "name": "source callback visible",
+      "passed": true
+    },
+    {
+      "name": "touch toggles dark",
+      "passed": true
+    },
+    {
+      "name": "motion off",
+      "passed": true
+    },
+    {
+      "name": "fixture failure clears response",
+      "passed": true
+    },
+    {
+      "name": "touch stops response",
+      "passed": true
+    },
+    {
+      "name": "disabled generation",
+      "passed": true
+    },
+    {
+      "name": "search fallback callback visible",
+      "passed": true
+    },
+    {
+      "name": "mobile layout fits",
+      "passed": true
+    },
+    {
+      "name": "zero external requests",
+      "passed": true
+    },
+    {
+      "name": "zero browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

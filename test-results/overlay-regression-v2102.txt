@@ -1,0 +1,11 @@
+Overlay 53/53; picker 33/33; CMS 71/71; depth 105/105; Node 38/38; SVG 2105 unchanged
+RESULT build 0
+RESULT test:assets 0
+RESULT test:buttons 0
+RESULT test 0
+RESULT test:types 0
+RESULT check:adapter 0
+RESULT test:picker-safety 0
+RESULT test:cms-filter 0
+RESULT test:depth-interaction 0
+SVG state checks: 48

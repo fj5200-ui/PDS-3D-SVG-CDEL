@@ -1,0 +1,117 @@
+{
+  "suite": "picker-safety",
+  "checks": [
+    {
+      "name": "light native multi/list preserved",
+      "passed": false
+    },
+    {
+      "name": "light optgroup option disabled",
+      "passed": false
+    },
+    {
+      "name": "light individually disabled option disabled",
+      "passed": true
+    },
+    {
+      "name": "light End focuses last eligible option",
+      "passed": true
+    },
+    {
+      "name": "light selected value submitted once and focus restored",
+      "passed": false
+    },
+    {
+      "name": "light live revoked option cannot commit",
+      "passed": false
+    },
+    {
+      "name": "light stale option index cannot commit",
+      "passed": false
+    },
+    {
+      "name": "light disabled fieldset blocks custom trigger",
+      "passed": true
+    },
+    {
+      "name": "light fieldset enabled restores trigger",
+      "passed": true
+    },
+    {
+      "name": "light disabling open control closes picker",
+      "passed": false
+    },
+    {
+      "name": "light disabled selected option falls back to eligible focus",
+      "passed": false
+    },
+    {
+      "name": "light cancel does not change value or emit",
+      "passed": true
+    },
+    {
+      "name": "light dispose closes picker and restores native control",
+      "passed": true
+    },
+    {
+      "name": "dark native multi/list preserved",
+      "passed": false
+    },
+    {
+      "name": "dark optgroup option disabled",
+      "passed": false
+    },
+    {
+      "name": "dark individually disabled option disabled",
+      "passed": true
+    },
+    {
+      "name": "dark End focuses last eligible option",
+      "passed": true
+    },
+    {
+      "name": "dark selected value submitted once and focus restored",
+      "passed": true
+    },
+    {
+      "name": "dark live revoked option cannot commit",
+      "passed": false
+    },
+    {
+      "name": "dark stale option index cannot commit",
+      "passed": false
+    },
+    {
+      "name": "dark disabled fieldset blocks custom trigger",
+      "passed": true
+    },
+    {
+      "name": "dark fieldset enabled restores trigger",
+      "passed": true
+    },
+    {
+      "name": "dark disabling open control closes picker",
+      "passed": false
+    },
+    {
+      "name": "dark disabled selected option falls back to eligible focus",
+      "passed": false
+    },
+    {
+      "name": "dark cancel does not change value or emit",
+      "passed": true
+    },
+    {
+      "name": "dark dispose closes picker and restores native control",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": false
+}

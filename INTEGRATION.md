@@ -100,6 +100,18 @@ for (const handle of [light,dark]) handle.resume();
 
 `PDSMotionClock.suspend(coveredRoot)` 回傳 release 函式；彈窗關閉時呼叫一次，巢狀覆蓋相互獨立。這不取代使用者自己的暫停。adapter 亦會在已掛載的 host 從文件移除後清理；仍建議框架明確呼叫 dispose()。
 
+### V2.9 RC1 動效生命週期
+
+`PDSMotionClock` 2.6.0 延續原有呼叫方式。對已掛載的元素使用 `suspend(scope)`，返回的 release 可重複安全呼叫；被移除的 scope 會自動清除，舊 release 不會解除新世代鎖。`cleanup(host)` 涵蓋可辨認的 composed descendants，包括傳入元素參照的巢狀 closed ShadowRoot。普通插槽重新分派會更新覆蓋關係；外部無法取得的 closed shadow 插槽分派不宣稱通用支援。
+
+`getStats().lifecycleRoots` 為目前共用的 DOM 生命週期 observer root 數。純文字更新不造成拓撲重掃；有元素移動、刪除或插槽異動時重新核對。有 owner 的頁面必須在框架卸載時仍明確呼叫 dispose()/cancel()/stop()，不能只依賴自動清理。
+
+### V2.9.1 RC1 3D 裝飾與 portal 範圍
+
+Integration adapter 2.9.1 保留 mountComponent/mountMotion/mountSVG 及 handle 呼叫介面，祖先的 off/reduced 不可被內層 full 放寬。已知掛載元素的 physical/composed ancestry 納入監聽，卸載後清理；直接呼叫低階 `PDSComponents.bind` 仍應明確呼叫 dispose。ShadowRoot 內由宿主採用既有 PDS CSS（樣式不會自動穿透 shadow boundary）。
+
+卡片的 hover/focus 裝飾不搶占執行中或已暫停的手動預覽；明確預覽先取消舊裝飾 owner。中心頭像不動畫。portal picker 開啟後同步原控制項的 theme/motion scope，正常關閉還原觸發器焦點；移除掛載時同步清理，避免已移除控制項被聚焦。開啟中跨根移動、多 portal 疊加及 closed shadow 外部無參照的 slot 尚未全面驗證。
+
 增量整合可視需求載入 `styles/pds-theme-comparison.css`（完整 `pds.css` 已含）；詳情的並列展示由 catalog 提供，不會將其自動接入正式路由。
 
 ## 4. 共用動效 clock
@@ -217,7 +229,7 @@ const sequence = window.PDSPlayback.mount(host, authorizedEntries, {
 
 `layout` 可為 `sentence`、`word`、`tracks`、`queue`、`album`、`mini`、`chapters`；`chapters` 使用影片播放器及 `start` 跳轉。`setItems()` 會重置目前選取與媒體；`move(id, -1 | 1)` 不會重置目前播放。`setContinuous` 與 `setRepeat` 互斥，`setExpanded` 控制迷你播放器，`reload()` 重新載入目前項目但不自動播放。卸載請移除元件；如呼叫 `dispose()`，亦應將已處置的節點移除後再重新掛載。事件 `pds-sequence-selection`、`pds-sequence-state`、`pds-sequence-order` 可供應用層同步畫面狀態。型別見 `types/playback.d.ts`。
 
-預載必須明確 `preloadNext: true`，只在連播及播放時取同源 HTTP(S) 的下一個音訊、最多 2 MiB，省流量、慢速網路與背景不執行；暫停、切換或卸載取消。HTTP 網路驗收本輪未完成。跨域 CDN、授權 URL 更新、Range/串流、斷線恢復與真實 API 由正式整合測試補驗。資料 `src: null` 不可播放。示範使用合成華語與抽象影片，禁止當正式語料。實際跨路由及應用層資料未接入。
+預載必須明確 `preloadNext: true`，只在連播及播放時取同源 HTTP(S) 的下一個音訊、最多 2 MiB，省流量、慢速網路與背景不執行；暫停、切換或卸載取消。V2.8.1 RC1 已以本機 HTTP + Chromium 合成音訊驗證：只接受完整 HTTP 200 音訊型別（audio/*、application/ogg），不追隨轉址、不預載 no-store、部分回應或超限資料；10 秒取消、原始 URL 回退。預載暫存只在目前選取版本內有效；正式 API/CDN 尚未驗收。跨域 CDN、授權 URL 更新、Range/串流、斷線恢復與真實 API 由正式整合測試補驗。資料 `src: null` 不可播放。示範使用合成華語與抽象影片，禁止當正式語料。實際跨路由及應用層資料未接入。
 
 ## V2.6 地圖／社群受控介面
 
@@ -263,6 +275,10 @@ ui.dispose();
 
 `mountReview(host,{rows,layout:'review'|'flow',onAction})` 共用 request/resolve 契約。正式模式 `demo` 預設 false；資料須由呼叫端提供，每筆 `allowedActions` 未提供即不授權任何寫入。操作包含 `submit`, `approve`, `return`, `publish`, `archive`。示範只有本機資料，沒有網路寫入。`requestId` 為 UI 實例協調標記，不是伺服器冪等鍵；應用層須依正式契約產生冪等鍵、驗證版本、角色、文化審核與發布權限。請求期間保留原資料；只接受匹配目前請求的回覆，獨立 `update` 新資料後舊回覆不覆寫；失敗保留選取及理由。呼叫端須明確回覆失敗以解除 pending。列表的搜尋、排序、分頁及跨頁選取限呼叫端提供的資料集，並非全資料庫搜尋或全量批次操作。部分成功須由 MAIN 按實際逐筆結果更新；目前套件僅有整批 ok 與權威資料替換介面。
 
+### V2.10 RC1 CMS 複合篩選
+
+`mountTable` 新增可選 `statusFilter`（all 或 CMSStatus）。`getState()` 增加 statusFilter、filteredCount、hiddenSelected、sortKey、sortDirection；原 CMSAction requestId/action/records/reason 與 resolve 介面不變。名稱與狀態篩選僅限呼叫端提供的 rows，非伺服器全量搜尋。跨頁選取保留，但篩選外選取存在時不可封存，必須清除篩選外選取或恢復篩選；資料的版本、狀態、名稱、數值、可用動作變更時重新選取。受控模式無有效 revision 不送出動作。確認預覽最多列五筆名稱及其餘數量，呼叫端仍須驗證全部 ID/版本、RBAC、冪等及權威回覆。DOM 僅保存目前頁面，不表示完整資料虛擬化。
+
 `PDSCMS.mountState(host,{state:{status:'loading'|'empty'|'error'|'data'},onAction})`；重試／查看內容事件為 `state-retry`／`state-explore`，呼叫端以 `update` 寫入新狀態。無權威結果時不自行改成 data。型別見 `types/cms.d.ts`。所有 mount 均可 `dispose()`。
 
 此套件沒有正式帳號、RBAC 寫入、審核後端、資料庫或真實發布接線。正式規劃尚需模組篩選、伺服器分頁、審核分權、文化／授權治理、版本管理及批次逐筆結果，不能以本機狀態流代替正式驗收。
@@ -272,3 +288,51 @@ ui.dispose();
 載入既有 `pds-motion-clock.js`、`media-players.js`、`pds-playback.js`、`pds-components.js`、`pds.css`，於已連接 DOM 的 host 呼叫 `PDSCommunication.mountPractice(host,{reference:{src,cues}})`；`cues` 是由應用層核實的秒數區間及文字。`getRecording()` 只取本機 Blob；`clear()` 與 `dispose()` 負責清除。安全來源由應用層指定；正式版須在 HTTPS 安全環境驗證麥克風授權。沒有 STT 或語音自動上傳。
 
 `mountConversation(host,{state,onAction})` 發出 conversation-select，呼叫端回填 selectedId。`mountAttachment(host)` 提供 File[] 及 clear。`mountChat(host,{conversationId,canSend,state,onAction})` 發出 message-send（requestId、conversationId、body、files）；`resolve({requestId,ok,rows,message})` 僅匹配當前請求。應用層新推送資料優先；失敗保留草稿、附件。切換有草稿的會話需先明確 discardDraft。`mountNotifications(host,{canMark,state,onAction})` 發出 notification-read；以同一 requestId 與權威 rows 確認，失敗不改已讀。未給寫入權限預設拒絕。每個實例使用 `dispose()`。本契約僅獨立前端 adapter，不等於正式 API／RBAC；MAIN 負責 API 冪等、授權、附件掃描與大小驗證、串流傳輸及資料保存。
+
+## V2.12 逐筆回覆（候選 UI 契約）
+
+既有 `mountTable` 可接收以下完整批次收據（範例為呼叫端已確認的結果，不代表任何真實服務）：
+
+```js
+table.resolve({
+  requestId: request.requestId,
+  ok: false,
+  outcomes: [
+    {id: 'a', revision: 'v1', status: 'succeeded'},
+    {id: 'b', revision: 'v2', status: 'failed', message: '暫時失敗'},
+    {id: 'c', revision: 'v3', status: 'conflict', message: '請重新讀取'}
+  ],
+  rows: authoritativeRows
+});
+```
+
+每筆必須對應原請求 ID 及版本且恰好一次，否則回傳 false 並維持 pending。成功/衝突原版本不可重送；新權威版本允許重新選取；失敗且資料未變者維持選取。既有 `{requestId,ok,rows,message}` 舊式回覆保留。提供 outcomes 時，逐筆結果優先於 ok；不得提供推測結果。若呼叫端在請求期間已更新資料，較晚的回覆 rows 不覆蓋最新資料。逐筆結果僅適用 table，review 繼續使用單筆回覆。請依正式 MAIN 契約完成 API 介接、權限與伺服器分頁，詳見 V2.12-HANDOFF.md。
+
+## V2.13 RC1：CMS 受控伺服器分頁
+
+原本 `PDSCMS.mountTable(host, {rows})` 仍相容；只有提供 `onPageRequest` 時才啟用遠端模式。應用層負責實際網路和查詢取消，元件不執行 fetch。
+
+```ts
+let handle: CMSPagedHandle;
+let controller: AbortController | undefined;
+handle = PDSCMS.mountTable(host, {
+  pageSize: 20,
+  onPageRequest: async request => {
+    controller?.abort();
+    const current = controller = new AbortController();
+    try {
+      // 以 MAIN 已核准 API Client 實作，此處不是正式端點。
+      const { rows, total } = await readAuthoritativePage(request, current.signal);
+      handle.resolvePage({ requestId: request.requestId, ok: true, rows, total });
+    } catch {
+      if (!current.signal.aborted) handle.resolvePage({
+        requestId: request.requestId, ok: false, message: '載入失敗，請再試一次'
+      });
+    }
+  },
+  onAction: request => submitThroughExistingCMS(request)
+});
+// 卸載時 controller?.abort(); handle.dispose();
+```
+
+`readAuthoritativePage` 與 `submitThroughExistingCMS` 為應用層示意名稱，非元件庫已實作的 API。正式結果必須由應用層依既有版本及 RBAC 取得。頁碼從 0 開始、`total` 為整個篩選結果，`rows` 必須完整符合該頁。成功收據後呼叫 `handle.requestPage()` 重新查詢；純失敗可依收據重試。沒有可驗證結果時不使用預設筆數。詳見 V2.13-HANDOFF.md。

@@ -1,0 +1,82 @@
+{
+  "version": "2.14.0-rc.1",
+  "sourceParents": [
+    "811846d3103419e4a0aa50cebeb4cb5d833e8c2c",
+    "569a274a991bf33549ea04b67ca7ab4a0b65ac1e",
+    "197ad2dcc3b59e303f0140fd4761ec9789653e79"
+  ],
+  "catalog": {
+    "originalEntries": 459,
+    "supplementalPaiAdapters": 2,
+    "svgFiles": 2105
+  },
+  "assetPreservation": {
+    "svgAndLogoBlobHashesEqualToV28": true,
+    "sha256InventoryDigest": "6c95aa9c0d59c7f5dfd7463ba43dad25f6f3025bed33749c948d4640964ecc69"
+  },
+  "browserSuites": {
+    "answer-stream": {
+      "checks": 122,
+      "passed": 122,
+      "browser": "159.0.8154.6"
+    },
+    "answer-preview": {
+      "checks": 11,
+      "passed": 11,
+      "browser": "159.0.8154.6"
+    },
+    "answer-session": {
+      "checks": 216,
+      "passed": 216,
+      "browser": "159.0.8154.6"
+    },
+    "answer-session-preview": {
+      "checks": 14,
+      "passed": 14,
+      "browser": "159.0.8154.6"
+    },
+    "v214-offline-browser": {
+      "checks": 19,
+      "passed": 19,
+      "browser": "159.0.8154.6"
+    },
+    "motion-density": {
+      "checks": 15,
+      "passed": 15,
+      "browser": "159.0.8154.6"
+    }
+  },
+  "nodeTests": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 1
+  },
+  "assetStructure": {
+    "svgFiles": 2105,
+    "uiFragments": 175,
+    "inlineScripts": 7,
+    "errors": 0
+  },
+  "buttonSource": {
+    "checks": 48,
+    "errors": 0,
+    "browserStatus": "not_run"
+  },
+  "strictTypeScript": "passed",
+  "adapter": "passed",
+  "build": "passed",
+  "offline": "test-results/offline-v214-build.json",
+  "runtimePack": {
+    "file": "pds-3d-svg-motion-2.14.0-rc.1.tgz",
+    "bytes": 2126304,
+    "sha256": "7bed81da6e30648cfdc29ac0e105c3e5492e8ad738814faf189eecf6e6823434",
+    "entries": 2325,
+    "requiredFilesPresent": true,
+    "publishedToRegistry": false
+  },
+  "limitations": [
+    "Initial offline test timeout from wrong fixture variable; corrected test with interruption failure guard.",
+    "Not full historical browser suite rerun; one Node skip; Python buttons browser mode not rerun.",
+    "No actual paint FPS, official API, real data/rights/identity/billing, cross-browser/device acceptance, MAIN integration or deployment."
+  ]
+}

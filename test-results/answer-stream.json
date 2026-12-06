@@ -1,0 +1,500 @@
+{
+  "suite": "controlled-answer",
+  "baseline": "e5437d5653166b648dd8d008af7e4eab1424add8",
+  "checks": [
+    {
+      "name": "light/320 generation disabled by default",
+      "passed": true
+    },
+    {
+      "name": "light/320 disabled generation retains search fallback",
+      "passed": true
+    },
+    {
+      "name": "light/320 explicit request only",
+      "passed": true
+    },
+    {
+      "name": "light/320 pending prevents double submit",
+      "passed": true
+    },
+    {
+      "name": "light/320 out-of-order delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 delta accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 stream is literal, no injected markup",
+      "passed": true
+    },
+    {
+      "name": "light/320 duplicate delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 wrong request rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 oversize delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 no per-token live region",
+      "passed": true
+    },
+    {
+      "name": "light/320 malformed source version rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 duplicate source rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 validated completion replaces provisional text",
+      "passed": true
+    },
+    {
+      "name": "light/320 source navigation delegated with version",
+      "passed": true
+    },
+    {
+      "name": "light/320 late delta ignored after completion",
+      "passed": true
+    },
+    {
+      "name": "light/320 stop aborts local request and clears partial",
+      "passed": true
+    },
+    {
+      "name": "light/320 stop returns focus",
+      "passed": true
+    },
+    {
+      "name": "light/320 explicit retry new identity",
+      "passed": true
+    },
+    {
+      "name": "light/320 old request cannot update retry",
+      "passed": true
+    },
+    {
+      "name": "light/320 empty citations clear provisional",
+      "passed": true
+    },
+    {
+      "name": "light/320 failure discards partial",
+      "passed": true
+    },
+    {
+      "name": "light/320 revocation clears and aborts",
+      "passed": true
+    },
+    {
+      "name": "light/320 revoked response ignored",
+      "passed": true
+    },
+    {
+      "name": "light/320 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "light/320 motion off",
+      "passed": true
+    },
+    {
+      "name": "light/320 dispose releases active and removes UI",
+      "passed": true
+    },
+    {
+      "name": "light/320 disposed response rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 async failure handled",
+      "passed": true
+    },
+    {
+      "name": "light/320 remount aborts old and owns one surface",
+      "passed": true
+    },
+    {
+      "name": "dark/390 generation disabled by default",
+      "passed": true
+    },
+    {
+      "name": "dark/390 disabled generation retains search fallback",
+      "passed": true
+    },
+    {
+      "name": "dark/390 explicit request only",
+      "passed": true
+    },
+    {
+      "name": "dark/390 pending prevents double submit",
+      "passed": true
+    },
+    {
+      "name": "dark/390 out-of-order delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 delta accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 stream is literal, no injected markup",
+      "passed": true
+    },
+    {
+      "name": "dark/390 duplicate delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 wrong request rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 oversize delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 no per-token live region",
+      "passed": true
+    },
+    {
+      "name": "dark/390 malformed source version rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 duplicate source rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 validated completion replaces provisional text",
+      "passed": true
+    },
+    {
+      "name": "dark/390 source navigation delegated with version",
+      "passed": true
+    },
+    {
+      "name": "dark/390 late delta ignored after completion",
+      "passed": true
+    },
+    {
+      "name": "dark/390 stop aborts local request and clears partial",
+      "passed": true
+    },
+    {
+      "name": "dark/390 stop returns focus",
+      "passed": true
+    },
+    {
+      "name": "dark/390 explicit retry new identity",
+      "passed": true
+    },
+    {
+      "name": "dark/390 old request cannot update retry",
+      "passed": true
+    },
+    {
+      "name": "dark/390 empty citations clear provisional",
+      "passed": true
+    },
+    {
+      "name": "dark/390 failure discards partial",
+      "passed": true
+    },
+    {
+      "name": "dark/390 revocation clears and aborts",
+      "passed": true
+    },
+    {
+      "name": "dark/390 revoked response ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/390 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "dark/390 motion off",
+      "passed": true
+    },
+    {
+      "name": "dark/390 dispose releases active and removes UI",
+      "passed": true
+    },
+    {
+      "name": "dark/390 disposed response rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 async failure handled",
+      "passed": true
+    },
+    {
+      "name": "dark/390 remount aborts old and owns one surface",
+      "passed": true
+    },
+    {
+      "name": "light/1024 generation disabled by default",
+      "passed": true
+    },
+    {
+      "name": "light/1024 disabled generation retains search fallback",
+      "passed": true
+    },
+    {
+      "name": "light/1024 explicit request only",
+      "passed": true
+    },
+    {
+      "name": "light/1024 pending prevents double submit",
+      "passed": true
+    },
+    {
+      "name": "light/1024 out-of-order delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 delta accepted",
+      "passed": true
+    },
+    {
+      "name": "light/1024 stream is literal, no injected markup",
+      "passed": true
+    },
+    {
+      "name": "light/1024 duplicate delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 wrong request rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 oversize delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 no per-token live region",
+      "passed": true
+    },
+    {
+      "name": "light/1024 malformed source version rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 duplicate source rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 validated completion replaces provisional text",
+      "passed": true
+    },
+    {
+      "name": "light/1024 source navigation delegated with version",
+      "passed": true
+    },
+    {
+      "name": "light/1024 late delta ignored after completion",
+      "passed": true
+    },
+    {
+      "name": "light/1024 stop aborts local request and clears partial",
+      "passed": true
+    },
+    {
+      "name": "light/1024 stop returns focus",
+      "passed": true
+    },
+    {
+      "name": "light/1024 explicit retry new identity",
+      "passed": true
+    },
+    {
+      "name": "light/1024 old request cannot update retry",
+      "passed": true
+    },
+    {
+      "name": "light/1024 empty citations clear provisional",
+      "passed": true
+    },
+    {
+      "name": "light/1024 failure discards partial",
+      "passed": true
+    },
+    {
+      "name": "light/1024 revocation clears and aborts",
+      "passed": true
+    },
+    {
+      "name": "light/1024 revoked response ignored",
+      "passed": true
+    },
+    {
+      "name": "light/1024 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "light/1024 motion off",
+      "passed": true
+    },
+    {
+      "name": "light/1024 dispose releases active and removes UI",
+      "passed": true
+    },
+    {
+      "name": "light/1024 disposed response rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 async failure handled",
+      "passed": true
+    },
+    {
+      "name": "light/1024 remount aborts old and owns one surface",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 generation disabled by default",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 disabled generation retains search fallback",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 explicit request only",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 pending prevents double submit",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 out-of-order delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 delta accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 stream is literal, no injected markup",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 duplicate delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 wrong request rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 oversize delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 no per-token live region",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 malformed source version rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 duplicate source rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 validated completion replaces provisional text",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 source navigation delegated with version",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 late delta ignored after completion",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 stop aborts local request and clears partial",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 stop returns focus",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 explicit retry new identity",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 old request cannot update retry",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 empty citations clear provisional",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 failure discards partial",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 revocation clears and aborts",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 revoked response ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 motion off",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 dispose releases active and removes UI",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 disposed response rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 async failure handled",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 remount aborts old and owns one surface",
+      "passed": true
+    },
+    {
+      "name": "no HTTP requests",
+      "passed": true
+    },
+    {
+      "name": "no page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

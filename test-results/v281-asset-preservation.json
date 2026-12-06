@@ -1,0 +1,9 @@
+{
+  "base": "811846d3103419e4a0aa50cebeb4cb5d833e8c2c",
+  "svgCount": 2105,
+  "svgXmlParsePassed": true,
+  "svgGitDiffEmpty": true,
+  "sortedPathAndDigestSha256": "000e69c96979e682f1475de2e9e06847f51f917835d947f07bbe7316bb95789e",
+  "fullLxmlAssetSuitePassed": false,
+  "limitation": "lxml unavailable in host and existing test image; XML parse and unchanged git diff are narrower checks"
+}

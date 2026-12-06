@@ -1,0 +1,296 @@
+{
+  "version": "2.13.0-rc.1",
+  "suite": "cms-composite-filter",
+  "checks": [
+    {
+      "name": "hidden selection prevents accidental bulk archive",
+      "passed": true
+    },
+    {
+      "name": "hidden selection visible in controlled state",
+      "passed": true
+    },
+    {
+      "name": "reset search restores visible selection",
+      "passed": true
+    },
+    {
+      "name": "new revision requires explicit reselection",
+      "passed": true
+    },
+    {
+      "name": "revoked permission clears old selection",
+      "passed": true
+    },
+    {
+      "name": "controlled archive cannot submit without revision",
+      "passed": true
+    },
+    {
+      "name": "external revision invalidates pending confirmation",
+      "passed": true
+    },
+    {
+      "name": "invalidated confirmation emits no request",
+      "passed": true
+    },
+    {
+      "name": "status filter controls available",
+      "passed": true
+    },
+    {
+      "name": "light/320 status filter exact rows",
+      "passed": true
+    },
+    {
+      "name": "light/320 combined filter empty",
+      "passed": true
+    },
+    {
+      "name": "light/320 combined filter restores matching row",
+      "passed": true
+    },
+    {
+      "name": "light/320 panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "light/320 filter pressed state/labels",
+      "passed": true
+    },
+    {
+      "name": "light/320 keyboard restores all status",
+      "passed": true
+    },
+    {
+      "name": "light/390 status filter exact rows",
+      "passed": true
+    },
+    {
+      "name": "light/390 combined filter empty",
+      "passed": true
+    },
+    {
+      "name": "light/390 combined filter restores matching row",
+      "passed": true
+    },
+    {
+      "name": "light/390 panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "light/390 filter pressed state/labels",
+      "passed": true
+    },
+    {
+      "name": "light/390 keyboard restores all status",
+      "passed": true
+    },
+    {
+      "name": "light/1024 status filter exact rows",
+      "passed": true
+    },
+    {
+      "name": "light/1024 combined filter empty",
+      "passed": true
+    },
+    {
+      "name": "light/1024 combined filter restores matching row",
+      "passed": true
+    },
+    {
+      "name": "light/1024 panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "light/1024 filter pressed state/labels",
+      "passed": true
+    },
+    {
+      "name": "light/1024 keyboard restores all status",
+      "passed": true
+    },
+    {
+      "name": "dark/320 status filter exact rows",
+      "passed": true
+    },
+    {
+      "name": "dark/320 combined filter empty",
+      "passed": true
+    },
+    {
+      "name": "dark/320 combined filter restores matching row",
+      "passed": true
+    },
+    {
+      "name": "dark/320 panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark/320 filter pressed state/labels",
+      "passed": true
+    },
+    {
+      "name": "dark/320 keyboard restores all status",
+      "passed": true
+    },
+    {
+      "name": "dark/390 status filter exact rows",
+      "passed": true
+    },
+    {
+      "name": "dark/390 combined filter empty",
+      "passed": true
+    },
+    {
+      "name": "dark/390 combined filter restores matching row",
+      "passed": true
+    },
+    {
+      "name": "dark/390 panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark/390 filter pressed state/labels",
+      "passed": true
+    },
+    {
+      "name": "dark/390 keyboard restores all status",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 status filter exact rows",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 combined filter empty",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 combined filter restores matching row",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 panel fits viewport",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 filter pressed state/labels",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 keyboard restores all status",
+      "passed": true
+    },
+    {
+      "name": "cross-page selection preserved",
+      "passed": true
+    },
+    {
+      "name": "status filter reports hidden selected item",
+      "passed": true
+    },
+    {
+      "name": "archive stays blocked with hidden selected item",
+      "passed": true
+    },
+    {
+      "name": "explicit pruning retains only filtered selected ids",
+      "passed": true
+    },
+    {
+      "name": "confirmation contains exact selected name and count",
+      "passed": true
+    },
+    {
+      "name": "Escape cancels without changing selection",
+      "passed": true
+    },
+    {
+      "name": "controlled request carries authoritative revision",
+      "passed": true
+    },
+    {
+      "name": "pending state prevents double submit",
+      "passed": true
+    },
+    {
+      "name": "stale receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "failed receipt retains selected row",
+      "passed": true
+    },
+    {
+      "name": "late receipt cannot overwrite newer authoritative rows",
+      "passed": true
+    },
+    {
+      "name": "off-page DOM nodes evicted instead of retained indefinitely",
+      "passed": true
+    },
+    {
+      "name": "sort state and aria-sort agree",
+      "passed": true
+    },
+    {
+      "name": "record label rendered as text",
+      "passed": true
+    },
+    {
+      "name": "dispose removes table and subscriptions",
+      "passed": true
+    },
+    {
+      "name": "review without authoritative revision cannot approve or return",
+      "passed": true
+    },
+    {
+      "name": "review permission and required reason remain enforced",
+      "passed": true
+    },
+    {
+      "name": "controlled review preserves status until receipt",
+      "passed": true
+    },
+    {
+      "name": "failed review preserves reason",
+      "passed": true
+    },
+    {
+      "name": "publication requires confirmation",
+      "passed": true
+    },
+    {
+      "name": "new publication revision cancels confirmation without action",
+      "passed": true
+    },
+    {
+      "name": "error retry waits for authoritative host state",
+      "passed": true
+    },
+    {
+      "name": "duplicate retry not offered while pending",
+      "passed": true
+    },
+    {
+      "name": "loading retains skeleton until host supplies data",
+      "passed": true
+    },
+    {
+      "name": "system data uses authoritative text",
+      "passed": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

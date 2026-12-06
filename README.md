@@ -1,23 +1,44 @@
-# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.8
+# 卑南族 PDS 3D SVG 元件與動效擴充庫 V2.14.0 RC1
 
-2026-12-06（Asia/Taipei）。獨立設計系統與前端元件庫；非正式產品或部署。維持 459 項（250 SVG、175 UI、32 動效、2 播放器）、2,105 個既有 SVG 檔。原始 Logo 由使用者提供，PNG 不重繪、不計入向量資產。其來源與 SHA256 見 `brand/manifest.json`。
+2026-12-06（Asia/Taipei）。此庫是 PDS 元件原始碼、圖冊、互動 adapter 與可重現的離線交付，不是正式產品。MAIN 已重置，舊產品整合與驗收紀錄只保留歷史參考。正式新產品從本庫 main 領用，不恢復舊產品程式。
 
-## V2.8 新增
+## 最新版本與下載
 
-原地升級 `recording`（跟讀／錄音與音文同步）、`conversation-list`、`attachment-preview`、`chat`、`notification-center`。原生 MediaRecorder 搭配本機音訊波形、音段跳轉與回聽；取消／卸載釋放串流；60 秒、5 MB 錄音上限。附件最多 3 件合計 10 MB，SVG 不直接預覽；私訊語音必須明確加入附件。私訊、通知由呼叫端回填正式結果，不自動連網、傳送、儲存伺服器資料；維持深淺色、按下／選取斜紋（無菱形）、60 ± 5 FPS 目標及降低動態。
+- 版本：2.14.0-rc.1；整合既有 V2.8.1–V2.14 研發歷史與 V2.10 離線交付。
+- 既有圖冊 459 項：250 SVG 元件、175 UI、32 動效原型、2 播放器。另有 2 個 PAI 專項呈現 adapter；在圖冊補充入口中可操作，不混入既有 459 項統計。
+- 2,105 個 SVG 原件與原始 Logo 保留，文化核定標記不變。
+- [完整離線圖冊 ZIP](offline/PDS-3D-SVG-CDEL-V2.14.0-RC1-offline.zip)：解壓後開啟 index.html；內含單輪、多輪問答及 CMS 受控分頁的獨立互動頁。SHA256 見 [offline 收據](test-results/offline-v214-build.json)。
+- [新版交付及驗證](V2.14-HANDOFF.md)；[CHANGELOG](CHANGELOG.md)；[正式領用契約](INTEGRATION.md)。
 
-## 使用方式
+## 累積成果與領用方式
 
-- 直接開啟 `index.html`，在搜尋列搜尋上述元件名稱，或用「平台業務元件」分類。
-- `npm run build` 重建 HTML、元件片段與 adapter。需 Node 22.13+（或支援 stripTypeScriptTypes 的更新版本）、Python 3；`npm run test:types` 需 TypeScript。
-- `npm run test:communication` 需 Python Playwright 與 Chromium；原生錄音管線以本機合成 WebAudio 測試串流驗證，並非實體麥克風／真實權限授權測試。`QA.json` 與 `test-results/communication-browser.json` 為本輪證據。
-- `PDSCommunication` 提供受控掛載，詳細契約見 `INTEGRATION.md`、`types/communication.d.ts`。`demo` 預設 false；正式模式授權、資料傳輸、內容權利、版本／冪等及回覆順序由既有 MAIN API Client 實作，並非新增後端或正式 API 版本。
-- 私有設計視圖索引 `page-index.csv` 為可選本機輸入，不納入公開 GitHub 原始碼交付；省略時仍可使用全部 459 個元件展示。
+| 模組 | 範圍及領用 |
+| --- | --- |
+| 共用動效 | 60 ± 5 FPS 排程目標、離屏治理、Shadow DOM、動效密度與浮層生命週期；pds-motion-clock.js、pds-motion.js |
+| 深度元件 | 深淺色、斜紋按鈕及 Tabs、文化裝飾不遮文字；pds-components.js、pds.css、styles/、themes/、skins/ |
+| 播放器與族語 | 點擊波紋播放及速度控制、影片控制隱藏/喚回、預載、播放序列、錄音及回聽；media-players.js、pds-playback.js、PDSCommunication |
+| 業務元件 | 地圖、社群、對話、通知、附件；PDSBusiness、PDSCommunication |
+| CMS | 複合篩選、選擇器、逐筆回覆、版本安全、受控服務端分頁；PDSCMS，見 types/cms.d.ts |
+| PAI V2 | 單輪 [PDSAnswer](ANSWER-INTEGRATION.md)、多輪 [PDSAnswerSession](ANSWER-SESSION-INTEGRATION.md)；權威歷史、來源、回饋、配額及降級，非新的 AI 後端 |
+| 產品介接 | pds-integrate.js、src/integration.ts、types/；正式 API、RBAC、資料與權利由新 MAIN 實作 |
 
-## 文化與權利
+## 建置與測試
 
-本庫設計 SVG 依原資產的 `status`、`note` 保存待文化核定狀態。使用者提供的品牌 Logo 保持原始位元組；此版包含使用者指定交付的設計元件、合成華語測試音訊與文化圖形測試影片，不包含私有真人／族語錄音、未公開研究原圖、正式資料、憑證或金鑰。公開原始碼交付不代表文化定稿、正式產品發布或授權第三方任意再利用。原套件 `UNLICENSED` 保留，沒有新增開源授權。
+使用 Node 22.13+（需支援 stripTypeScriptTypes）、Python 3，型別檢查需 TypeScript，瀏覽器檢查需 Playwright 與相容 Chromium，Python 結構檢查需 lxml。
 
-## 驗收
+- npm run build：重建 index.html、元件片段及 adapter。
+- npm run build:offline：重建完整離線 ZIP，含 SHA256SUMS.txt。
+- npm run test:answer：單輪與多輪問答回歸。
+- npm run test:release：離線圖冊與補充頁面連結/互動檢查。
+- npm run test:types、npm run check:adapter、npm test、npm run test:assets、npm run test:buttons：型別、adapter、單元與來源結構驗證。
+- npm run pack:runtime：產生領用 npm tarball；不發布至 npm registry。
 
-本輪 Chromium 新增 60/60 項檢查通過；實際原生 MediaRecorder 處理合成音訊、音紋、回聽、草稿保留、權威回覆及資源清理。5 秒排程約 60.00 FPS、P95 16.7 ms，並非實體繪製 FPS。2,105 SVG 雜湊保留、TypeScript Strict、資產結構檢查通過。未接正式 API、未完成實體麥克風權限及實體裝置、跨瀏覽器驗收。未部署正式網站。
+## 維護方式（使用者 2026-12-06 最新指示）
+
+本庫只以 main 為有效研發與領用基準；先讀取最新 main、使用獨立工作目錄實作與測試，不建立新的遠端分支。每批成果完成必要驗證後，以非強制更新方式直接提交 main，同步更新 README、CHANGELOG、版本與實際測試收據；既有分支/PR 只供追溯，不再作平行開發。不清空歷史、不得覆蓋同時提交的變更；若 main 已移動，先重核差異與驗證。
+
+## 驗證與權利界線
+
+本庫包含使用者指定設計及合成示範資料，非正式資料、私有錄音、研究原圖或帳戶金鑰。使用者提供 Logo 原始位元組及權利狀態見 brand/manifest.json。文化待核定標記保留，UNLICENSED 不變。公開原始碼不等於文化核定或第三方自由重用許可。
+
+最新測試以 V2.14-HANDOFF.md 與 test-results/v214-release.json 為準；QA.json、DELIVERY.json 和舊版本交接文件保留歷史原始證據。排程 FPS 不等於實體顯示繪製 FPS；正式 API、真實資料、實機與跨瀏覽器、MAIN 產品整合、總管獨立驗收及正式部署尚未完成。不得以圖冊示範當作正式產品。

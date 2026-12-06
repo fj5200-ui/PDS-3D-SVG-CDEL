@@ -1,0 +1,16 @@
+/* Controlled session layout; reuse PDS surfaces and tokens. */
+.pds-answer-session{display:grid;gap:12px;min-width:0;color:var(--ink);overflow-wrap:anywhere}
+.pds-session-quota,.pds-session-feedback-status{color:var(--muted);margin:0}.pds-session-feedback-status:empty{display:none}
+.pds-session-history{display:grid;gap:12px;min-width:0}
+.pds-session-turn{display:grid;gap:10px;min-width:0;padding:clamp(12px,3vw,18px);border:1px solid var(--line);border-radius:var(--radius,15px);background:var(--surface);box-shadow:var(--pds-panel-shadow)}
+.pds-session-question{justify-self:end;max-width:95%;padding:9px 12px;border:1px solid var(--line);border-radius:12px 4px 12px 12px;background:var(--surface2);font-weight:600}
+.pds-session-response,.pds-session-question{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.pds-session-sources{display:grid;gap:6px;padding:0;margin:0;list-style:none}.pds-session-sources li{display:grid;gap:3px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface2)}
+.pds-session-sources button{justify-content:start;text-align:start;width:100%}.pds-session-sources small{color:var(--muted)}
+.pds-session-suggestions,.pds-session-feedback{display:flex;gap:8px;flex-wrap:wrap;min-width:0}.pds-answer-session .u-btn{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.pds-session-feedback [aria-pressed=true]{border-color:var(--pds-focus);font-weight:700;box-shadow:inset 0 -3px 0 var(--pds-focus)}
+.pds-session-current{min-width:0}.pds-answer-session [hidden]{display:none!important}
+.pds-session-turn[data-session-enter=true]{animation:pds-session-enter 180ms var(--ease,ease-out) both}
+@keyframes pds-session-enter{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pds-answer-session *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[data-pds-motion=reduced] .pds-answer-session *,[data-pds-motion=off] .pds-answer-session *,.reduced .pds-answer-session *{animation:none!important;transition:none!important;scroll-behavior:auto!important}

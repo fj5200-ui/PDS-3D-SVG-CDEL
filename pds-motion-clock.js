@@ -1,4 +1,4 @@
-/* PDS Motion Clock 2.5.0 — dependency-free, opt-in 60 Hz animation ownership.
+/* PDS Motion Clock 2.6.0 — dependency-free, opt-in 60 Hz animation ownership.
  * Measures JavaScript callbacks/updates, NOT compositor or painted-frame FPS.
  * Native Animation objects are never patched. Use the returned handle for
  * pause/resume/seek after capture; Animation.currentTime remains read/write.
@@ -26,7 +26,8 @@
   var rafId = null, nextUpdate = null, destroyed = false, mode = 'system';
   var rafCount = 0, updateCount = 0, subscriberCalls = 0, errorCount = 0;
   var longTaskCount = 0, longTaskDuration = 0, longTaskObserver = null;
-  var mutationObserver = null, intersectionObserver = null;
+  var lifecycleOwners = new Map(), lifecycleObservers = new Map();
+  var intersectionObserver = null;
   var mediaQuery = env.matchMedia ? env.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var longTasksSupported = !!(env.PerformanceObserver &&
     env.PerformanceObserver.supportedEntryTypes &&
@@ -40,22 +41,46 @@
     var value = watched.get(element);
     return value ? value.visible : true;
   }
-  function inScope(scope, element) { return !!element && (scope === element || !!scope.contains?.(element)); }
-  function suspendedElement(element) { return Array.from(suspended.keys()).some(scope => inScope(scope, element)); }
-  // Temporary overlay suspension must not change user pause/seek state.
-  // Reference counts permit nested overlays without prematurely resuming work.
+  // DOM contains() stops at a shadow boundary and does not follow slots.
+  // Walk the composed ancestry as well, including nested closed shadow roots
+  // when the caller provides a descendant reference.
+  function composedParent(node) { return node && (node.assignedSlot || node.parentNode || node.host || null); }
+  function inScope(scope, element) {
+    if (!scope || !element) return false;
+    if (scope === element || scope.contains?.(element)) return true;
+    for (var node = composedParent(element); node; node = composedParent(node)) {
+      if (node === scope) return true;
+    }
+    return false;
+  }
+  function suspendedElement(element) {
+    if (!element || !suspended.size) return false;
+    for (var scope of suspended.keys()) if (inScope(scope, element)) return true;
+    return false;
+  }
+  function syncScopeRecords() {
+    subscriptions.forEach(function (record) {
+      var blocked = suspendedElement(record.element);
+      if (record.scopeBlocked !== blocked) {
+        record.scopeBlocked = blocked; resetRecord(record);
+      }
+    });
+  }
+  // A suspension generation is independent of user pause/seek state. A stale
+  // release from a removed scope cannot affect a later lock on the same node.
   function suspend(scope) {
     if (destroyed || !scope || typeof scope.contains !== 'function') throw new TypeError('suspend requires a live element scope.');
-    suspended.set(scope, (suspended.get(scope) || 0) + 1);
-    subscriptions.forEach(record => { if (inScope(scope, record.element)) resetRecord(record); });
-    stopTickIfIdle();
+    if (!connected(scope)) return function () {};
+    var lock = suspended.get(scope);
+    if (!lock) { lock = { count: 0 }; suspended.set(scope, lock); refreshLifecycle(scope); }
+    lock.count++;
+    syncScopeRecords(); stopTickIfIdle();
     var released = false;
     return function release() {
       if (released) return; released = true;
-      var count = suspended.get(scope) || 0;
-      if (count <= 1) suspended.delete(scope); else suspended.set(scope, count - 1);
-      subscriptions.forEach(record => { if (inScope(scope, record.element)) resetRecord(record); });
-      requestTick();
+      if (suspended.get(scope) !== lock) return;
+      if (--lock.count <= 0) { suspended.delete(scope); dropLifecycle(scope); }
+      syncScopeRecords(); requestTick();
     };
   }
   function eligible(record) {
@@ -85,14 +110,77 @@
     var height = env.innerHeight || (doc && doc.documentElement.clientHeight) || Infinity;
     return box.width > 0 && box.height > 0 && box.bottom > 0 && box.right > 0 && box.top < height && box.left < width;
   }
-  function detachRemoved() {
+  // A document MutationObserver cannot see mutations inside shadow trees.
+  // Share one observer per relevant physical root (not one per subscriber).
+  // Observe both physical and composed ancestry so slot reassignment/reparenting
+  // can rearm a fully idle clock, and paused/offscreen removal still cleans up.
+  function lifecycleRoots(element) {
+    var roots = new Set();
+    if (doc && doc.documentElement) roots.add(doc.documentElement);
+    function collectPhysical(node) {
+      var root = node && node.getRootNode?.();
+      while (root && root.host && !roots.has(root)) {
+        roots.add(root); root = root.host.getRootNode?.();
+      }
+    }
+    collectPhysical(element);
+    for (var node = element; node; node = composedParent(node)) {
+      if (node.assignedSlot) collectPhysical(node.assignedSlot);
+    }
+    return roots;
+  }
+  function releaseRoot(root) {
+    var entry = lifecycleObservers.get(root);
+    if (!entry || --entry.count > 0) return;
+    entry.observer.disconnect();
+    root.removeEventListener?.('slotchange', detachRemoved);
+    lifecycleObservers.delete(root);
+  }
+  function refreshLifecycle(element) {
+    if (!env.MutationObserver || !element) return;
+    var old = lifecycleOwners.get(element) || new Set(), roots = lifecycleRoots(element);
+    roots.forEach(function (root) {
+      if (old.has(root)) return;
+      var entry = lifecycleObservers.get(root);
+      if (!entry) {
+        var observer = new env.MutationObserver(detachRemoved);
+        observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['slot','name'] });
+        root.addEventListener?.('slotchange', detachRemoved);
+        entry = { observer: observer, count: 0 }; lifecycleObservers.set(root, entry);
+      }
+      entry.count++;
+    });
+    old.forEach(function (root) { if (!roots.has(root)) releaseRoot(root); });
+    lifecycleOwners.set(element, roots);
+  }
+  function dropLifecycle(element) {
+    if (watched.has(element) || suspended.has(element)) return;
+    var roots = lifecycleOwners.get(element);
+    if (!roots) return;
+    lifecycleOwners.delete(element); roots.forEach(releaseRoot);
+  }
+  function detachRemoved(records) {
+    if (destroyed) return;
+    // Media counters and live labels replace text nodes frequently. Their
+    // text-only mutations cannot change scope ancestry or remove an element.
+    if (Array.isArray(records) && records.length && !records.some(function (record) {
+      if (record.type === 'attributes') return record.attributeName === 'slot' || record.target.localName === 'slot';
+      return Array.from(record.addedNodes || []).concat(Array.from(record.removedNodes || [])).some(function (node) {
+        return node.nodeType === 1 || node.nodeType === 11;
+      });
+    })) return;
     Array.from(subscriptions).forEach(function (record) {
-      if (record.element && !connected(record.element)) {
+      if (subscriptions.has(record) && record.element && !connected(record.element)) {
         record.unsubscribe();
         if (record.onDetach) record.onDetach();
       }
     });
-    stopTickIfIdle();
+    Array.from(suspended.keys()).forEach(function (scope) {
+      if (!connected(scope)) { suspended.delete(scope); dropLifecycle(scope); }
+    });
+    // A connected node may have moved into or out of a shadow tree.
+    Array.from(lifecycleOwners.keys()).forEach(refreshLifecycle);
+    syncScopeRecords(); stopTickIfIdle(); requestTick();
   }
   function observeElement(element) {
     if (!element) return;
@@ -100,10 +188,7 @@
     if (current) { current.count++; return; }
     watched.set(element, { count: 1, visible: initialVisibility(element) });
     if (intersectionObserver) intersectionObserver.observe(element);
-    if (!mutationObserver && env.MutationObserver && doc && doc.documentElement) {
-      mutationObserver = new env.MutationObserver(detachRemoved);
-      mutationObserver.observe(doc.documentElement, { childList: true, subtree: true });
-    }
+    refreshLifecycle(element);
   }
   function unobserveElement(element) {
     if (!element) return;
@@ -111,7 +196,7 @@
     if (!current || --current.count > 0) return;
     watched.delete(element);
     if (intersectionObserver) intersectionObserver.unobserve(element);
-    if (!watched.size && mutationObserver) { mutationObserver.disconnect(); mutationObserver = null; }
+    dropLifecycle(element);
   }
   if (env.IntersectionObserver) {
     intersectionObserver = new env.IntersectionObserver(function (entries) {
@@ -147,7 +232,7 @@
     var record = { callback: callback, element: options.element || null,
       essential: !!options.essential, interval: 1000 / Math.min(TARGET, requested),
       created: now(), activeElapsed: 0, last: null, next: null, paused: false,
-      onDetach: onDetach || null, unsubscribe: null };
+      onDetach: onDetach || null, unsubscribe: null, scopeBlocked: suspendedElement(options.element) };
     var removed = false;
     function unsubscribe() {
       if (removed) return;
@@ -348,11 +433,15 @@
   }
   function cleanup(element) {
     Array.from(handles).forEach(function (handle) {
-      if (handle._element === element || element && element.contains && element.contains(handle._element)) handle.cancel();
+      if (handle._element === element || inScope(element, handle._element)) handle.cancel();
     });
     Array.from(subscriptions).forEach(function (record) {
-      if (record.element === element || element && element.contains && element.contains(record.element)) record.unsubscribe();
+      if (record.element === element || inScope(element, record.element)) record.unsubscribe();
     });
+    Array.from(suspended.keys()).forEach(function (scope) {
+      if (inScope(element, scope)) { suspended.delete(scope); dropLifecycle(scope); }
+    });
+    syncScopeRecords(); stopTickIfIdle(); requestTick();
   }
   function percentile(values, fraction) {
     if (!values.length) return null;
@@ -369,10 +458,10 @@
   }
   function getStats() {
     var after = now() - 2000;
-    return Object.assign({ version: '2.5.0', targetFps: TARGET, acceptableRange: [55, 65],
+    return Object.assign({ version: '2.6.0', targetFps: TARGET, acceptableRange: [55, 65],
       mode: mode, effectiveMode: effectiveMode(), hidden: hidden(), destroyed: destroyed,
       subscriptions: subscriptions.size, activeSubscriptions: hidden() ? 0 : Array.from(subscriptions).filter(eligible).length,
-      trackedGroups: handles.size, watchedElements: watched.size, suspendedScopes: suspended.size, rafPending: rafId !== null,
+      trackedGroups: handles.size, watchedElements: watched.size, suspendedScopes: suspended.size, lifecycleRoots: lifecycleObservers.size, rafPending: rafId !== null,
       totalRafCallbacks: rafCount, totalSchedulerUpdates: updateCount, totalSubscriberCalls: subscriberCalls,
       subscriberErrors: errorCount, longTasks: { supported: longTasksSupported, count: longTasksSupported ? longTaskCount : null,
         totalDurationMs: longTasksSupported ? longTaskDuration : null },
@@ -442,7 +531,10 @@
     Array.from(measurements).forEach(function (measurement) { measurement.finish('destroyed'); });
     stopTickIfIdle();
     if (intersectionObserver) intersectionObserver.disconnect();
-    if (mutationObserver) mutationObserver.disconnect();
+    lifecycleObservers.forEach(function (entry, root) {
+      entry.observer.disconnect(); root.removeEventListener?.('slotchange', detachRemoved);
+    });
+    lifecycleObservers.clear(); lifecycleOwners.clear();
     if (longTaskObserver) longTaskObserver.disconnect();
     if (doc) doc.removeEventListener('visibilitychange', visibilityChanged);
     if (mediaQuery) {

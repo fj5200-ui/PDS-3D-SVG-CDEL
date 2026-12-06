@@ -50,7 +50,7 @@ export interface RuntimeEnvironment {
   };
 }
 export interface IntegrationAPI {
-  readonly version: '2.8.0';
+  readonly version: '2.9.1';
   mountComponent(host: HTMLElement, id: string, options?: MountOptions): ComponentHandle;
   mountMotion(host: HTMLElement, id: string, options?: MotionOptions): MotionHandle;
   mountSVG(host: HTMLElement, svgSource: string, options?: SVGOptions): MotionHandle;

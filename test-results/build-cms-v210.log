@@ -1,0 +1,88 @@
+
+> @pds/3d-svg-motion@2.10.0-rc.1 build
+> python3 scripts/build.py
+
+Built pds-integrate.js from src/integration.ts; JavaScript syntax passed. No tsc type check was performed.
+(node:21) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exported 175 UI fragments.
+/work/tests/media-browser.html: 827458 bytes
+{"version": "2.10.0-rc.1", "html_bytes": 7500299, "svg": 250, "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": 459}
+
+> @pds/3d-svg-motion@2.10.0-rc.1 test:cms-filter
+> node --test tests/cms-composite-filter.browser.cjs
+
+hidden selection prevents accidental bulk archive true
+hidden selection visible in controlled state true
+reset search restores visible selection true
+new revision requires explicit reselection true
+revoked permission clears old selection true
+controlled archive cannot submit without revision true
+external revision invalidates pending confirmation true
+invalidated confirmation emits no request true
+status filter controls available true
+light/320 status filter exact rows true
+light/320 combined filter empty true
+light/320 combined filter restores matching row true
+light/320 panel fits viewport true
+light/320 filter roving state/labels true
+light/320 keyboard restores all status true
+light/390 status filter exact rows true
+light/390 combined filter empty true
+light/390 combined filter restores matching row true
+light/390 panel fits viewport true
+light/390 filter roving state/labels true
+light/390 keyboard restores all status true
+light/1024 status filter exact rows true
+light/1024 combined filter empty true
+light/1024 combined filter restores matching row true
+light/1024 panel fits viewport true
+light/1024 filter roving state/labels true
+light/1024 keyboard restores all status true
+dark/320 status filter exact rows true
+dark/320 combined filter empty true
+dark/320 combined filter restores matching row true
+dark/320 panel fits viewport true
+dark/320 filter roving state/labels true
+dark/320 keyboard restores all status true
+dark/390 status filter exact rows true
+dark/390 combined filter empty true
+dark/390 combined filter restores matching row true
+dark/390 panel fits viewport true
+dark/390 filter roving state/labels true
+dark/390 keyboard restores all status true
+dark/1024 status filter exact rows true
+dark/1024 combined filter empty true
+dark/1024 combined filter restores matching row true
+dark/1024 panel fits viewport true
+dark/1024 filter roving state/labels true
+dark/1024 keyboard restores all status true
+cross-page selection preserved true
+status filter reports hidden selected item true
+archive stays blocked with hidden selected item true
+explicit pruning retains only filtered selected ids true
+confirmation contains exact selected name and count true
+Escape cancels without changing selection true
+controlled request carries authoritative revision true
+pending state prevents double submit true
+stale receipt rejected true
+failed receipt retains selected row true
+late receipt cannot overwrite newer authoritative rows true
+off-page DOM nodes evicted instead of retained indefinitely true
+sort state and aria-sort agree true
+record label rendered as text true
+dispose removes table and subscriptions true
+offline HTML opens via file URL with full catalog true
+offline detail CMS filter works true
+downloaded standalone component also works offline true
+offline catalog and component make no HTTP requests true
+no browser JavaScript errors true
+✔ CMS composite filters, revision safety, keyboard, touch and offline artifact (4662.259038ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5317.86337

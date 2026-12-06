@@ -1,0 +1,63 @@
+
+> @pds/3d-svg-motion@2.9.0-rc.1 test:shadow-motion
+> node --test tests/shadow-motion.browser.cjs
+
+nested closed shadow motion suspended, sibling still running true
+nested reference count keeps first scope suspended true
+last release resumes scope true
+scope release preserves explicit pause true
+cleanup host cancels composed descendants only true
+paused descendant removed inside closed shadow releases ownership true
+fully suspended scheduler stops rAF true
+reparent out of suspended scope rearms idle scheduler true
+detached suspension without subscribers pruned true
+stale release cannot release a new lock generation true
+new lock releases exactly once true
+slotted light DOM follows shadow wrapper suspension true
+slot reassignment rearms without releasing scope true
+scheduler cadence measured against unchanged 55–65 Hz bounds true
+48 shadow cells share only two lifecycle observers true
+48 animation groups and 48 text-update subscribers retain cadence true
+all tracked resources released true
+no browser JavaScript errors true
+✔ composed-tree ownership and lifecycle in Chromium (12609.044043ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13247.666321
+
+> @pds/3d-svg-motion@2.9.0-rc.1 test:prefetch-http
+> node --test tests/prefetch-http.browser.cjs
+
+no eager request before play
+valid HTTP audio prefetched into memory
+continuous playback consumes Blob, no second HTTP request
+reject prefetch /html
+reject prefetch /partial
+reject prefetch /private
+reject prefetch /large
+reject prefetch /stream-large
+reject prefetch /redirect
+redirect target not fetched
+pause aborts outstanding request and clears cache
+replacement invalidates in-flight prefetch
+preload is opt-in
+stale ended event cannot advance new selection
+unmount clears memory and abort handle
+no browser JS errors
+✔ real same-origin HTTP prefetch and session lifecycle (17874.726013ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18566.044858
+
+> @pds/3d-svg-motion@2.9.0-rc.1 test:types
+> tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts types/motion-clock.d.ts

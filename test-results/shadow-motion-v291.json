@@ -1,0 +1,148 @@
+{
+  "suite": "shadow-motion",
+  "checks": [
+    {
+      "name": "nested closed shadow motion suspended, sibling still running",
+      "passed": true
+    },
+    {
+      "name": "nested reference count keeps first scope suspended",
+      "passed": true
+    },
+    {
+      "name": "last release resumes scope",
+      "passed": true
+    },
+    {
+      "name": "scope release preserves explicit pause",
+      "passed": true
+    },
+    {
+      "name": "cleanup host cancels composed descendants only",
+      "passed": true
+    },
+    {
+      "name": "paused descendant removed inside closed shadow releases ownership",
+      "passed": true
+    },
+    {
+      "name": "fully suspended scheduler stops rAF",
+      "passed": true
+    },
+    {
+      "name": "reparent out of suspended scope rearms idle scheduler",
+      "passed": true
+    },
+    {
+      "name": "detached suspension without subscribers pruned",
+      "passed": true
+    },
+    {
+      "name": "stale release cannot release a new lock generation",
+      "passed": true
+    },
+    {
+      "name": "new lock releases exactly once",
+      "passed": true
+    },
+    {
+      "name": "slotted light DOM follows shadow wrapper suspension",
+      "passed": true
+    },
+    {
+      "name": "slot reassignment rearms without releasing scope",
+      "passed": true
+    },
+    {
+      "name": "scheduler cadence measured against unchanged 55–65 Hz bounds",
+      "passed": true,
+      "details": 60.00160539412426
+    },
+    {
+      "name": "48 shadow cells share only two lifecycle observers",
+      "passed": true
+    },
+    {
+      "name": "48 animation groups and 48 text-update subscribers retain cadence",
+      "passed": true,
+      "details": 60.0028094960968
+    },
+    {
+      "name": "all tracked resources released",
+      "passed": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "scheduler": {
+    "requestedDurationMs": 5000,
+    "durationMs": 5000.899999976158,
+    "completed": true,
+    "interruptedBy": null,
+    "targetFps": 60,
+    "acceptableRange": [
+      55,
+      65
+    ],
+    "withinTarget": true,
+    "samples": {
+      "raf": 300,
+      "updates": 300
+    },
+    "longTasks": {
+      "supported": true,
+      "count": 0,
+      "totalDurationMs": 0,
+      "maxDurationMs": 0
+    },
+    "limitation": "Measures rAF callback and scheduler update cadence, not painted/compositor FPS. Hardware, browser load and display refresh rate can prevent 55–65 FPS.",
+    "rafCallbackFps": 60.00160539412426,
+    "schedulerUpdateFps": 60.00160539412426,
+    "p95FrameIntervalMs": 16.799999999999272,
+    "p95UpdateIntervalMs": 16.799999999999272,
+    "schedulerCost": {
+      "meanMs": 0.12633333345254263,
+      "p95Ms": 0.20000004768371582,
+      "maxMs": 0.30000001192092896
+    }
+  },
+  "stress": {
+    "requestedDurationMs": 5000,
+    "durationMs": 5000.699999988079,
+    "completed": true,
+    "interruptedBy": null,
+    "targetFps": 60,
+    "acceptableRange": [
+      55,
+      65
+    ],
+    "withinTarget": true,
+    "samples": {
+      "raf": 300,
+      "updates": 300
+    },
+    "longTasks": {
+      "supported": true,
+      "count": 0,
+      "totalDurationMs": 0,
+      "maxDurationMs": 0
+    },
+    "limitation": "Measures rAF callback and scheduler update cadence, not painted/compositor FPS. Hardware, browser load and display refresh rate can prevent 55–65 FPS.",
+    "rafCallbackFps": 60.0028094960968,
+    "schedulerUpdateFps": 60.0028094960968,
+    "p95FrameIntervalMs": 16.700000000000728,
+    "p95UpdateIntervalMs": 16.700000000000728,
+    "schedulerCost": {
+      "meanMs": 0.5663333344459534,
+      "p95Ms": 0.9000000357627869,
+      "maxMs": 1.300000011920929
+    }
+  },
+  "passed": true
+}

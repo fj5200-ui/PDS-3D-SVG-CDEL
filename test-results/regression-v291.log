@@ -1,0 +1,91 @@
+
+> @pds/3d-svg-motion@2.9.1-rc.1 build
+> python3 scripts/build.py
+
+Built pds-integrate.js from src/integration.ts; JavaScript syntax passed. No tsc type check was performed.
+(node:21) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exported 175 UI fragments.
+/work/tests/media-browser.html: 825702 bytes
+{"version": "2.9.1-rc.1", "html_bytes": 7487682, "svg": 250, "ui": 175, "motion": 32, "media": 2, "unique_catalog_items": 459}
+
+> @pds/3d-svg-motion@2.9.1-rc.1 test:assets
+> python3 tests/test_assets.py
+
+{
+  "kind": "source-and-structure",
+  "version": "2.9.1-rc.1",
+  "errors": [],
+  "svg_files": 2105,
+  "assets": 250,
+  "ui_fragments": 175,
+  "motions": 32,
+  "unique_catalog_items": 459,
+  "inline_scripts_checked": 7,
+  "browser_validation": "not performed by this test"
+}
+
+> @pds/3d-svg-motion@2.9.1-rc.1 test:buttons
+> python3 tests/test_buttons.py
+
+SVG state checks: 48
+
+> @pds/3d-svg-motion@2.9.1-rc.1 test
+> node --test tests/*.test.cjs
+
+✔ spinner pause/resume controls the captured timeline, not only a CSS class (31.668061ms)
+✔ local reduced-motion cancels already captured infinite decoration (8.405442ms)
+✔ disposing an export before its timeout revokes the blob URL (6.653594ms)
+✔ motion replays cancel previous ownership, including local reduced-mode early return (6.734925ms)
+✔ motion handle remains compatible with array returns and timeline controls (5.722818ms)
+✔ offscreen preview replay does not accumulate idle animation groups (9.450406ms)
+✔ invalid motion identifiers and preview speeds are safely rejected (5.432882ms)
+✔ mount creates an owned child, preserves host content and isolates theme (8.32988ms)
+✔ explicit SVG theme attributes follow their own scope independently (1.124149ms)
+✔ system theme follows media changes and unmount removes every subscription (1.125868ms)
+✔ rapid entry replay cancels the preceding animation group (1.504864ms)
+✔ existing pdsHandle is reused instead of being tracked a second time (0.590514ms)
+✔ per-instance reduced mode does not mutate another instance or the global clock (0.889007ms)
+✔ radio names are unique per component instance (0.836781ms)
+✔ invalid inputs fail explicitly and failed SVG mounts leave no subscriptions (2.221774ms)
+✔ invalid animation speed is rejected before starting a new preview (0.611369ms)
+✔ UMD exports and explicit environment support Node import without a browser (3.018264ms)
+✔ real-browser SVG sanitization, duplicate identifiers and animation scoping (1314.961318ms)
+✔ local off remains off while the global clock is full (6.193097ms)
+✔ reduced ancestor class suppresses decorative media movement (4.432055ms)
+✔ an inner full setting cannot weaken an ancestor off or global reduced (2.444308ms)
+✔ scope precedence crosses a composed Shadow DOM boundary (2.476087ms)
+✔ scope restrictions do not mutate the shared clock or sibling component (4.313221ms)
+✔ without a shared clock the operating-system preference is the base policy (2.128295ms)
+✔ single global rAF; 120 Hz source dispatches 60 Hz and lower subscribers (5.797912ms)
+✔ 144 Hz and 59.94 Hz sources do not alter elapsed animation time (7.327546ms)
+✔ slow frame delivers actual delta once, never a catch-up burst (0.517179ms)
+✔ reduced/off suspend decoration, retain essential sync and emit mode events (2.177889ms)
+✔ hidden page suspends; resume preserves wall time without decorative jump (0.67236ms)
+✔ offscreen elements stop scheduling; removal releases subscriptions (1.311633ms)
+✔ no IntersectionObserver uses scroll/resize visibility fallback (0.679338ms)
+✔ captured animation supports pause, seek, native currentTime and finish promise (1.655329ms)
+✔ reduced capture finishes finite transitions and cancels infinite decoration (0.757703ms)
+✔ detached captured element cancels animations and releases the clock (0.795714ms)
+✔ measurement labels simulated callback cadence and reports unsupported long tasks (2.218854ms)
+✔ measurement interrupted by hiding is not an FPS pass (0.271976ms)
+✔ destroy releases active work, timers and event listeners (0.589964ms)
+✔ nested overlay suspension preserves user pause state and skips covered frames (0.68534ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1458.563604
+
+> @pds/3d-svg-motion@2.9.1-rc.1 check:adapter
+> node scripts/build-integration.cjs --check
+
+PDS integration UMD matches TypeScript source; JavaScript syntax passed.
+(node:305) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @pds/3d-svg-motion@2.9.1-rc.1 test:types
+> tsc --noEmit --strict --target ES2021 --lib ES2021,DOM,DOM.Iterable src/integration.ts types/business.d.ts types/integration.d.ts types/cms.d.ts types/communication.d.ts types/motion-clock.d.ts

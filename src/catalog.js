@@ -23,14 +23,14 @@ function initialiseMotionTools(){
    const b=$('perf-measure');b.disabled=true;$('perf-state').textContent='正在量測 5 秒，請保持分頁可見…';
    try{
      const result=await PDSMotionClock.measure(5000);
-     report={version:'2.8.0',section,theme:document.documentElement.dataset.theme,motionMode:PDSMotionClock.getStats().mode,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},userAgent:navigator.userAgent,measuredAt:new Date().toISOString(),...result};
+     report={version:catalogVersion,section,theme:document.documentElement.dataset.theme,motionMode:PDSMotionClock.getStats().mode,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},userAgent:navigator.userAgent,measuredAt:new Date().toISOString(),...result};
      $('fps-summary').textContent=`更新 ${format(result.schedulerUpdateFps)} FPS · ${result.completed?(result.withinTarget?'落在目標範圍':'未達目標範圍'):'量測中斷'}`;
      const entries=[['rAF 回呼 FPS',format(result.rafCallbackFps)],['排程更新 FPS',format(result.schedulerUpdateFps)],['更新間隔 p95',format(result.p95UpdateIntervalMs)+' ms'],['排程成本 p95',format(result.schedulerCost?.p95Ms)+' ms'],['長任務',result.longTasks?.supported?result.longTasks.count+' 次':'瀏覽器未支援'],['採樣時間',format(result.durationMs)+' ms']];
      $('perf-result').innerHTML=entries.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
      $('perf-state').textContent=result.completed?'量測完成；更新頻率不等於螢幕實際繪製幀率。':'分頁可見性變更，請重新量測。';$('perf-export').disabled=false;
    }catch(error){$('perf-state').textContent='無法量測：'+error.message}finally{b.disabled=false}
  };
- $('perf-export').onclick=()=>report&&dl(JSON.stringify(report,null,2),'PDS-3D-V2.8-performance.json','application/json');
+ $('perf-export').onclick=()=>report&&dl(JSON.stringify(report,null,2),'PDS-3D-V'+catalogVersion+'-performance.json','application/json');
  let cacheRunning=[];
  addEventListener('pagehide',event=>{
    document.querySelectorAll('pds-audio-player,pds-video-player').forEach(p=>p.media?.pause());

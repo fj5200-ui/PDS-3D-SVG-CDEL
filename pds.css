@@ -404,3 +404,40 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-notify-row{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 2px 0 var(--pds-lo)}.pds-notify-row[data-read=false]{border-left:3px solid var(--pds-focus)}.pds-notify-row>div{min-width:0;flex:1;overflow-wrap:anywhere}.pds-notify-row p{margin:4px 0;font-size:13px}.pds-notify-row button{flex:none;white-space:normal;max-width:45%;font-size:12px}
 .pds-business-practice [hidden],.pds-business-chat [hidden]{display:none!important}
 @media(max-width:600px){.pds-brand-mark{width:36px;height:36px}.pds-practice-reference,.pds-record-panel,.pds-chat-voice{padding:8px}.pds-cue{font-size:13px}.pds-notify-row{padding:8px}.pds-notify-row button{padding-left:6px;padding-right:6px}}
+
+/* V2.9.1: keep the 3D trim in its own visual layer. Reserve the full
+   scaled corner footprint and do not lift cards on touch/reduced motion. */
+.pds-cultural-card .copy{isolation:isolate;padding-inline-end:44px;overflow-wrap:anywhere}
+.pds-cultural-card .copy>:not(.pds-corner){position:relative;z-index:1;min-width:0}
+.pds-cultural-card:hover{transform:none}
+.pds-cultural-card:focus-within{outline:1px solid var(--pds-focus);outline-offset:-1px}
+@media(hover:hover) and (pointer:fine){.pds-cultural-card:hover{transform:translateY(-2px)}}
+:where([data-pds-motion=off],[data-pds-motion=reduced],.reduced) .pds-cultural-card:hover{transform:none!important}
+@media(prefers-reduced-motion:reduce){.pds-cultural-card:hover{transform:none!important}}
+
+/* V2.10 CMS composite filters, selection safety and 44px checkbox hit area. */
+.pds-cms-filters{margin:0;min-inline-size:0;padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.pds-cms-filters legend{padding:0 5px;color:var(--muted);font-size:12px}
+.pds-cms-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,62px),1fr));gap:5px;min-width:0}
+.pds-business .pds-cms-filter-grid .pds-biz-action{min-width:0;min-height:44px;padding:5px 4px 10px;white-space:normal;line-height:1.25;display:grid;justify-items:center;align-content:center;gap:2px;overflow-wrap:anywhere}
+.pds-cms-filter-grid button small{font-size:10px;font-variant-numeric:tabular-nums;color:inherit}
+.pds-cms-selection-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:12px;color:var(--ink)}
+.pds-cms-selection-note>span{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}.pds-business .pds-cms-selection-note .pds-biz-action{min-height:44px;white-space:normal}
+.pds-business .pds-cms-table th:first-child,.pds-business .pds-cms-table td:first-child{width:44px;padding:0}
+.pds-cms-check-hit{display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}.pds-cms-check-hit:focus-within{outline:2px solid var(--pds-focus);outline-offset:-3px;border-radius:5px}
+.pds-cms-table .pds-cms-check-hit input{width:18px;height:18px}.pds-cms-confirm [data-cms-confirm-list]{margin:0;padding-inline-start:20px;overflow-wrap:anywhere}.pds-cms-confirm [data-cms-confirm-summary]{font-weight:650}
+@media(forced-colors:active){.pds-cms-filter-grid button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+
+/* V2.12: bounded, text-only batch receipts with existing PDS surface tokens. */
+.pds-cms-results{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-wrap:anywhere}
+.pds-cms-results[hidden]{display:none}
+.pds-cms-results summary{cursor:pointer;font-weight:650}
+.pds-cms-results summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pds-cms-results ul{max-height:14rem;overflow:auto;margin:8px 0 0;padding-inline-start:20px}
+.pds-cms-results li+li{margin-top:4px}
+
+/* V2.13: authoritative page loading and recovery; existing PDS surface tokens. */
+.pds-cms-page-state{min-height:64px;display:grid;place-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);box-shadow:inset 0 2px 3px var(--pds-inset);color:var(--ink);overflow-wrap:anywhere;text-align:center}
+.pds-cms-page-state[hidden],.pds-cms-filter-grid [data-cms-filter-count][hidden]{display:none!important}
+.pds-cms-page-state[data-phase=loading]::before{content:'';width:38px;height:5px;border-radius:6px;background:var(--pds-focus);opacity:.55}
+.pds-cms-remote-tools{flex-wrap:wrap}

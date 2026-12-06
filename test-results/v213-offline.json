@@ -1,0 +1,13 @@
+{
+  "file": "offline/PDS-3D-SVG-CDEL-V2.13.0-RC1-offline.zip",
+  "sizeBytes": 2675970,
+  "sha256": "b67112962808718abaf91f5d6206e352045efec8cdc0c73d9df1f256b4233b46",
+  "entries": {
+    "PDS-3D-SVG-CDEL-V2.13.0-RC1.html": "f7bb2df849aa926aa5dbc2068406913221847216e21e484b0bef0232617666a3",
+    "PDS-3D-SVG-CDEL-V2.13.0-RC1-cms-page.html": "9478afe8c65ec8011ea3894ac1856c1d7a1c7b46fe94f84aa2a323489f86cfca",
+    "README.txt": "07e30ecb5d13e43b338e80cfa91bf93b87a762550af61cdeaf2f0231b0253865",
+    "SHA256SUMS.txt": "0f703f6a1f8934370f51ae49bf0a100480956703fc42950a375d5a25c4f23672"
+  },
+  "archiveReadbackPassed": true,
+  "previewHTTPRequests": 0
+}

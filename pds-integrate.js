@@ -1,7 +1,7 @@
-/* PDS integration adapter 2.8.0. Generated from src/integration.ts using Node stripTypeScriptTypes. */
+/* PDS integration adapter 2.9.1. Generated from src/integration.ts using Node stripTypeScriptTypes. */
 (function(root){
 "use strict";
-/** PDS 3D SVG V2.8 integration adapter. No framework/runtime dependency.
+/** PDS 3D SVG V2.9.1 integration adapter. No framework/runtime dependency.
  * Use createIntegration(window), or the browser UMD global PDSIntegrate.
  * SVG input is SVG text from the bundled package, never a URL to fetch.
  */
@@ -84,24 +84,65 @@ function escapeRE(value        )         { return value.replace(/[.*+?^${}()|[\]
 function createIntegration(env                    )                 {
   if (!env?.document) throw new TypeError('A browser document is required.');
   const doc = env.document;
-  const mounted = new Map                                                              ();
-  let detachObserver                              ;
-  function watch(element             , dispose            ) {
+  // A document observer cannot see a mount removed inside a shadow root.
+  // Share one topology observer per relevant root, independent of animation state.
+
+  const mounted = new Map                          ();
+  const rootObservers = new Map                                                     ();
+  const parent = (node      )              =>
+    (node           ).assignedSlot || node.parentNode || (node              ).host || null;
+  function ancestry(start             )            {
+    const result            = [];
+    for (let node = start; node; node = parent(node)) if (node.nodeType === 1) result.push(node           );
+    return result;
+  }
+  function rootsFor(element             )            {
+    const roots = new Set      ([doc.documentElement]);
+    for (let node              = element; node; node = parent(node)) {
+      let root = node.getRootNode?.()                          ;
+      while (root?.host && !roots.has(root)) { roots.add(root); root = root.host.getRootNode?.()              ; }
+    }
+    return roots;
+  }
+  function releaseRoot(root      ) {
+    const item = rootObservers.get(root);
+    if (item && --item.count === 0) { item.observer.disconnect(); root.removeEventListener?.('slotchange', topologyChanged); rootObservers.delete(root); }
+  }
+  function refreshRoots(element             , record             ) {
     if (!env.MutationObserver) return;
-    mounted.set(element, { seenConnected: element.isConnected, dispose });
-    if (!detachObserver) {
-      detachObserver = new env.MutationObserver(() => {
-        for (const [node, record] of mounted) {
-          if (node.isConnected) record.seenConnected = true;
-          else if (record.seenConnected) record.dispose();
-        }
-      });
-      detachObserver.observe(doc.documentElement, { childList: true, subtree: true });
+    const roots = rootsFor(element);
+    for (const root of roots) {
+      if (record.roots.has(root)) continue;
+      let item = rootObservers.get(root);
+      if (!item) {
+        const observer = new env.MutationObserver(topologyChanged);
+        observer.observe(root, {childList:true,subtree:true,attributes:true,attributeFilter:['slot','name']});
+        root.addEventListener?.('slotchange', topologyChanged);
+        item = {observer,count:0}; rootObservers.set(root,item);
+      }
+      item.count++;
+    }
+    for (const root of record.roots) if (!roots.has(root)) releaseRoot(root);
+    record.roots = roots;
+  }
+  function topologyChanged(records                          ) {
+    if (Array.isArray(records) && records.length && !records.some(record =>
+      record.type === 'attributes' || [...Array.from(record.addedNodes),...Array.from(record.removedNodes)].some(node => node.nodeType === 1 || node.nodeType === 11))) return;
+    for (const [node, record] of Array.from(mounted)) {
+      if (node.isConnected) { record.seenConnected = true; refreshRoots(node,record); record.update(); }
+      else if (record.seenConnected) record.dispose();
     }
   }
+  function watch(element             , dispose            , update            ) {
+    if (!env.MutationObserver) return;
+    const record              = { seenConnected: element.isConnected, dispose, update, roots: new Set() };
+    mounted.set(element, record); refreshRoots(element,record);
+  }
   function unwatch(element             ) {
+    const record = mounted.get(element);
+    if (!record) return;
     mounted.delete(element);
-    if (!mounted.size) { detachObserver?.disconnect(); detachObserver = undefined; }
+    for (const root of record.roots) releaseRoot(root);
   }
 
   const clock = () => {
@@ -136,15 +177,42 @@ function createIntegration(env                    )                 {
     function effectiveMode()                             {
       const globalMode = env.PDSMotionClock?.getStats().effectiveMode ?? 'full';
       if (globalMode === 'off' || mode === 'off') return 'off';
-      if (globalMode === 'reduced' || mode === 'reduced' || (mode === 'system' && motionMedia?.matches)) return 'reduced';
-      return 'full';
+      let effective                     = globalMode === 'reduced' || mode === 'reduced' || (mode === 'system' && motionMedia?.matches) ? 'reduced' : 'full';
+      for (const ancestor of ancestry(parent(element) || host)) {
+        const value = ancestor.getAttribute('data-pds-motion');
+        if (value === 'off') return 'off';
+        if (value === 'reduced' || ancestor.classList?.contains?.('reduced')) effective = 'reduced';
+      }
+      return effective;
     }
+    let lastMode                                        ;
     function applyMode() {
       const effective = effectiveMode();
+      if (lastMode === effective) return;
+      lastMode = effective;
       element.dataset.pdsMotion = effective;
       element.classList.toggle('reduced', effective !== 'full');
       onMode.forEach(fn => fn());
+      // Component preview/hover effects are decorative. Do not clean up
+      // essential media subscriptions merely because motion is reduced.
+      if (effective !== 'full') for (const animation of element.getAnimations?.({subtree:true}) || []) {
+        if (animation.id !== 'pds-depth-preview') continue;
+        (animation                                         ).pdsHandle?.cancel();
+        animation.finished.catch(() => {}); animation.cancel();
+      }
     }
+    let ancestorObserver                              , observedAncestors            = [];
+    function updateAncestors() {
+      const next = ancestry(parent(element) || host);
+      if (env.MutationObserver && (next.length !== observedAncestors.length || next.some((node,i) => node !== observedAncestors[i]))) {
+        ancestorObserver?.disconnect();
+        ancestorObserver = new env.MutationObserver(applyMode);
+        for (const node of next) ancestorObserver.observe(node,{attributes:true,attributeFilter:['class','data-pds-motion']});
+        observedAncestors = next;
+      }
+      applyMode();
+    }
+    cleanups.push(() => { ancestorObserver?.disconnect(); observedAncestors=[]; });
     function listenMedia(media                            , callback            ) {
       if (!media) return;
       if (media.addEventListener) {
@@ -163,7 +231,7 @@ function createIntegration(env                    )                 {
     const scope = {
       element, prefix, active, applyTheme, effectiveMode, onMode, cleanups,
       get disposed() { return disposed; },
-      attach() { host.appendChild(element); applyTheme(); watch(element, scope.dispose); },
+      attach() { host.appendChild(element); applyTheme(); updateAncestors(); watch(element, scope.dispose, updateAncestors); },
       setTheme(value       ) { active(); theme = validTheme(value); applyTheme(); },
       dispose() {
         if (disposed) return;
@@ -440,7 +508,7 @@ function createIntegration(env                    )                 {
       return handle;
     } catch (error) { scope.dispose(); throw error; }
   }
-  return { version: '2.8.0', mountComponent, mountMotion, mountSVG };
+  return { version: '2.9.1', mountComponent, mountMotion, mountSVG };
 }
 
 let defaultAPI                            ;

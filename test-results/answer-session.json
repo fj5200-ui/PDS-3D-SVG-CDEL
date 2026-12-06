@@ -1,0 +1,876 @@
+{
+  "suite": "controlled-answer-session",
+  "baseline": "3fbe0bced82f937c030b71cf685fe1a029fd20df",
+  "checks": [
+    {
+      "name": "light/320 default no context or history",
+      "passed": true
+    },
+    {
+      "name": "light/320 activation waits for authoritative snapshot",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject mismatched scope",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject contradictory allowance",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject missing citation",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject sparse citation array",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject sparse suggestions",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject duplicate turn ID",
+      "passed": true
+    },
+    {
+      "name": "light/320 accept authoritative ordered history",
+      "passed": true
+    },
+    {
+      "name": "light/320 literal history",
+      "passed": true
+    },
+    {
+      "name": "light/320 authoritative quota shown",
+      "passed": true
+    },
+    {
+      "name": "light/320 reject duplicate revision",
+      "passed": true
+    },
+    {
+      "name": "light/320 source callback with scope and versions",
+      "passed": true
+    },
+    {
+      "name": "light/320 suggestion fills draft without sending",
+      "passed": true
+    },
+    {
+      "name": "light/320 feedback remains unselected while pending",
+      "passed": true
+    },
+    {
+      "name": "light/320 feedback has turn version and revision",
+      "passed": true
+    },
+    {
+      "name": "light/320 wrong feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 matching feedback receipt only awaits snapshot",
+      "passed": true
+    },
+    {
+      "name": "light/320 duplicate feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 authoritative feedback state updated",
+      "passed": true
+    },
+    {
+      "name": "light/320 feedback failure not optimistic",
+      "passed": true
+    },
+    {
+      "name": "light/320 snapshot re-enables feedback",
+      "passed": true
+    },
+    {
+      "name": "light/320 request bound to active scope",
+      "passed": true
+    },
+    {
+      "name": "light/320 suggestions disabled during stream",
+      "passed": true
+    },
+    {
+      "name": "light/320 quota not decremented by local send",
+      "passed": true
+    },
+    {
+      "name": "light/320 stream delta accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 history snapshot can precede stream completion",
+      "passed": true
+    },
+    {
+      "name": "light/320 final stream reconciles with persisted row",
+      "passed": true
+    },
+    {
+      "name": "light/320 late delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 generation restriction cancels current and retains history",
+      "passed": true
+    },
+    {
+      "name": "light/320 quota fallback delegates search",
+      "passed": true
+    },
+    {
+      "name": "light/320 switch clears history, draft and stream",
+      "passed": true
+    },
+    {
+      "name": "light/320 switch cancels both request and feedback",
+      "passed": true
+    },
+    {
+      "name": "light/320 old context stream ignored",
+      "passed": true
+    },
+    {
+      "name": "light/320 old feedback receipt ignored",
+      "passed": true
+    },
+    {
+      "name": "light/320 old higher-revision snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "light/320 new context accepts revision zero",
+      "passed": true
+    },
+    {
+      "name": "light/320 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "light/320 sparse final sources rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 complete before history accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 next turn blocked until authoritative history",
+      "passed": true
+    },
+    {
+      "name": "light/320 no unconfirmed history fabricated",
+      "passed": true
+    },
+    {
+      "name": "light/320 unrelated snapshot cannot release next turn",
+      "passed": true
+    },
+    {
+      "name": "light/320 matching history releases next turn",
+      "passed": true
+    },
+    {
+      "name": "light/320 only new history turn enters",
+      "passed": true
+    },
+    {
+      "name": "light/320 PDS motion off suppresses entrance",
+      "passed": true
+    },
+    {
+      "name": "light/320 new snapshot invalidates pending feedback",
+      "passed": true
+    },
+    {
+      "name": "light/320 late committed row after cancel preserves next draft",
+      "passed": true
+    },
+    {
+      "name": "light/320 revoke clears current and history",
+      "passed": true
+    },
+    {
+      "name": "light/320 revoked context cannot be restored by late snapshot",
+      "passed": true
+    },
+    {
+      "name": "light/320 dispose removes UI",
+      "passed": true
+    },
+    {
+      "name": "light/320 disposed snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "light/320 no callback no generation or fake search",
+      "passed": true
+    },
+    {
+      "name": "dark/390 default no context or history",
+      "passed": true
+    },
+    {
+      "name": "dark/390 activation waits for authoritative snapshot",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject mismatched scope",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject contradictory allowance",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject missing citation",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject sparse citation array",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject sparse suggestions",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject duplicate turn ID",
+      "passed": true
+    },
+    {
+      "name": "dark/390 accept authoritative ordered history",
+      "passed": true
+    },
+    {
+      "name": "dark/390 literal history",
+      "passed": true
+    },
+    {
+      "name": "dark/390 authoritative quota shown",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reject duplicate revision",
+      "passed": true
+    },
+    {
+      "name": "dark/390 source callback with scope and versions",
+      "passed": true
+    },
+    {
+      "name": "dark/390 suggestion fills draft without sending",
+      "passed": true
+    },
+    {
+      "name": "dark/390 feedback remains unselected while pending",
+      "passed": true
+    },
+    {
+      "name": "dark/390 feedback has turn version and revision",
+      "passed": true
+    },
+    {
+      "name": "dark/390 wrong feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 matching feedback receipt only awaits snapshot",
+      "passed": true
+    },
+    {
+      "name": "dark/390 duplicate feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 authoritative feedback state updated",
+      "passed": true
+    },
+    {
+      "name": "dark/390 feedback failure not optimistic",
+      "passed": true
+    },
+    {
+      "name": "dark/390 snapshot re-enables feedback",
+      "passed": true
+    },
+    {
+      "name": "dark/390 request bound to active scope",
+      "passed": true
+    },
+    {
+      "name": "dark/390 suggestions disabled during stream",
+      "passed": true
+    },
+    {
+      "name": "dark/390 quota not decremented by local send",
+      "passed": true
+    },
+    {
+      "name": "dark/390 stream delta accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 history snapshot can precede stream completion",
+      "passed": true
+    },
+    {
+      "name": "dark/390 final stream reconciles with persisted row",
+      "passed": true
+    },
+    {
+      "name": "dark/390 late delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 generation restriction cancels current and retains history",
+      "passed": true
+    },
+    {
+      "name": "dark/390 quota fallback delegates search",
+      "passed": true
+    },
+    {
+      "name": "dark/390 switch clears history, draft and stream",
+      "passed": true
+    },
+    {
+      "name": "dark/390 switch cancels both request and feedback",
+      "passed": true
+    },
+    {
+      "name": "dark/390 old context stream ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/390 old feedback receipt ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/390 old higher-revision snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/390 new context accepts revision zero",
+      "passed": true
+    },
+    {
+      "name": "dark/390 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "dark/390 sparse final sources rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 complete before history accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 next turn blocked until authoritative history",
+      "passed": true
+    },
+    {
+      "name": "dark/390 no unconfirmed history fabricated",
+      "passed": true
+    },
+    {
+      "name": "dark/390 unrelated snapshot cannot release next turn",
+      "passed": true
+    },
+    {
+      "name": "dark/390 matching history releases next turn",
+      "passed": true
+    },
+    {
+      "name": "dark/390 only new history turn enters",
+      "passed": true
+    },
+    {
+      "name": "dark/390 reduced motion suppresses history entrance",
+      "passed": true
+    },
+    {
+      "name": "dark/390 PDS motion off suppresses entrance",
+      "passed": true
+    },
+    {
+      "name": "dark/390 new snapshot invalidates pending feedback",
+      "passed": true
+    },
+    {
+      "name": "dark/390 late committed row after cancel preserves next draft",
+      "passed": true
+    },
+    {
+      "name": "dark/390 revoke clears current and history",
+      "passed": true
+    },
+    {
+      "name": "dark/390 revoked context cannot be restored by late snapshot",
+      "passed": true
+    },
+    {
+      "name": "dark/390 dispose removes UI",
+      "passed": true
+    },
+    {
+      "name": "dark/390 disposed snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/390 no callback no generation or fake search",
+      "passed": true
+    },
+    {
+      "name": "light/1024 default no context or history",
+      "passed": true
+    },
+    {
+      "name": "light/1024 activation waits for authoritative snapshot",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject mismatched scope",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject contradictory allowance",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject missing citation",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject sparse citation array",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject sparse suggestions",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject duplicate turn ID",
+      "passed": true
+    },
+    {
+      "name": "light/1024 accept authoritative ordered history",
+      "passed": true
+    },
+    {
+      "name": "light/1024 literal history",
+      "passed": true
+    },
+    {
+      "name": "light/1024 authoritative quota shown",
+      "passed": true
+    },
+    {
+      "name": "light/1024 reject duplicate revision",
+      "passed": true
+    },
+    {
+      "name": "light/1024 source callback with scope and versions",
+      "passed": true
+    },
+    {
+      "name": "light/1024 suggestion fills draft without sending",
+      "passed": true
+    },
+    {
+      "name": "light/1024 feedback remains unselected while pending",
+      "passed": true
+    },
+    {
+      "name": "light/1024 feedback has turn version and revision",
+      "passed": true
+    },
+    {
+      "name": "light/1024 wrong feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 matching feedback receipt only awaits snapshot",
+      "passed": true
+    },
+    {
+      "name": "light/1024 duplicate feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 authoritative feedback state updated",
+      "passed": true
+    },
+    {
+      "name": "light/1024 feedback failure not optimistic",
+      "passed": true
+    },
+    {
+      "name": "light/1024 snapshot re-enables feedback",
+      "passed": true
+    },
+    {
+      "name": "light/1024 request bound to active scope",
+      "passed": true
+    },
+    {
+      "name": "light/1024 suggestions disabled during stream",
+      "passed": true
+    },
+    {
+      "name": "light/1024 quota not decremented by local send",
+      "passed": true
+    },
+    {
+      "name": "light/1024 stream delta accepted",
+      "passed": true
+    },
+    {
+      "name": "light/1024 history snapshot can precede stream completion",
+      "passed": true
+    },
+    {
+      "name": "light/1024 final stream reconciles with persisted row",
+      "passed": true
+    },
+    {
+      "name": "light/1024 late delta rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 generation restriction cancels current and retains history",
+      "passed": true
+    },
+    {
+      "name": "light/1024 quota fallback delegates search",
+      "passed": true
+    },
+    {
+      "name": "light/1024 switch clears history, draft and stream",
+      "passed": true
+    },
+    {
+      "name": "light/1024 switch cancels both request and feedback",
+      "passed": true
+    },
+    {
+      "name": "light/1024 old context stream ignored",
+      "passed": true
+    },
+    {
+      "name": "light/1024 old feedback receipt ignored",
+      "passed": true
+    },
+    {
+      "name": "light/1024 old higher-revision snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "light/1024 new context accepts revision zero",
+      "passed": true
+    },
+    {
+      "name": "light/1024 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "light/1024 sparse final sources rejected",
+      "passed": true
+    },
+    {
+      "name": "light/1024 complete before history accepted",
+      "passed": true
+    },
+    {
+      "name": "light/1024 next turn blocked until authoritative history",
+      "passed": true
+    },
+    {
+      "name": "light/1024 no unconfirmed history fabricated",
+      "passed": true
+    },
+    {
+      "name": "light/1024 unrelated snapshot cannot release next turn",
+      "passed": true
+    },
+    {
+      "name": "light/1024 matching history releases next turn",
+      "passed": true
+    },
+    {
+      "name": "light/1024 only new history turn enters",
+      "passed": true
+    },
+    {
+      "name": "light/1024 PDS motion off suppresses entrance",
+      "passed": true
+    },
+    {
+      "name": "light/1024 new snapshot invalidates pending feedback",
+      "passed": true
+    },
+    {
+      "name": "light/1024 late committed row after cancel preserves next draft",
+      "passed": true
+    },
+    {
+      "name": "light/1024 revoke clears current and history",
+      "passed": true
+    },
+    {
+      "name": "light/1024 revoked context cannot be restored by late snapshot",
+      "passed": true
+    },
+    {
+      "name": "light/1024 dispose removes UI",
+      "passed": true
+    },
+    {
+      "name": "light/1024 disposed snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "light/1024 no callback no generation or fake search",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 default no context or history",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 activation waits for authoritative snapshot",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject mismatched scope",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject contradictory allowance",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject missing citation",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject sparse citation array",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject sparse suggestions",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject duplicate turn ID",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 accept authoritative ordered history",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 literal history",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 authoritative quota shown",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reject duplicate revision",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 source callback with scope and versions",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 suggestion fills draft without sending",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 feedback remains unselected while pending",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 feedback has turn version and revision",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 wrong feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 matching feedback receipt only awaits snapshot",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 duplicate feedback receipt rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 authoritative feedback state updated",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 feedback failure not optimistic",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 snapshot re-enables feedback",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 request bound to active scope",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 suggestions disabled during stream",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 quota not decremented by local send",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 stream delta accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 history snapshot can precede stream completion",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 final stream reconciles with persisted row",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 late delta rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 generation restriction cancels current and retains history",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 quota fallback delegates search",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 switch clears history, draft and stream",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 switch cancels both request and feedback",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 old context stream ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 old feedback receipt ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 old higher-revision snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 new context accepts revision zero",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 sparse final sources rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 complete before history accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 next turn blocked until authoritative history",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 no unconfirmed history fabricated",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 unrelated snapshot cannot release next turn",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 matching history releases next turn",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 only new history turn enters",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 reduced motion suppresses history entrance",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 PDS motion off suppresses entrance",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 new snapshot invalidates pending feedback",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 late committed row after cancel preserves next draft",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 revoke clears current and history",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 revoked context cannot be restored by late snapshot",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 dispose removes UI",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 disposed snapshot ignored",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 no callback no generation or fake search",
+      "passed": true
+    },
+    {
+      "name": "zero external requests",
+      "passed": true
+    },
+    {
+      "name": "zero JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

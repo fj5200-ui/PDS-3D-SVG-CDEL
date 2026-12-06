@@ -4,7 +4,7 @@ from lxml import etree as ET
 import json, os, shutil, sys
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'test-results';OUT.mkdir(exist_ok=True)
-R={'version':'2.8.0','svg':[],'checks':[],'errors':[]}
+R={'version':json.loads((ROOT/'package.json').read_text())['version'],'svg':[],'checks':[],'errors':[]}
 ASSETS=['py-05-12-button-frame','pds3d-button-press']
 TABS=['py-05-13-tab-indicator','pds3d-tabs-indicator']
 for aid in ASSETS+TABS:

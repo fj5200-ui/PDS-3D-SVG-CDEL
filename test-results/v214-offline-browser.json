@@ -1,0 +1,88 @@
+{
+  "version": "2.14.0-rc.1",
+  "suite": "v214-offline-release",
+  "checks": [
+    {
+      "name": "archive SHA256 matches receipt",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash README.txt",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash SHA256SUMS.txt",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash examples/cms-server-page.html",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash examples/controlled-answer-session.html",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash examples/controlled-answer.html",
+      "passed": true
+    },
+    {
+      "name": "archive entry hash index.html",
+      "passed": true
+    },
+    {
+      "name": "catalog version consistent",
+      "passed": true
+    },
+    {
+      "name": "459 original catalog items retained",
+      "passed": true
+    },
+    {
+      "name": "two PAI entries + CMS fixture visible",
+      "passed": true
+    },
+    {
+      "name": "standalone single-turn complete",
+      "passed": true
+    },
+    {
+      "name": "standalone single-turn dark mode",
+      "passed": true
+    },
+    {
+      "name": "standalone multi-turn persisted fixture",
+      "passed": true
+    },
+    {
+      "name": "standalone quota fallback",
+      "passed": true
+    },
+    {
+      "name": "standalone CMS page authoritative count",
+      "passed": true
+    },
+    {
+      "name": "standalone CMS next page",
+      "passed": true
+    },
+    {
+      "name": "desktop supplemental layout fits",
+      "passed": true
+    },
+    {
+      "name": "no network requests",
+      "passed": true
+    },
+    {
+      "name": "no JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "physicalPaintFpsMeasured": false,
+  "productionApiTested": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}
