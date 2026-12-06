@@ -1,6 +1,6 @@
 {
   "suite": "motion-density",
-  "version": "2.11.0-rc.1",
+  "version": "2.13.0-rc.1",
   "checks": [
     {
       "name": "light/390  individual targets tracked, active only visible",
@@ -16,7 +16,7 @@
       "name": "light/390  visible animation advances, offscreen animation freezes",
       "passed": true,
       "detail": {
-        "visibleDelta": 316.7000000000001,
+        "visibleDelta": 266.70000000000016,
         "offscreenDelta": 0
       }
     },
@@ -30,14 +30,14 @@
       "passed": true,
       "detail": {
         "firstDelta": 0,
-        "visibleDelta": 266.5999999999999
+        "visibleDelta": 266.69999999999993
       }
     },
     {
       "name": "light/390  120 mounted animation groups cadence within 55–65 Hz",
       "passed": true,
       "detail": {
-        "schedulerFps": 60.0028094960968,
+        "schedulerFps": 60.002809496096816,
         "p95Interval": 16.700000000000728,
         "p95Cost": 0.699999988079071
       }
@@ -199,7 +199,7 @@
       "name": "dark/1200  visible animation advances, offscreen animation freezes",
       "passed": true,
       "detail": {
-        "visibleDelta": 266.6999999999998,
+        "visibleDelta": 249.89999999999964,
         "offscreenDelta": 0
       }
     },
@@ -213,16 +213,16 @@
       "passed": true,
       "detail": {
         "firstDelta": 0,
-        "visibleDelta": 283.39999999999964
+        "visibleDelta": 266.7000000000007
       }
     },
     {
       "name": "dark/1200  120 mounted animation groups cadence within 55–65 Hz",
       "passed": true,
       "detail": {
-        "schedulerFps": 60.002809496096816,
+        "schedulerFps": 60.00360021601298,
         "p95Interval": 16.799999999999272,
-        "p95Cost": 0.6000000238418579
+        "p95Cost": 0.699999988079071
       }
     },
     {
@@ -400,19 +400,19 @@
       "maxDurationMs": 0
     },
     "limitation": "Measures rAF callback and scheduler update cadence, not painted/compositor FPS. Hardware, browser load and display refresh rate can prevent 55–65 FPS.",
-    "rafCallbackFps": 60.0028094960968,
-    "schedulerUpdateFps": 60.0028094960968,
+    "rafCallbackFps": 60.002809496096816,
+    "schedulerUpdateFps": 60.002809496096816,
     "p95FrameIntervalMs": 16.700000000000728,
     "p95UpdateIntervalMs": 16.700000000000728,
     "schedulerCost": {
-      "meanMs": 0.5036666655540466,
+      "meanMs": 0.5286666641632716,
       "p95Ms": 0.699999988079071,
-      "maxMs": 0.8999999761581421
+      "maxMs": 1.800000011920929
     }
   },
   "darkMeasurement": {
     "requestedDurationMs": 5000,
-    "durationMs": 5000.5,
+    "durationMs": 5002.199999988079,
     "completed": true,
     "interruptedBy": null,
     "targetFps": 60,
@@ -422,8 +422,8 @@
     ],
     "withinTarget": true,
     "samples": {
-      "raf": 300,
-      "updates": 300
+      "raf": 301,
+      "updates": 301
     },
     "longTasks": {
       "supported": true,
@@ -432,14 +432,14 @@
       "maxDurationMs": 0
     },
     "limitation": "Measures rAF callback and scheduler update cadence, not painted/compositor FPS. Hardware, browser load and display refresh rate can prevent 55–65 FPS.",
-    "rafCallbackFps": 60.002809496096816,
-    "schedulerUpdateFps": 60.002809496096816,
+    "rafCallbackFps": 60.00360021601298,
+    "schedulerUpdateFps": 60.00360021601298,
     "p95FrameIntervalMs": 16.799999999999272,
     "p95UpdateIntervalMs": 16.799999999999272,
     "schedulerCost": {
-      "meanMs": 0.482666667898496,
-      "p95Ms": 0.6000000238418579,
-      "maxMs": 0.800000011920929
+      "meanMs": 0.4827242533233871,
+      "p95Ms": 0.699999988079071,
+      "maxMs": 1.0999999642372131
     }
   },
   "passed": true

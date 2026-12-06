@@ -1,3 +1,9 @@
+# V2.13.0 RC1 — 2026-12-06
+
+- Optional controlled CMS server pagination; only latest authoritative receipt applies.
+- Clear page-local selection and require fresh results after mutation; retain legacy local mode.
+- IME, async error recovery, fixture preview, regression evidence.
+
 ## V2.12.0 RC1 — 2026-12-06
 
 - CMS 批次逐筆結果與重送防護、審核版本切換清除過時理由、取消確認焦點復原。

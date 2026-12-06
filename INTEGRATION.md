@@ -307,3 +307,32 @@ table.resolve({
 ```
 
 每筆必須對應原請求 ID 及版本且恰好一次，否則回傳 false 並維持 pending。成功/衝突原版本不可重送；新權威版本允許重新選取；失敗且資料未變者維持選取。既有 `{requestId,ok,rows,message}` 舊式回覆保留。提供 outcomes 時，逐筆結果優先於 ok；不得提供推測結果。若呼叫端在請求期間已更新資料，較晚的回覆 rows 不覆蓋最新資料。逐筆結果僅適用 table，review 繼續使用單筆回覆。請依正式 MAIN 契約完成 API 介接、權限與伺服器分頁，詳見 V2.12-HANDOFF.md。
+
+## V2.13 RC1：CMS 受控伺服器分頁
+
+原本 `PDSCMS.mountTable(host, {rows})` 仍相容；只有提供 `onPageRequest` 時才啟用遠端模式。應用層負責實際網路和查詢取消，元件不執行 fetch。
+
+```ts
+let handle: CMSPagedHandle;
+let controller: AbortController | undefined;
+handle = PDSCMS.mountTable(host, {
+  pageSize: 20,
+  onPageRequest: async request => {
+    controller?.abort();
+    const current = controller = new AbortController();
+    try {
+      // 以 MAIN 已核准 API Client 實作，此處不是正式端點。
+      const { rows, total } = await readAuthoritativePage(request, current.signal);
+      handle.resolvePage({ requestId: request.requestId, ok: true, rows, total });
+    } catch {
+      if (!current.signal.aborted) handle.resolvePage({
+        requestId: request.requestId, ok: false, message: '載入失敗，請再試一次'
+      });
+    }
+  },
+  onAction: request => submitThroughExistingCMS(request)
+});
+// 卸載時 controller?.abort(); handle.dispose();
+```
+
+`readAuthoritativePage` 與 `submitThroughExistingCMS` 為應用層示意名稱，非元件庫已實作的 API。正式結果必須由應用層依既有版本及 RBAC 取得。頁碼從 0 開始、`total` 為整個篩選結果，`rows` 必須完整符合該頁。成功收據後呼叫 `handle.requestPage()` 重新查詢；純失敗可依收據重試。沒有可驗證結果時不使用預設筆數。詳見 V2.13-HANDOFF.md。

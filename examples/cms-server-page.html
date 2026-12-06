@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDS V2.13 RC1｜CMS 受控伺服器分頁</title>
+<link rel="stylesheet" href="../pds.css">
+<style>
+body{margin:0;background:var(--surface2);color:var(--ink)}main{box-sizing:border-box;width:min(100%,850px);margin:auto;padding:clamp(12px,3vw,26px);display:grid;gap:12px}header{display:grid;gap:8px}h1{font-size:clamp(20px,4vw,28px);margin:0}header p{font-size:14px;margin:0;line-height:1.6}.preview-controls{display:flex;gap:8px;flex-wrap:wrap}.preview-controls button{min-height:44px}.fixture-note{border-inline-start:3px solid var(--red);padding:8px 12px;background:var(--surface);font-size:13px}.pds-business{min-width:0}
+</style></head>
+<body><main><header><h1>CMS｜受控伺服器分頁</h1><p>V2.13.0 RC1 · PDS 3D SVG 元件庫</p><p class="fixture-note">本頁只使用本機合成測試資料模擬回覆，沒有正式 API、真實資料或網路請求。封存操作只影響本頁記憶體，重開即復原。</p>
+<div class="preview-controls"><button type="button" class="u-btn secondary" id="theme" aria-pressed="false">深色模式</button><button type="button" class="u-btn secondary" id="motion" aria-pressed="false">降低動態</button><button type="button" class="u-btn secondary" id="fail" aria-pressed="false">下一次載入失敗</button></div></header>
+<div id="cms"></div></main>
+<script src="../pds-motion-clock.js"></script>
+<script src="../media-players.js"></script>
+<script src="../pds-playback.js"></script>
+<script src="../pds-components.js"></script>
+<script>
+'use strict';
+const statuses=['draft','pending','approved','returned','published','archived'];
+let data=Array.from({length:24},(_,i)=>({id:'fixture-'+(i+1),name:['示範文化','示範族語','示範影音','示範活動'][i%4]+' '+String(i+1).padStart(2,'0'),status:statuses[i%6],revision:'fixture-v1',value:(i+1)*3,allowedActions:i%6===5?[]:['archive']}));
+let fail=false,handle;
+const failButton=document.querySelector('#fail');
+failButton.onclick=()=>{fail=!fail;failButton.setAttribute('aria-pressed',String(fail))};
+document.querySelector('#theme').onclick=e=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';e.currentTarget.setAttribute('aria-pressed',String(dark));e.currentTarget.textContent=dark?'淺色模式':'深色模式'};
+document.querySelector('#motion').onclick=e=>{const reduce=document.documentElement.dataset.pdsMotion!=='reduced';document.documentElement.dataset.pdsMotion=reduce?'reduced':'system';e.currentTarget.setAttribute('aria-pressed',String(reduce));e.currentTarget.textContent=reduce?'系統動態設定':'降低動態'};
+handle=PDSCMS.mountTable(document.querySelector('#cms'),{pageSize:4,onPageRequest:request=>{
+ const shouldFail=fail;fail=false;failButton.setAttribute('aria-pressed','false');
+ const delay=request.query.length===1?350:120;
+ setTimeout(()=>{
+  if(shouldFail){handle.resolvePage({requestId:request.requestId,ok:false,message:'本機示範：模擬網路錯誤，請再試一次'});return;}
+  let rows=data.filter(r=>r.name.includes(request.query)&&(request.statusFilter==='all'||r.status===request.statusFilter));
+  if(request.sortDirection)rows.sort((a,b)=>request.sortDirection*(request.sortKey==='value'?a.value-b.value:a.name.localeCompare(b.name,'zh-Hant')));
+  handle.resolvePage({requestId:request.requestId,ok:true,rows:rows.slice(request.page*request.pageSize,(request.page+1)*request.pageSize),total:rows.length});
+ },delay);
+},onAction:request=>{
+ const outcomes=request.records.map(ref=>{
+  const r=data.find(x=>x.id===ref.id);if(!r||r.revision!==ref.revision)return {...ref,status:'conflict',message:'本機示範版本衝突'};
+  if(!r.allowedActions.includes(request.action))return {...ref,status:'failed',message:'本機示範不允許'};
+  r.status='archived';r.revision='fixture-v2';r.allowedActions=[];return {...ref,status:'succeeded',message:'本機示範結果'};
+ });
+ queueMicrotask(()=>handle.resolve({requestId:request.requestId,ok:outcomes.every(x=>x.status==='succeeded'),outcomes,message:'本機示範回覆，未寫入正式服務'}));
+}});
+</script></body></html>

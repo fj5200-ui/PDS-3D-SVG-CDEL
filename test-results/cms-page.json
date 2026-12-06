@@ -1,0 +1,423 @@
+{
+  "version": "2.13.0-rc.1",
+  "suite": "cms-server-page",
+  "checks": [
+    {
+      "name": "light/320 initial page request with no inferred count",
+      "passed": true
+    },
+    {
+      "name": "light/320 loading is not empty state",
+      "passed": true
+    },
+    {
+      "name": "light/320 loading prevents mutation",
+      "passed": true
+    },
+    {
+      "name": "light/320 malformed count rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 duplicate row IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 missing revision rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 first authoritative result accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 count derives from server rather than page length",
+      "passed": true
+    },
+    {
+      "name": "light/320 filter counts hidden not fabricated",
+      "passed": true
+    },
+    {
+      "name": "light/320 selection and stale rows cleared before next response",
+      "passed": true
+    },
+    {
+      "name": "light/320 next request page index",
+      "passed": true
+    },
+    {
+      "name": "light/320 late first response rejected",
+      "passed": true
+    },
+    {
+      "name": "light/320 page 2 accepted in supplied order",
+      "passed": true
+    },
+    {
+      "name": "light/320 query resets to page 0 and supersedes old request",
+      "passed": true
+    },
+    {
+      "name": "light/320 zero results authoritative",
+      "passed": true
+    },
+    {
+      "name": "light/320 filter preserves search",
+      "passed": true
+    },
+    {
+      "name": "light/320 sorting controlled by server",
+      "passed": true
+    },
+    {
+      "name": "light/320 explicit network failure accepted",
+      "passed": true
+    },
+    {
+      "name": "light/320 error literal text and no fake empty",
+      "passed": true
+    },
+    {
+      "name": "light/320 retry same criteria",
+      "passed": true
+    },
+    {
+      "name": "light/320 server-supplied order and name preserved",
+      "passed": true
+    },
+    {
+      "name": "light/320 confirmation prevents paging",
+      "passed": true
+    },
+    {
+      "name": "light/320 pending mutation blocks page changes",
+      "passed": true
+    },
+    {
+      "name": "light/320 only current page revision sent",
+      "passed": true
+    },
+    {
+      "name": "light/320 failed receipt can retry",
+      "passed": true
+    },
+    {
+      "name": "light/320 successful mutation requires refresh",
+      "passed": true
+    },
+    {
+      "name": "light/320 success revision still blocked after page refresh",
+      "passed": true
+    },
+    {
+      "name": "light/320 new revision selectable but not selected",
+      "passed": true
+    },
+    {
+      "name": "light/320 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "light/320 safe page number validation",
+      "passed": true
+    },
+    {
+      "name": "light/320 changed dataset count requires first page",
+      "passed": true
+    },
+    {
+      "name": "light/320 recover first page",
+      "passed": true
+    },
+    {
+      "name": "dark/390 initial page request with no inferred count",
+      "passed": true
+    },
+    {
+      "name": "dark/390 loading is not empty state",
+      "passed": true
+    },
+    {
+      "name": "dark/390 loading prevents mutation",
+      "passed": true
+    },
+    {
+      "name": "dark/390 malformed count rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 duplicate row IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 missing revision rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 first authoritative result accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 count derives from server rather than page length",
+      "passed": true
+    },
+    {
+      "name": "dark/390 filter counts hidden not fabricated",
+      "passed": true
+    },
+    {
+      "name": "dark/390 selection and stale rows cleared before next response",
+      "passed": true
+    },
+    {
+      "name": "dark/390 next request page index",
+      "passed": true
+    },
+    {
+      "name": "dark/390 late first response rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 page 2 accepted in supplied order",
+      "passed": true
+    },
+    {
+      "name": "dark/390 query resets to page 0 and supersedes old request",
+      "passed": true
+    },
+    {
+      "name": "dark/390 zero results authoritative",
+      "passed": true
+    },
+    {
+      "name": "dark/390 filter preserves search",
+      "passed": true
+    },
+    {
+      "name": "dark/390 sorting controlled by server",
+      "passed": true
+    },
+    {
+      "name": "dark/390 explicit network failure accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/390 error literal text and no fake empty",
+      "passed": true
+    },
+    {
+      "name": "dark/390 retry same criteria",
+      "passed": true
+    },
+    {
+      "name": "dark/390 server-supplied order and name preserved",
+      "passed": true
+    },
+    {
+      "name": "dark/390 confirmation prevents paging",
+      "passed": true
+    },
+    {
+      "name": "dark/390 pending mutation blocks page changes",
+      "passed": true
+    },
+    {
+      "name": "dark/390 only current page revision sent",
+      "passed": true
+    },
+    {
+      "name": "dark/390 failed receipt can retry",
+      "passed": true
+    },
+    {
+      "name": "dark/390 successful mutation requires refresh",
+      "passed": true
+    },
+    {
+      "name": "dark/390 success revision still blocked after page refresh",
+      "passed": true
+    },
+    {
+      "name": "dark/390 new revision selectable but not selected",
+      "passed": true
+    },
+    {
+      "name": "dark/390 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "dark/390 safe page number validation",
+      "passed": true
+    },
+    {
+      "name": "dark/390 changed dataset count requires first page",
+      "passed": true
+    },
+    {
+      "name": "dark/390 recover first page",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 initial page request with no inferred count",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 loading is not empty state",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 loading prevents mutation",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 malformed count rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 duplicate row IDs rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 missing revision rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 first authoritative result accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 count derives from server rather than page length",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 filter counts hidden not fabricated",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 selection and stale rows cleared before next response",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 next request page index",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 late first response rejected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 page 2 accepted in supplied order",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 query resets to page 0 and supersedes old request",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 zero results authoritative",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 filter preserves search",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 sorting controlled by server",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 explicit network failure accepted",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 error literal text and no fake empty",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 retry same criteria",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 server-supplied order and name preserved",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 confirmation prevents paging",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 pending mutation blocks page changes",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 only current page revision sent",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 failed receipt can retry",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 successful mutation requires refresh",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 success revision still blocked after page refresh",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 new revision selectable but not selected",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 viewport fits",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 safe page number validation",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 changed dataset count requires first page",
+      "passed": true
+    },
+    {
+      "name": "dark/1024 recover first page",
+      "passed": true
+    },
+    {
+      "name": "IME composition does not emit intermediate request",
+      "passed": true
+    },
+    {
+      "name": "IME final input emits a single query",
+      "passed": true
+    },
+    {
+      "name": "legacy update cannot inject authoritative paged rows",
+      "passed": true
+    },
+    {
+      "name": "disposed response rejected",
+      "passed": true
+    },
+    {
+      "name": "throwing caller reaches error without fake data",
+      "passed": true
+    },
+    {
+      "name": "rejected async caller reaches error",
+      "passed": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "productionApiTested": false,
+  "physicalPaintFpsMeasured": false,
+  "browser": "159.0.8154.6",
+  "passed": true
+}

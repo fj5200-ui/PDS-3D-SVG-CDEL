@@ -436,6 +436,12 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-cms-results ul{max-height:14rem;overflow:auto;margin:8px 0 0;padding-inline-start:20px}
 .pds-cms-results li+li{margin-top:4px}
 
+/* V2.13: authoritative page loading and recovery; existing PDS surface tokens. */
+.pds-cms-page-state{min-height:64px;display:grid;place-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);box-shadow:inset 0 2px 3px var(--pds-inset);color:var(--ink);overflow-wrap:anywhere;text-align:center}
+.pds-cms-page-state[hidden],.pds-cms-filter-grid [data-cms-filter-count][hidden]{display:none!important}
+.pds-cms-page-state[data-phase=loading]::before{content:'';width:38px;height:5px;border-radius:6px;background:var(--pds-focus);opacity:.55}
+.pds-cms-remote-tools{flex-wrap:wrap}
+
 body{font:16px/1.55 system-ui;margin:24px auto;padding:0 16px;max-width:860px}main{max-width:480px}#run{padding:12px 18px;min-height:44px;margin-bottom:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px}pds-audio-player,pds-video-player{margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px;border-radius:10px}h1{font-size:24px}</style></head><body><h1>PDS 2.1 媒體瀏覽器實測</h1><p>測試將實際播放隨附的測試音訊與抽象影片。音訊不是族語；結果依此瀏覽器實際行為產生。</p><button id="run" disabled>載入媒體中…</button><main><pds-audio-player id="audio"></pds-audio-player><pds-video-player id="video" muted></pds-video-player></main><pre id="result" role="status">尚未執行。</pre><script>/* PDS Motion Clock 2.6.0 — dependency-free, opt-in 60 Hz animation ownership.
  * Measures JavaScript callbacks/updates, NOT compositor or painted-frame FPS.
  * Native Animation objects are never patched. Use the returned handle for

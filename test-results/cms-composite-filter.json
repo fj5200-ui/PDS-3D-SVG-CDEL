@@ -1,5 +1,5 @@
 {
-  "version": "2.12.0-rc.1",
+  "version": "2.13.0-rc.1",
   "suite": "cms-composite-filter",
   "checks": [
     {
@@ -281,23 +281,6 @@
     {
       "name": "system data uses authoritative text",
       "passed": true
-    },
-    {
-      "name": "offline HTML opens via file URL with full catalog",
-      "passed": true
-    },
-    {
-      "name": "offline detail CMS filter works",
-      "passed": true
-    },
-    {
-      "name": "downloaded standalone component also works offline",
-      "passed": true
-    },
-    {
-      "name": "offline catalog and component make no HTTP requests",
-      "passed": true,
-      "detail": []
     },
     {
       "name": "no browser JavaScript errors",

@@ -435,3 +435,9 @@ html,body{max-width:100%;overflow-x:clip}.rail{max-width:100%}.topbar,.shell,.ma
 .pds-cms-results summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .pds-cms-results ul{max-height:14rem;overflow:auto;margin:8px 0 0;padding-inline-start:20px}
 .pds-cms-results li+li{margin-top:4px}
+
+/* V2.13: authoritative page loading and recovery; existing PDS surface tokens. */
+.pds-cms-page-state{min-height:64px;display:grid;place-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);box-shadow:inset 0 2px 3px var(--pds-inset);color:var(--ink);overflow-wrap:anywhere;text-align:center}
+.pds-cms-page-state[hidden],.pds-cms-filter-grid [data-cms-filter-count][hidden]{display:none!important}
+.pds-cms-page-state[data-phase=loading]::before{content:'';width:38px;height:5px;border-radius:6px;background:var(--pds-focus);opacity:.55}
+.pds-cms-remote-tools{flex-wrap:wrap}

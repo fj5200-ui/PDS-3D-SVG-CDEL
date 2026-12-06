@@ -609,18 +609,19 @@ function cmsBadge(n,status){n.className='u-badge '+({approved:'good',published:'
 function cmsNotice(panel,callback,detail){try{notifyBusiness(panel,callback,detail)}catch(e){return false}return true}
 function cmsEligible(record,action,demo){return !!record&&(action==='archive'?Object.hasOwn(cmsStates,record.status)&&record.status!=='archived':!!transitions[record.status]?.[action])&&(demo||(record.revision.trim().length>0&&record.allowedActions.includes(action)))}
 function mountCMSList(host,options={}){
- const demo=options.demo===true,filterLabels={all:'全部',...cmsStates,unknown:'未知'};
- const api=createBusiness(host,'cms-list',`<div class="pds-biz-kicker">${demo?'本機示範 · 非正式管理資料':'CMS · 應用層提供資料'}</div>
+ const demo=options.demo===true,remote=!demo&&typeof options.onPageRequest==='function',filterLabels={all:'全部',...cmsStates,unknown:'未知'};
+ const api=createBusiness(host,'cms-list',`<div class="pds-biz-kicker">${demo?'本機示範 · 非正式管理資料':remote?'CMS · 伺服器分頁':'CMS · 應用層提供資料'}</div>
  <label class="pds-cms-search">搜尋名稱<input class="u-input" type="search" placeholder="搜尋資料" autocomplete="off"></label>
  <fieldset class="pds-cms-filters"><legend>資料狀態</legend><div class="pds-cms-filter-grid">${Object.entries(filterLabels).map(([id,label])=>`<button type="button" class="u-btn secondary pds-biz-action" data-cms-filter="${id}" aria-pressed="false"><span>${label}</span><small data-cms-filter-count>0</small></button>`).join('')}</div></fieldset>
  <details class="pds-cms-results" hidden><summary data-cms-result-summary></summary><ul data-cms-result-list></ul></details><div class="pds-cms-toolbar"><span data-cms-count aria-live="polite"></span>${actionButton('封存選取','cms-archive')} ${actionButton('清除選取','cms-clear')}</div>
  <div class="pds-cms-selection-note" hidden><span data-cms-hidden></span>${actionButton('清除篩選外選取','cms-prune')}</div>
- <div class="pds-cms-table-wrap"><table class="u-table pds-cms-table"><thead><tr><th scope="col"><label class="pds-cms-check-hit"><input type="checkbox" data-cms-all aria-label="選取本頁全部資料"></label></th><th scope="col" aria-sort="none">${actionButton('名稱 ↕','cms-name')}</th><th scope="col" aria-sort="none">${actionButton('數值 ↕','cms-value')}</th><th scope="col">狀態</th></tr></thead><tbody></tbody></table></div><div data-cms-empty hidden>沒有符合的資料</div>
+ <div class="pds-cms-table-wrap"><table class="u-table pds-cms-table"><thead><tr><th scope="col"><label class="pds-cms-check-hit"><input type="checkbox" data-cms-all aria-label="選取本頁全部資料"></label></th><th scope="col" aria-sort="none">${actionButton('名稱 ↕','cms-name')}</th><th scope="col" aria-sort="none">${actionButton('數值 ↕','cms-value')}</th><th scope="col">狀態</th></tr></thead><tbody></tbody></table></div><div data-cms-empty hidden>沒有符合的資料</div>${remote?`<div class="pds-cms-page-state" data-cms-page-state role="status" aria-live="polite"><span></span></div><div class="pds-cms-toolbar pds-cms-remote-tools">${actionButton('重新整理','cms-refresh')}${actionButton('回第一頁','cms-first')}</div>`:''}
  <div class="pds-cms-toolbar">${actionButton('上一頁','cms-prev')}<span data-cms-page></span>${actionButton('下一頁','cms-next')}</div>
  <div class="pds-cms-confirm" hidden><strong>確認封存選取資料？</strong><span data-cms-confirm-summary></span><ul data-cms-confirm-list></ul><p>確認後交由既有應用程式核對權限與版本，不直接操作伺服器。</p>${actionButton('確認封存','cms-confirm')}${actionButton('取消','cms-cancel')}</div><div class="pds-biz-status" role="status" aria-live="polite"></div>`),p=api.element;
- const q=p.querySelector('input[type=search]'),body=p.querySelector('tbody'),all=p.querySelector('[data-cms-all]'),status=p.querySelector('[role=status]'),confirm=p.querySelector('.pds-cms-confirm');
- const filters=[...p.querySelectorAll('[data-cms-filter]')],note=p.querySelector('.pds-cms-selection-note');
- let rows=normalizeCMSRows(options.rows??(demo?demoRecords:[])),selected=new Set(),sort='value',direction=0,page=0,pending=null,proposed=null,alive=true,rowsEpoch=0,pendingEpoch=0,lastOutcomes=[];
+ const q=p.querySelector('input[type=search]'),body=p.querySelector('tbody'),all=p.querySelector('[data-cms-all]'),status=p.querySelector('.pds-biz-status'),confirm=p.querySelector('.pds-cms-confirm');
+ const filters=[...p.querySelectorAll('[data-cms-filter]')],note=p.querySelector('.pds-cms-selection-note'),pageState=p.querySelector('[data-cms-page-state]');
+ let rows=remote?[]:normalizeCMSRows(options.rows??(demo?demoRecords:[])),selected=new Set(),sort='value',direction=0,page=0,pending=null,proposed=null,alive=true,rowsEpoch=0,pendingEpoch=0,lastOutcomes=[];
+ let pageRequest=null,pageTotal=null,pagePhase=remote?'loading':'local',pageMessage='',composing=false,lastQuery=null;
  const blockedRevisions=new Map(),results=p.querySelector('.pds-cms-results');
  const isBlocked=r=>blockedRevisions.get(r.id)===r.revision;
  function showOutcomes(outcomes,names){
@@ -637,40 +638,51 @@ function mountCMSList(host,options={}){
  const size=Number.isInteger(options.pageSize)?Math.max(1,Math.min(50,options.pageSize)):3,nodes=new Map();
  const buttons=Object.fromEntries([...p.querySelectorAll('[data-biz]')].map(b=>[b.dataset.biz,b]));
  const focus=()=>p.getRootNode()?.activeElement||document.activeElement;
- const matchingNames=()=>{const value=q.value.trim().toLocaleLowerCase();return rows.filter(r=>r.name.toLocaleLowerCase().includes(value));};
+ const matchingNames=()=>{if(remote)return rows;const value=q.value.trim().toLocaleLowerCase();return rows.filter(r=>r.name.toLocaleLowerCase().includes(value));};
  function filtered(named=matchingNames()){
+  if(remote)return [...named];
   let arr=statusFilter==='all'?[...named]:named.filter(r=>r.status===statusFilter);
   if(direction)arr.sort((a,b)=>direction*(sort==='value'?a.value-b.value:a.name.localeCompare(b.name,'zh-Hant')));
   return arr;
  }
  function selection(arr=filtered()){
   const ids=new Set(arr.map(r=>r.id)),pick=rows.filter(r=>selected.has(r.id)),hidden=pick.filter(r=>!ids.has(r.id)).length;
-  return {ids,pick,hidden,allowed:!!pick.length&&!hidden&&pick.every(r=>!isBlocked(r)&&cmsEligible(r,'archive',demo))&&(demo||!!options.onAction)};
+  return {ids,pick,hidden,allowed:(!remote||!composing)&&!!pick.length&&!hidden&&pick.every(r=>!isBlocked(r)&&cmsEligible(r,'archive',demo))&&(demo||!!options.onAction)};
  }
  function render(motion=false){
   const named=matchingNames(),arr=filtered(named),sel=selection(arr),counts={all:named.length};
   for(const r of named)counts[r.status]=(counts[r.status]||0)+1;
-  page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(arr.length/size)-1)));
-  const visible=arr.slice(page*size,page*size+size),visibleIds=new Set(visible.map(r=>r.id)),old=new Map([...body.children].map(n=>[n.dataset.id,n.getBoundingClientRect()])),focused=focus()?.dataset?.cmsRow;
+  if(!remote)page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(arr.length/size)-1)));
+  const visible=remote?arr:arr.slice(page*size,page*size+size),visibleIds=new Set(visible.map(r=>r.id)),old=new Map([...body.children].map(n=>[n.dataset.id,n.getBoundingClientRect()])),focused=focus()?.dataset?.cmsRow;
   // Keep only the mounted page's DOM. Selection and data are independent of rows' DOM identity.
   for(const [id,node] of nodes)if(!visibleIds.has(id)){node._pdsMotionHandle?.cancel();node.remove();nodes.delete(id);}
   for(const [i,r] of visible.entries()){
    let n=nodes.get(r.id);
    if(!n){n=document.createElement('tr');n.dataset.id=r.id;n.innerHTML='<td><label class="pds-cms-check-hit"><input type="checkbox"></label></td><td><span data-cms-name></span><small data-cms-revision></small></td><td data-cms-value></td><td><span></span></td>';nodes.set(r.id,n);}
-   const box=n.querySelector('input');box.dataset.cmsRow=r.id;box.setAttribute('aria-label','選取 '+r.name);box.checked=selected.has(r.id);box.disabled=!!pending||!!proposed||isBlocked(r);n.dataset.selected=String(box.checked);
+   const box=n.querySelector('input');box.dataset.cmsRow=r.id;box.setAttribute('aria-label','選取 '+r.name);box.checked=selected.has(r.id);box.disabled=!!pending||!!proposed||(remote&&composing)||isBlocked(r);n.dataset.selected=String(box.checked);
    n.querySelector('[data-cms-name]').textContent=r.name;n.querySelector('[data-cms-revision]').textContent=r.revision;n.querySelector('[data-cms-value]').textContent=r.value;cmsBadge(n.lastElementChild.firstElementChild,r.status);
    if(body.children[i]!==n)body.insertBefore(n,body.children[i]||null);
   }
   if(motion)for(const n of body.children){const a=old.get(n.dataset.id),b=n.getBoundingClientRect();if(a&&Math.abs(a.top-b.top)>1)animate(n,[{transform:`translateY(${a.top-b.top}px)`},{transform:'translateY(0px)'}],{duration:260});else if(!a)animate(n,[{opacity:0,translate:'0px 6px'},{opacity:1,translate:'0px 0px'}],{duration:210});}
   if(focused&&focus()===document.body)nodes.get(focused)?.querySelector('input')?.focus({preventScroll:true});
-  const selectable=visible.filter(r=>!isBlocked(r)),count=selectable.filter(r=>selected.has(r.id)).length;all.checked=!!selectable.length&&count===selectable.length;all.indeterminate=count>0&&count<selectable.length;all.disabled=!!pending||!!proposed||!selectable.length;
+  const selectable=visible.filter(r=>!isBlocked(r)),count=selectable.filter(r=>selected.has(r.id)).length;all.checked=!!selectable.length&&count===selectable.length;all.indeterminate=count>0&&count<selectable.length;all.disabled=!!pending||!!proposed||(remote&&composing)||!selectable.length;
   buttons['cms-archive'].disabled=!!pending||!!proposed||!sel.allowed;buttons['cms-clear'].disabled=!!pending||!!proposed||!selected.size;
   buttons['cms-prune'].disabled=!!pending||!!proposed||!sel.hidden;note.hidden=!sel.hidden;
   note.querySelector('[data-cms-hidden]').textContent=`有 ${sel.hidden} 筆選取不在目前篩選結果；先清除或恢復篩選，才能批次封存。`;
-  for(const button of filters){const id=button.dataset.cmsFilter;button.setAttribute('aria-pressed',String(id===statusFilter));button.disabled=!!proposed;button.querySelector('[data-cms-filter-count]').textContent=String(counts[id]||0);button.setAttribute('aria-label',filterLabels[id]+'，'+(counts[id]||0)+' 筆');}
-  buttons['cms-prev'].disabled=page===0||!!proposed;buttons['cms-next'].disabled=(page+1)*size>=arr.length||!!proposed;q.disabled=!!proposed;
-  for(const k of ['name','value']){buttons['cms-'+k].disabled=!!proposed;buttons['cms-'+k].closest('th').setAttribute('aria-sort',sort===k&&direction?(direction===1?'ascending':'descending'):'none');}
-  p.querySelector('[data-cms-count]').textContent=`已選 ${selected.size} 筆 · 共 ${arr.length} 筆`;p.querySelector('[data-cms-page]').textContent=`${page+1} / ${Math.max(1,Math.ceil(arr.length/size))}`;p.querySelector('[data-cms-empty]').hidden=arr.length>0;
+  for(const button of filters){const id=button.dataset.cmsFilter;button.setAttribute('aria-pressed',String(id===statusFilter));button.disabled=!!proposed||(remote&&!!pending);const n=button.querySelector('[data-cms-filter-count]');n.hidden=remote;n.textContent=remote?'':String(counts[id]||0);button.setAttribute('aria-label',remote?filterLabels[id]:filterLabels[id]+'，'+(counts[id]||0)+' 筆');}
+  buttons['cms-prev'].disabled=page===0||!!proposed||(remote&&(!!pending||pagePhase!=='ready'));buttons['cms-next'].disabled=(page+1)*size>=(remote?(pageTotal??0):arr.length)||!!proposed||(remote&&(!!pending||pagePhase!=='ready'));q.disabled=!!proposed||(remote&&!!pending);
+  for(const k of ['name','value']){buttons['cms-'+k].disabled=!!proposed||(remote&&!!pending);buttons['cms-'+k].closest('th').setAttribute('aria-sort',sort===k&&direction?(direction===1?'ascending':'descending'):'none');}
+  if(remote){
+   p.querySelector('[data-cms-count]').textContent='已選 '+selected.size+' 筆'+(pageTotal===null?'':' · 共 '+pageTotal+' 筆');
+   p.querySelector('[data-cms-page]').textContent=pageTotal===null?'第 '+(page+1)+' 頁':(page+1)+' / '+Math.max(1,Math.ceil(pageTotal/size));
+   p.querySelector('[data-cms-empty]').hidden=pagePhase!=='ready'||arr.length>0;
+   const phaseChanged=pageState.dataset.phase!==pagePhase;pageState.hidden=pagePhase==='ready';pageState.dataset.phase=pagePhase;pageState.firstElementChild.textContent=pageMessage;
+   if(phaseChanged&&!pageState.hidden){pageState._pdsMotionHandle?.cancel();animate(pageState,[{opacity:.65,translate:'0px 4px'},{opacity:1,translate:'0px 0px'}],{duration:180});}
+   buttons['cms-refresh'].disabled=!!pending||!!proposed;buttons['cms-refresh'].textContent=pagePhase==='error'?'再試一次':'重新整理';
+   buttons['cms-first'].disabled=page===0||!!pending||!!proposed;
+  }else{
+   p.querySelector('[data-cms-count]').textContent='已選 '+selected.size+' 筆 · 共 '+arr.length+' 筆';p.querySelector('[data-cms-page]').textContent=(page+1)+' / '+Math.max(1,Math.ceil(arr.length/size));p.querySelector('[data-cms-empty]').hidden=arr.length>0;
+  }
   confirm.hidden=!proposed;const list=confirm.querySelector('[data-cms-confirm-list]');list.replaceChildren();
   if(proposed){
    confirm.querySelector('[data-cms-confirm-summary]').textContent=`將封存 ${proposed.records.length} 筆資料`;
@@ -678,7 +690,7 @@ function mountCMSList(host,options={}){
    for(const record of proposed.records.slice(0,5)){const item=document.createElement('li');item.textContent=byId.get(record.id)?.name||record.id;list.append(item);}
    if(proposed.records.length>5){const item=document.createElement('li');item.textContent=`另有 ${proposed.records.length-5} 筆`;list.append(item);}
   }
-  p.setAttribute('aria-busy',String(!!pending));
+  p.setAttribute('aria-busy',String(!!pending||(remote&&pagePhase==='loading')));
  }
  // A new authoritative revision, status, identity label, value or action set
  // invalidates the user's previous selection; identical rows preserve it.
@@ -688,10 +700,34 @@ function mountCMSList(host,options={}){
   selected=new Set([...selected].filter(id=>current.has(id)&&current.get(id)===previous.get(id)));
   return before-selected.size;
  }
- api.getState=()=>{const arr=filtered(),sel=selection(arr);return {rows:rows.map(cloneRecord),selected:[...selected],page,query:q.value,statusFilter,filteredCount:arr.length,hiddenSelected:sel.hidden,sortKey:sort,sortDirection:direction,pending:pending?.requestId??null,confirmation:!!proposed,outcomes:lastOutcomes.map(r=>({...r}))};};
- api.update=next=>{if(!alive)return;let restore=false;if(Array.isArray(next.rows)){rowsEpoch++;const invalidated=replaceRows(next.rows);if(proposed){restore=confirm.contains(focus());proposed=null;status.textContent='資料已更新，請重新確認';}else if(invalidated)status.textContent=`有 ${invalidated} 筆資料已變更，請重新選取。`;}if('message'in next)status.textContent=String(next.message??'');render();if(restore)q.focus({preventScroll:true});};
+ function issuePage(nextPage){
+  if(!remote||!alive||pending||proposed||!Number.isSafeInteger(nextPage)||nextPage<0||!Number.isSafeInteger(nextPage*size))return false;
+  // The current page is the only actionable set. Old records and selection are
+  // removed before the caller sees the request. Only the newest ID may resolve.
+  const request={type:'cms-page-request',requestId:'pds-cms-page-'+(++cmsRequestSeq),page:nextPage,pageSize:size,query:q.value.trim(),statusFilter,sortKey:sort,sortDirection:direction};
+  page=nextPage;lastQuery=request.query;pageRequest=request;pageTotal=null;pagePhase='loading';pageMessage='正在載入第 '+(page+1)+' 頁';rowsEpoch++;replaceRows([]);selected.clear();render();
+  const fail=()=>{if(alive&&pageRequest===request){pageRequest=null;pagePhase='error';pageMessage='接線處理失敗，可重新整理';render();}};
+  try{Promise.resolve(options.onPageRequest({...request})).catch(fail);}catch{fail();}
+  return true;
+ }
+ if(remote){
+  api.requestPage=(nextPage=page)=>issuePage(nextPage);
+  api.resolvePage=result=>{
+   if(!alive||!pageRequest||result?.requestId!==pageRequest.requestId||typeof result.ok!=='boolean')return false;
+   if(!result.ok){pageRequest=null;pagePhase='error';pageMessage=String(result.message??'資料載入失敗，可重新整理');render();return true;}
+   const data=result.rows,total=result.total,offset=pageRequest.page*size;
+   if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(total)||total<0||!Array.isArray(data)||data.length!==Math.max(0,Math.min(size,total-offset))||data.some(r=>!r||typeof r.id!=='string'||!r.id||typeof r.revision!=='string'||!r.revision.trim()||typeof r.name!=='string'||!Number.isFinite(r.value)||(!Object.hasOwn(cmsStates,r.status)&&r.status!=='unknown')||!Array.isArray(r.allowedActions)||r.allowedActions.some(a=>!Object.hasOwn(cmsLabels,a)))||new Set(data.map(r=>r.id)).size!==data.length){
+    pageMessage='分頁回覆格式不符，等待正確回覆或重新整理';render();return false;
+   }
+   pageRequest=null;
+   if(page>0&&offset>=total){pagePhase='error';pageMessage='資料筆數已變更，請回第一頁';render();return true;}
+   pageTotal=total;pagePhase='ready';pageMessage='';rowsEpoch++;replaceRows(data);render(true);return true;
+  };
+ }
+ api.getState=()=>{const arr=filtered(),sel=selection(arr);return {rows:rows.map(cloneRecord),selected:[...selected],page,query:q.value,statusFilter,filteredCount:remote?pageTotal:arr.length,...(remote?{pageStatus:pagePhase,pageRequestId:pageRequest?.requestId??null,pageSize:size}:{}),hiddenSelected:sel.hidden,sortKey:sort,sortDirection:direction,pending:pending?.requestId??null,confirmation:!!proposed,outcomes:lastOutcomes.map(r=>({...r}))};};
+ api.update=next=>{if(!alive)return;let restore=false;if(!remote&&Array.isArray(next.rows)){rowsEpoch++;const invalidated=replaceRows(next.rows);if(proposed){restore=confirm.contains(focus());proposed=null;status.textContent='資料已更新，請重新確認';}else if(invalidated)status.textContent=`有 ${invalidated} 筆資料已變更，請重新選取。`;}if('message'in next)status.textContent=String(next.message??'');render();if(restore)q.focus({preventScroll:true});};
  api.resolve=result=>{
-  if(!alive||!pending||result?.requestId!==pending.requestId)return false;
+  if(!alive||!pending||result?.requestId!==pending.requestId||(remote&&typeof result.ok!=='boolean'))return false;
   const completed=pending,outcomes=cmsOutcomes(result,completed);
   if(outcomes===false){status.textContent='逐筆回覆不完整或版本不符，等待正確回覆';return false;}
   pending=null;
@@ -703,25 +739,34 @@ function mountCMSList(host,options={}){
    // Mixed receipts may contain authoritative rows even if overall ok is false.
    // A newer caller update always wins. Unchanged success/conflict revisions
    // cannot be selected again until an authoritative new revision is supplied.
-   if(Array.isArray(result.rows)&&pendingEpoch===rowsEpoch)replaceRows(result.rows);
+   if(!remote&&Array.isArray(result.rows)&&pendingEpoch===rowsEpoch)replaceRows(result.rows);
    for(const r of rows)if(blockedRevisions.has(r.id)&&!isBlocked(r))blockedRevisions.delete(r.id);
    showOutcomes(outcomes,names);
    status.textContent=String(result.message??'逐筆結果已收到；失敗項目可重試，成功及版本衝突須等待最新資料。');
   }else{
    showOutcomes([],new Map());
-   if(result.ok===true){if(Array.isArray(result.rows)&&pendingEpoch===rowsEpoch)replaceRows(result.rows);for(const r of completed.records)selected.delete(r.id);}
+   if(result.ok===true){if(!remote&&Array.isArray(result.rows)&&pendingEpoch===rowsEpoch)replaceRows(result.rows);for(const r of completed.records){selected.delete(r.id);if(remote)blockedRevisions.set(r.id,r.revision);}}
    status.textContent=String(result.message??(result.ok?'應用程式已回覆':'操作未完成，可重試'));
+  }
+  if(remote&&(Array.isArray(result.rows)||(outcomes!==null?outcomes.some(r=>r.status!=='failed'):result.ok===true))){
+   // A mutation can change page membership and total. Never infer a new count or
+   // treat a mutation receipt as an authoritative page response.
+   rowsEpoch++;replaceRows([]);selected.clear();pageTotal=null;pagePhase='refresh-required';pageMessage='資料可能已變更，請重新整理後再操作';
   }
   render(true);if(focus()===document.body||confirm.contains(focus()))q.focus({preventScroll:true});return true;
  };
- listenOn(p,q,'input',()=>{if(proposed)return;page=0;render(true);});
- listen(p,'change',e=>{if(pending||proposed)return;if(e.target===all){for(const r of filtered().slice(page*size,page*size+size)){if(isBlocked(r))continue;if(all.checked)selected.add(r.id);else selected.delete(r.id);}}else if(e.target.dataset.cmsRow){const r=rows.find(r=>r.id===e.target.dataset.cmsRow);if(!r||isBlocked(r)){render();return;}if(e.target.checked)selected.add(r.id);else selected.delete(r.id);}else return;render();});
+ const searchChanged=()=>{if(proposed||pending&&remote)return;if(remote){if(!composing&&q.value.trim()!==lastQuery)issuePage(0);}else{page=0;render(true);}};
+ if(remote){listenOn(p,q,'compositionstart',()=>{composing=true;render();});listenOn(p,q,'compositionend',()=>{composing=false;searchChanged();render();});}
+ listenOn(p,q,'input',searchChanged);
+ listen(p,'change',e=>{if(pending||proposed||(remote&&composing))return;if(e.target===all){for(const r of (remote?filtered():filtered().slice(page*size,page*size+size))){if(isBlocked(r))continue;if(all.checked)selected.add(r.id);else selected.delete(r.id);}}else if(e.target.dataset.cmsRow){const r=rows.find(r=>r.id===e.target.dataset.cmsRow);if(!r||isBlocked(r)){render();return;}if(e.target.checked)selected.add(r.id);else selected.delete(r.id);}else return;render();});
  listen(p,'click',e=>{
   const b=e.target.closest('[data-biz],[data-cms-filter]');if(!b||b.disabled)return;e.stopPropagation();
-  if(b.dataset.cmsFilter!==undefined){if(!proposed&&Object.hasOwn(filterLabels,b.dataset.cmsFilter)){statusFilter=b.dataset.cmsFilter;page=0;render(true);}return;}
+  if(b.dataset.cmsFilter!==undefined){if(!proposed&&Object.hasOwn(filterLabels,b.dataset.cmsFilter)){statusFilter=b.dataset.cmsFilter;if(remote)issuePage(0);else{page=0;render(true);}}return;}
   const a=b.dataset.biz;
-  if(a==='cms-name'||a==='cms-value'){const k=a.slice(4);direction=sort===k&&direction===1?-1:1;sort=k;page=0;render(true);}
-  else if(a==='cms-prev'||a==='cms-next'){page+=a==='cms-prev'?-1:1;render(true);}
+  if(a==='cms-name'||a==='cms-value'){const k=a.slice(4);direction=sort===k&&direction===1?-1:1;sort=k;if(remote)issuePage(0);else{page=0;render(true);}}
+  else if(a==='cms-prev'||a==='cms-next'){const next=page+(a==='cms-prev'?-1:1);if(remote)issuePage(next);else{page=next;render(true);}}
+  else if(a==='cms-refresh'&&remote)issuePage(page);
+  else if(a==='cms-first'&&remote)issuePage(0);
   else if(a==='cms-clear'){if(!pending&&!proposed){selected.clear();render();}}
   else if(a==='cms-prune'){if(!pending&&!proposed){const ids=selection().ids;selected=new Set([...selected].filter(id=>ids.has(id)));render();q.focus({preventScroll:true});}}
   else if(a==='cms-archive'&&!pending&&!proposed){const sel=selection();if(!sel.allowed)return;proposed=cmsRequest('archive',sel.pick);render();buttons['cms-cancel'].focus();}
@@ -735,7 +780,7 @@ function mountCMSList(host,options={}){
   }
  });
  listen(p,'keydown',e=>{if(e.key==='Escape'&&proposed){e.preventDefault();e.stopPropagation();proposed=null;render();(buttons['cms-archive'].disabled?q:buttons['cms-archive']).focus();}});
- onDispose(p,()=>{alive=false;pending=null;nodes.clear();blockedRevisions.clear();lastOutcomes=[];});render();return api;
+ onDispose(p,()=>{alive=false;pending=null;pageRequest=null;nodes.clear();blockedRevisions.clear();lastOutcomes=[];});if(remote)issuePage(0);else render();return api;
 }
 function mountCMSReview(host,options={}){
  const demo=options.demo===true,flow=options.layout==='flow',api=createBusiness(host,'cms-review',`<div class="pds-biz-kicker">${demo?'本機流程示範 · 非正式核定':'審核與發布 · 應用層權限'}</div><div class="pds-review-items" aria-label="選取內容"></div><div class="pds-review-card"><div class="pds-review-top"><strong data-review-name></strong><span data-review-badge></span></div><small data-review-revision></small><ol class="pds-review-steps">${['草稿','審核','已核准','發布'].map((s,i)=>`<li><span>${i+1}</span><small>${s}</small></li>`).join('')}</ol><label class="pds-cms-search">處理理由<textarea class="u-input" maxlength="500" rows="2" placeholder="退回時必填"></textarea></label><div class="pds-review-actions">${['submit','approve','return','publish'].map(a=>actionButton(cmsLabels[a],a)).join('')}</div><div class="pds-cms-confirm" hidden><strong>確認發布這份資料？</strong>${actionButton('確認發布','publish-confirm')}${actionButton('取消','publish-cancel')}</div></div><div class="pds-biz-status" role="status" aria-live="polite"></div>`),p=api.element;

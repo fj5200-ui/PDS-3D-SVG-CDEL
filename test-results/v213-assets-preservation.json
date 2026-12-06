@@ -1,0 +1,11 @@
+{
+  "version": "2.13.0-rc.1",
+  "baseCommit": "1025fd1879eb106d0fd31f8931034f72ecce5771",
+  "algorithm": "SHA256",
+  "baselineFiles": 2105,
+  "candidateFiles": 2105,
+  "changed": 0,
+  "removed": 0,
+  "added": 0,
+  "allIdentical": true
+}
